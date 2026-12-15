@@ -1,0 +1,410 @@
+{
+  "date": "2026-12-15",
+  "units": "seconds",
+  "viewBox": [
+    0,
+    0,
+    960,
+    680
+  ],
+  "svgFps": 30,
+  "videoFps": 60,
+  "characters": {
+    "crow": {
+      "title": "鸦群君主",
+      "source": "源码/crow",
+      "gallery": "01-乌鸦/全套动作图鉴.html",
+      "totalFrames60": 2316,
+      "moves": [
+        {
+          "id": "idle",
+          "name": "待机呼吸",
+          "group": "常态",
+          "duration": 3.2,
+          "index": 1,
+          "frames30": 96,
+          "svg": "01-乌鸦/SVG/01-待机呼吸.svg"
+        },
+        {
+          "id": "walk",
+          "name": "行走",
+          "group": "常态",
+          "duration": 2.4,
+          "index": 2,
+          "frames30": 72,
+          "svg": "01-乌鸦/SVG/02-行走.svg"
+        },
+        {
+          "id": "attack",
+          "name": "横挥",
+          "group": "地面普攻",
+          "duration": 1.6,
+          "index": 3,
+          "frames30": 48,
+          "svg": "01-乌鸦/SVG/03-横挥.svg",
+          "event": {
+            "type": "projectileRelease",
+            "at": 0.224
+          }
+        },
+        {
+          "id": "thrust",
+          "name": "推掌",
+          "group": "地面普攻",
+          "duration": 1.6,
+          "index": 4,
+          "frames30": 48,
+          "svg": "01-乌鸦/SVG/04-推掌.svg",
+          "event": {
+            "type": "projectileRelease",
+            "at": 0.224
+          }
+        },
+        {
+          "id": "lift",
+          "name": "上挑",
+          "group": "地面普攻",
+          "duration": 1.6,
+          "index": 5,
+          "frames30": 48,
+          "svg": "01-乌鸦/SVG/05-上挑.svg",
+          "event": {
+            "type": "projectileRelease",
+            "at": 0.224
+          }
+        },
+        {
+          "id": "hit",
+          "name": "受击",
+          "group": "战斗反馈",
+          "duration": 1.2,
+          "index": 6,
+          "frames30": 36,
+          "svg": "01-乌鸦/SVG/06-受击.svg"
+        },
+        {
+          "id": "kill",
+          "name": "击杀光束",
+          "group": "战斗反馈",
+          "duration": 1.6,
+          "index": 7,
+          "frames30": 48,
+          "svg": "01-乌鸦/SVG/07-击杀光束.svg",
+          "event": {
+            "type": "projectileRelease",
+            "at": 0.224
+          }
+        },
+        {
+          "id": "morph",
+          "name": "腾空展翅",
+          "group": "展翼形态",
+          "duration": 1.6,
+          "index": 8,
+          "frames30": 48,
+          "svg": "01-乌鸦/SVG/08-腾空展翅.svg"
+        },
+        {
+          "id": "hover",
+          "name": "悬停汲取",
+          "group": "展翼形态",
+          "duration": 2.4,
+          "index": 9,
+          "frames30": 72,
+          "svg": "01-乌鸦/SVG/09-悬停汲取.svg"
+        },
+        {
+          "id": "wing1",
+          "name": "空中横挥",
+          "group": "展翼形态",
+          "duration": 1.6,
+          "index": 10,
+          "frames30": 48,
+          "svg": "01-乌鸦/SVG/10-空中横挥.svg",
+          "event": {
+            "type": "projectileRelease",
+            "at": 0.224
+          }
+        },
+        {
+          "id": "wing2",
+          "name": "空中推掌",
+          "group": "展翼形态",
+          "duration": 1.6,
+          "index": 11,
+          "frames30": 48,
+          "svg": "01-乌鸦/SVG/11-空中推掌.svg",
+          "event": {
+            "type": "projectileRelease",
+            "at": 0.224
+          }
+        },
+        {
+          "id": "wing3",
+          "name": "空中上挑",
+          "group": "展翼形态",
+          "duration": 1.6,
+          "index": 12,
+          "frames30": 48,
+          "svg": "01-乌鸦/SVG/12-空中上挑.svg",
+          "event": {
+            "type": "projectileRelease",
+            "at": 0.224
+          }
+        },
+        {
+          "id": "recast",
+          "name": "二段爆发",
+          "group": "展翼形态",
+          "duration": 1.6,
+          "index": 13,
+          "frames30": 48,
+          "svg": "01-乌鸦/SVG/13-二段爆发.svg"
+        },
+        {
+          "id": "land",
+          "name": "收翼落地",
+          "group": "展翼形态",
+          "duration": 1.4,
+          "index": 14,
+          "frames30": 42,
+          "svg": "01-乌鸦/SVG/14-收翼落地.svg"
+        },
+        {
+          "id": "victory",
+          "name": "胜利",
+          "group": "收场",
+          "duration": 3.2,
+          "index": 15,
+          "frames30": 96,
+          "svg": "01-乌鸦/SVG/15-胜利.svg"
+        },
+        {
+          "id": "death",
+          "name": "地面阵亡",
+          "group": "收场",
+          "duration": 2.2,
+          "index": 16,
+          "frames30": 66,
+          "svg": "01-乌鸦/SVG/16-地面阵亡.svg"
+        },
+        {
+          "id": "fall",
+          "name": "空中阵亡",
+          "group": "收场",
+          "duration": 2.2,
+          "index": 17,
+          "frames30": 66,
+          "svg": "01-乌鸦/SVG/17-空中阵亡.svg"
+        },
+        {
+          "id": "ult",
+          "name": "完整大招",
+          "group": "大招全程",
+          "duration": 6,
+          "index": 18,
+          "frames30": 180,
+          "svg": "01-乌鸦/SVG/18-完整大招.svg"
+        }
+      ]
+    },
+    "dog": {
+      "title": "星晷守卫",
+      "source": "源码/dog",
+      "gallery": "02-狗头/全套动作图鉴.html",
+      "totalFrames60": 2278,
+      "moves": [
+        {
+          "id": "idle",
+          "name": "待机呼吸",
+          "group": "常态",
+          "duration": 2.8,
+          "index": 1,
+          "frames30": 84,
+          "svg": "02-狗头/SVG/01-待机呼吸.svg"
+        },
+        {
+          "id": "walk",
+          "name": "行走",
+          "group": "常态",
+          "duration": 2.4,
+          "index": 2,
+          "frames30": 72,
+          "svg": "02-狗头/SVG/02-行走.svg"
+        },
+        {
+          "id": "attack",
+          "name": "重劈",
+          "group": "地面普攻",
+          "duration": 1.5666666666666667,
+          "index": 3,
+          "frames30": 47,
+          "svg": "02-狗头/SVG/03-重劈.svg",
+          "event": {
+            "type": "contact",
+            "at": 0.316
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "横扫",
+          "group": "地面普攻",
+          "duration": 1.5666666666666667,
+          "index": 4,
+          "frames30": 47,
+          "svg": "02-狗头/SVG/04-横扫.svg",
+          "event": {
+            "type": "contact",
+            "at": 0.316
+          }
+        },
+        {
+          "id": "lift",
+          "name": "上挑",
+          "group": "地面普攻",
+          "duration": 1.5666666666666667,
+          "index": 5,
+          "frames30": 47,
+          "svg": "02-狗头/SVG/05-上挑.svg",
+          "event": {
+            "type": "contact",
+            "at": 0.316
+          }
+        },
+        {
+          "id": "hit",
+          "name": "受击",
+          "group": "战斗反馈",
+          "duration": 1.2,
+          "index": 6,
+          "frames30": 36,
+          "svg": "02-狗头/SVG/06-受击.svg"
+        },
+        {
+          "id": "kill",
+          "name": "击杀光束",
+          "group": "战斗反馈",
+          "duration": 1.5666666666666667,
+          "index": 7,
+          "frames30": 47,
+          "svg": "02-狗头/SVG/07-击杀光束.svg",
+          "event": {
+            "type": "contact",
+            "at": 0.316
+          }
+        },
+        {
+          "id": "morph",
+          "name": "仰啸巨化",
+          "group": "巨化形态",
+          "duration": 1.6,
+          "index": 8,
+          "frames30": 48,
+          "svg": "02-狗头/SVG/08-仰啸巨化.svg"
+        },
+        {
+          "id": "guard",
+          "name": "风暴守势",
+          "group": "巨化形态",
+          "duration": 2.4,
+          "index": 9,
+          "frames30": 72,
+          "svg": "02-狗头/SVG/09-风暴守势.svg"
+        },
+        {
+          "id": "giant1",
+          "name": "陨星重砸",
+          "group": "巨化形态",
+          "duration": 1.5666666666666667,
+          "index": 10,
+          "frames30": 47,
+          "svg": "02-狗头/SVG/10-陨星重砸.svg",
+          "event": {
+            "type": "contact",
+            "at": 0.316
+          }
+        },
+        {
+          "id": "giant2",
+          "name": "裂空横扫",
+          "group": "巨化形态",
+          "duration": 1.5666666666666667,
+          "index": 11,
+          "frames30": 47,
+          "svg": "02-狗头/SVG/11-裂空横扫.svg",
+          "event": {
+            "type": "contact",
+            "at": 0.316
+          }
+        },
+        {
+          "id": "giant3",
+          "name": "星潮上挑",
+          "group": "巨化形态",
+          "duration": 1.5666666666666667,
+          "index": 12,
+          "frames30": 47,
+          "svg": "02-狗头/SVG/12-星潮上挑.svg",
+          "event": {
+            "type": "contact",
+            "at": 0.316
+          }
+        },
+        {
+          "id": "recast",
+          "name": "二段爆发",
+          "group": "巨化形态",
+          "duration": 1.6,
+          "index": 13,
+          "frames30": 48,
+          "svg": "02-狗头/SVG/13-二段爆发.svg"
+        },
+        {
+          "id": "land",
+          "name": "收势复原",
+          "group": "巨化形态",
+          "duration": 1.4,
+          "index": 14,
+          "frames30": 42,
+          "svg": "02-狗头/SVG/14-收势复原.svg"
+        },
+        {
+          "id": "victory",
+          "name": "胜利",
+          "group": "收场",
+          "duration": 3.2,
+          "index": 15,
+          "frames30": 96,
+          "svg": "02-狗头/SVG/15-胜利.svg"
+        },
+        {
+          "id": "death",
+          "name": "常态阵亡",
+          "group": "收场",
+          "duration": 2.2,
+          "index": 16,
+          "frames30": 66,
+          "svg": "02-狗头/SVG/16-常态阵亡.svg"
+        },
+        {
+          "id": "fall",
+          "name": "巨化阵亡",
+          "group": "收场",
+          "duration": 2.2,
+          "index": 17,
+          "frames30": 66,
+          "svg": "02-狗头/SVG/17-巨化阵亡.svg"
+        },
+        {
+          "id": "ult",
+          "name": "完整大招",
+          "group": "大招全程",
+          "duration": 6,
+          "index": 18,
+          "frames30": 180,
+          "svg": "02-狗头/SVG/18-完整大招.svg"
+        }
+      ]
+    }
+  }
+}
