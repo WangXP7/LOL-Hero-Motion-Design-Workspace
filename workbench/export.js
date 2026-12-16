@@ -3,7 +3,7 @@ function save(name,item){
  const link=document.createElement('a');link.download=name;link.href=URL.createObjectURL(item);document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
 }
 const asJSON=x=>JSON.stringify(x,null,2);
-function manifest(s,clips,rev){return {format:'yiqi/ten-1',hero:s.id,name:Studio.hero(s.id).name,skill:Studio.slot(s).id,version:rev,groups:8,fps:30,reference:s.source,notes:s.notes,fx:s.fx,mirrored:s.flip,clips:clips.map(({clock,...c})=>({...c,category:c.index>=3&&c.index<=5?'普攻':c.category,playback:c.loop?'loop':'once',events:c.events.filter(e=>s.fx||e.type!=='killBeam')}))}}
+function manifest(s,clips,rev){return {format:'yiqi/ten-1',hero:s.id,name:Studio.hero(s.id).name,skill:Studio.slot(s).id,version:rev,groups:8,fps:30,reference:s.source,notes:s.notes,fx:s.fx,mirrored:s.flip,clips:clips.map(({clock,...c})=>({...c,category:c.index>=3&&c.index<=5?'普攻':c.category,playback:c.loop?'loop':'once',events:c.events.filter(e=>s.fx||!['killBeam','targetLight','judgementImpact'].includes(e.type))}))}}
 function fileBase(s){return Studio.hero(s.id).name+'_'+Studio.slot(s).key+'_'+Studio.slot(s).name}
 function offline(s,rev,index=0){
  const core=['catalog','core','tiwi','motion'].map(n=>document.getElementById(n).textContent).join('\n');

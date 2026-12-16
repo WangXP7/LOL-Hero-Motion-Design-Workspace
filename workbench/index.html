@@ -11,6 +11,7 @@
 <div id="stage" data-paper="cream"><div class="medallion"></div><div class="ticks"></div><div class="tag" id="stageTag"></div><div class="row" id="players"><figure><canvas id="mainView" width="960" height="680"></canvas><figcaption id="versionA"></figcaption></figure><figure id="compareFig" hidden><canvas id="altView" width="960" height="680"></canvas><figcaption id="versionB"></figcaption></figure></div><div id="plate"></div></div>
 <div id="styleSection"><div class="row between"><h3>选择立绘</h3><small id="styleStatus"></small></div><div id="styles"></div></div>
 <section id="transport" hidden><div class="row play"><button id="start" title="播放或暂停 · 空格">Ⅱ</button><button id="back" title="上一帧">‹</button><button id="forward" title="下一帧">›</button><span id="time"></span><div class="rail"><div id="markers"></div><input type="range" id="scrub" min="0" step="0.001" aria-label="播放进度"></div><select id="speed" aria-label="预览速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select></div>
+<div id="eventCues" class="row" aria-label="动作时间点" hidden></div>
 <div class="row between"><h3>动作清单 <small>8 类 · 10 段</small></h3><div class="row"><label><input id="fx" type="checkbox" checked> 特效</label><label><input id="flip" type="checkbox"> 镜像</label><button id="auto" class="plain">连播</button></div></div><div id="clips"></div></section>
 </section>
 <aside id="side">

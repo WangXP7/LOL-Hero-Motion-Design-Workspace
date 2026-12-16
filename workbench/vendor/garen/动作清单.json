@@ -1,0 +1,124 @@
+{
+  "title": "盖伦 · 破晓先锋",
+  "source": "源码/原始分层立绘.svg",
+  "width": 960,
+  "height": 680,
+  "svgFPS": 30,
+  "videoFPS": 60,
+  "unit": "seconds",
+  "timing": {
+    "baseAS": 0.625,
+    "windupFraction": 0.18,
+    "interval": 1.6,
+    "hit": 0.288,
+    "cast": 0.435,
+    "light": 0.56,
+    "ground": 0.755,
+    "ultRise": 0.97,
+    "ultReady": 1.35,
+    "attackReady": [
+      0.62,
+      0.57,
+      0.64
+    ],
+    "cooldowns": [
+      120,
+      100,
+      80
+    ],
+    "idleAfterUlt": 1.57
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "name": "待机呼吸",
+      "group": "基础",
+      "duration": 2.8,
+      "svg": "透明SVG/01-待机呼吸.svg",
+      "frames": 84
+    },
+    {
+      "id": "walk",
+      "name": "行走",
+      "group": "基础",
+      "duration": 2.4,
+      "svg": "透明SVG/02-行走.svg",
+      "frames": 72
+    },
+    {
+      "id": "attack",
+      "name": "普攻 · 斜劈",
+      "group": "战斗",
+      "duration": 1.6,
+      "svg": "透明SVG/03-普攻 · 斜劈.svg",
+      "frames": 48,
+      "hit": 0.288,
+      "ready": 0.62
+    },
+    {
+      "id": "attack2",
+      "name": "普攻 · 横扫",
+      "group": "战斗",
+      "duration": 1.6,
+      "svg": "透明SVG/04-普攻 · 横扫.svg",
+      "frames": 48,
+      "hit": 0.288,
+      "ready": 0.57
+    },
+    {
+      "id": "attack3",
+      "name": "普攻 · 上挑",
+      "group": "战斗",
+      "duration": 1.6,
+      "svg": "透明SVG/05-普攻 · 上挑.svg",
+      "frames": 48,
+      "hit": 0.288,
+      "ready": 0.64
+    },
+    {
+      "id": "hit",
+      "name": "受击",
+      "group": "反馈",
+      "duration": 1.2,
+      "svg": "透明SVG/06-受击.svg",
+      "frames": 36
+    },
+    {
+      "id": "kill",
+      "name": "击杀",
+      "group": "反馈",
+      "duration": 1.6,
+      "svg": "透明SVG/07-击杀.svg",
+      "frames": 48
+    },
+    {
+      "id": "ult",
+      "name": "大招 · 德玛西亚正义",
+      "group": "战斗",
+      "duration": 1.6,
+      "svg": "透明SVG/08-大招 · 德玛西亚正义.svg",
+      "frames": 48
+    },
+    {
+      "id": "victory",
+      "name": "胜利",
+      "group": "收场",
+      "duration": 3.2,
+      "svg": "透明SVG/09-胜利.svg",
+      "frames": 96
+    },
+    {
+      "id": "death",
+      "name": "阵亡",
+      "group": "收场",
+      "duration": 2.2,
+      "svg": "透明SVG/10-阵亡.svg",
+      "frames": 66
+    }
+  ],
+  "references": {
+    "model": "https://modelviewer.lol/model-viewer?id=86000",
+    "ability": "https://lol.dyn.riotcdn.net/x/videos/champion-abilities/0086/ability_0086_R1.mp4",
+    "stats": "https://wiki.leagueoflegends.com/en-us/Garen"
+  }
+}

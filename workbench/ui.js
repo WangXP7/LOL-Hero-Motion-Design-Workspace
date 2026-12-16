@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id),q=(sel,root=document)=>[...root.querySel
 const say=(id,v)=>$(id).textContent=v,show=(id,on)=>$(id).hidden=!on,copy=structuredClone;
 const S=Studio,D=Delivery,seen=new Map(),selected=new Set(),videos=new Map(),cache=new Map();
 let mode='local',step=1,filter='all',multi=false,item,model,choice=0,compare=-1,engine,other,active=7,play=true,auto=false,time=0,clock=0,token=0,drawn='',busy=false,cancel,settings={},toaster,db,writeChain=Promise.resolve(),visible=[],suggestions=[];
-const publicSite=location.protocol==='https:';
+const publicSite=location.protocol==='https:'||location.protocol==='http:'&&location.hostname!=='127.0.0.1';
 const cloud=location.protocol==='http:'&&location.hostname==='127.0.0.1';
 const titles={toon:'拟真卡通 Q 版',hero:'金铲铲 / LOL 风格',duck:'鸭子',tiwi:'TiWi 定稿',custom:'自定立绘'};
 const typeOf=s=>s.art?'custom':s.style;
@@ -107,10 +107,19 @@ async function redraw(rewind){
  say('versionA',step===3?'V'+(choice+1):'');say('versionB',b?'V'+(compare+1):'');$('fx').checked=s.fx;$('flip').checked=s.flip;$('fx').disabled=$('flip').disabled=step===3;
  $('clips').replaceChildren();e.clips.forEach((c,i)=>{const btn=make('button',c.category);btn.dataset.clip=c.id;btn.title=c.name;btn.append(make('small',c.seconds.toFixed(2)+' s'));btn.onclick=()=>{auto=false;choose(i)};$('clips').append(btn)});choose(active,rewind)
 }
+const cueNames={contact:'命中',recover:'回到戒备',killBeam:'击杀光束',castComplete:'施法完成',targetLight:'目标亮光',judgementImpact:'圣剑落地'};
 function choose(i,rewind=true){
  active=i;const c=engine.clips[i];if(rewind){time=0;play=true}else time=Math.min(time,c.seconds);
  clock=0;drawn='';$('scrub').max=c.seconds;say('plate',c.name+'   /   '+c.frames+' F');q('#clips button').forEach((b,j)=>b.classList.toggle('on',j===i));$('markers').replaceChildren();
  for(const a of c.events){const m=make('i');m.title=a.type+' '+a.at+'s';m.style.left=a.at/c.seconds*100+'%';$('markers').append(m)}
+ const cues=$('eventCues');cues.replaceChildren();
+ if(S.key(model.id,model.style)==='garen')for(const {type,at} of c.events){
+  const name=cueNames[type];if(!name)continue;
+  if(!model.fx&&['killBeam','targetLight','judgementImpact'].includes(type))continue;
+  const button=make('button',name+' '+at.toFixed(3)+' s');
+  button.onclick=()=>seek(at);cues.append(button)
+ }
+ cues.hidden=!cues.childElementCount;
  say('auto',auto?'停止连播':'连播');$('auto').classList.toggle('on',auto);updateTime()
 }
 function updateTime(){if(!engine)return;$('scrub').value=time;say('time',time.toFixed(2)+' / '+engine.clips[active].seconds.toFixed(2));say('start',play?'Ⅱ':'▶')}

@@ -3,6 +3,8 @@
 @media(max-width:1150px){.logo strong{display:none}header{padding:0 14px;gap:6px}nav em{width:9px}.row.headActions{gap:5px}.headActions button{padding:7px}main{grid-template-columns:190px 1fr 292px}#roster,#side{padding:16px 12px 0}.person button{gap:6px}.person small{font-size:11px}.person .avatar{height:35px;width:35px}#styles{gap:6px}#styles button{font-size:12px}.workHead h1{font-size:23px}.workHead h1 small{font-size:12px}#workspace{padding:15px 11px}.workHead .line{display:none}}
 @media(max-width:920px){header{height:auto;min-height:66px;flex-wrap:wrap;padding:10px 14px}nav{order:3;width:100%;justify-content:center}main{display:grid;height:auto;grid-template-columns:1fr;min-height:0}#roster{gap:7px;border:0;padding-bottom:7px}#roster h2{font-size:15px}#rosterFoot{border:0;padding:0}#rosterFoot small,.person small{display:none}#roster .filters{position:absolute;right:11px;margin-top:35px;width:44%}#search{width:52%}#list{display:flex;overflow-x:auto;flex:unset;gap:3px}#list .person{flex-shrink:0}#list .person button{flex-direction:column;padding:3px 6px;gap:1px}.person b{font-size:11px}.person i{display:none}#stage{min-height:clamp(240px,53vw,460px)}#side{padding:18px;overflow:visible}.workHead .line{display:block}#workspace{overflow:visible;padding:13px}#styles canvas{height:62px}#video{max-height:330px}#styles{flex-wrap:wrap}#styles button{min-width:74px}.play{flex-wrap:wrap}#story{-webkit-line-clamp:10}#side>section{min-height:0}.bottom{position:static}.logo svg{width:26px}#time{font-size:11px}}
 @media(max-width:570px){.logo b,.workHead .line{display:none}header{padding:7px 9px}.headActions button,nav button{font-size:12px;padding:6px}nav{gap:2px;justify-content:space-around}nav em{display:none}nav i{font-size:11px;width:19px;height:19px;margin-right:1px}.tag,#plate{font-size:10px;left:19px;top:14px}#plate{top:auto;bottom:13px;left:auto;right:18px}.ticks{inset:9px}.workHead h1 small{display:block;margin:0}.workHead h1{font-size:20px}.filters button{padding:6px 1px;font-size:12px}.play{gap:3px}.play button,.play select{padding:5px 6px}#clips button{font-size:12px}#transport label{font-size:11px}#transport .row{gap:5px}#transport h3 small{display:none}.workHead{flex-wrap:nowrap}#stage{min-height:240px}.eyebrow{font-size:10px}#side{padding:15px}#styles button{font-size:11px;min-width:57px}#styleStatus{max-width:60%}#players:has(figure:not([hidden])+figure:not([hidden])){flex-direction:column}#stage:has(#compareFig:not([hidden])){min-height:460px}figure+figure{border:0;border-top:1px dashed #999}#players figure{min-height:0}.logo{gap:0}}
+
+#eventCues{flex-wrap:wrap;gap:5px}#eventCues button{padding:4px 8px;font-size:12px}
 </style></head>
 <body><header><div class="logo"><svg viewBox="0 0 40 40" width="34" fill="none"><rect width="40" height="40" rx="10" fill="#133f39"/><path d="M6 10H15L21 17 29 8H36L21 26V33H15V23Z" fill="#8ee3b8"/><path d="M25 25L34 15V23L25 33Z" fill="#fff5dc"/></svg><div><b>YiQi</b> <strong>英雄动效</strong></div></div>
 <nav id="steps"><button data-step="1"><i>01</i> Q 版立绘</button><em></em><button data-step="2"><i>02</i> 动作编排</button><em></em><button data-step="3"><i>03</i> 审片迭代</button></nav>
@@ -15,6 +17,7 @@
 <div id="stage" data-paper="cream"><div class="medallion"></div><div class="ticks"></div><div class="tag" id="stageTag"></div><div class="row" id="players"><figure><canvas id="mainView" width="960" height="680"></canvas><figcaption id="versionA"></figcaption></figure><figure id="compareFig" hidden><canvas id="altView" width="960" height="680"></canvas><figcaption id="versionB"></figcaption></figure></div><div id="plate"></div></div>
 <div id="styleSection"><div class="row between"><h3>选择立绘</h3><small id="styleStatus"></small></div><div id="styles"></div></div>
 <section id="transport" hidden><div class="row play"><button id="start" title="播放或暂停 · 空格">Ⅱ</button><button id="back" title="上一帧">‹</button><button id="forward" title="下一帧">›</button><span id="time"></span><div class="rail"><div id="markers"></div><input type="range" id="scrub" min="0" step="0.001" aria-label="播放进度"></div><select id="speed" aria-label="预览速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select></div>
+<div id="eventCues" class="row" aria-label="动作时间点" hidden></div>
 <div class="row between"><h3>动作清单 <small>8 类 · 10 段</small></h3><div class="row"><label><input id="fx" type="checkbox" checked> 特效</label><label><input id="flip" type="checkbox"> 镜像</label><button id="auto" class="plain">连播</button></div></div><div id="clips"></div></section>
 </section>
 <aside id="side">
@@ -6148,7 +6151,826 @@ window.paintCrow();
 
 })();
 };
-const CAST={"crow":{"title":"鸦群君主","source":"源码/crow","gallery":"01-乌鸦/全套动作图鉴.html","totalFrames60":2316,"moves":[{"id":"idle","name":"待机呼吸","group":"常态","duration":3.2,"index":1,"frames30":96,"svg":"01-乌鸦/SVG/01-待机呼吸.svg"},{"id":"walk","name":"行走","group":"常态","duration":2.4,"index":2,"frames30":72,"svg":"01-乌鸦/SVG/02-行走.svg"},{"id":"attack","name":"横挥","group":"地面普攻","duration":1.6,"index":3,"frames30":48,"svg":"01-乌鸦/SVG/03-横挥.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"thrust","name":"推掌","group":"地面普攻","duration":1.6,"index":4,"frames30":48,"svg":"01-乌鸦/SVG/04-推掌.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"lift","name":"上挑","group":"地面普攻","duration":1.6,"index":5,"frames30":48,"svg":"01-乌鸦/SVG/05-上挑.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"hit","name":"受击","group":"战斗反馈","duration":1.2,"index":6,"frames30":36,"svg":"01-乌鸦/SVG/06-受击.svg"},{"id":"kill","name":"击杀光束","group":"战斗反馈","duration":1.6,"index":7,"frames30":48,"svg":"01-乌鸦/SVG/07-击杀光束.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"morph","name":"腾空展翅","group":"展翼形态","duration":1.6,"index":8,"frames30":48,"svg":"01-乌鸦/SVG/08-腾空展翅.svg"},{"id":"hover","name":"悬停汲取","group":"展翼形态","duration":2.4,"index":9,"frames30":72,"svg":"01-乌鸦/SVG/09-悬停汲取.svg"},{"id":"wing1","name":"空中横挥","group":"展翼形态","duration":1.6,"index":10,"frames30":48,"svg":"01-乌鸦/SVG/10-空中横挥.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"wing2","name":"空中推掌","group":"展翼形态","duration":1.6,"index":11,"frames30":48,"svg":"01-乌鸦/SVG/11-空中推掌.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"wing3","name":"空中上挑","group":"展翼形态","duration":1.6,"index":12,"frames30":48,"svg":"01-乌鸦/SVG/12-空中上挑.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"recast","name":"二段爆发","group":"展翼形态","duration":1.6,"index":13,"frames30":48,"svg":"01-乌鸦/SVG/13-二段爆发.svg"},{"id":"land","name":"收翼落地","group":"展翼形态","duration":1.4,"index":14,"frames30":42,"svg":"01-乌鸦/SVG/14-收翼落地.svg"},{"id":"victory","name":"胜利","group":"收场","duration":3.2,"index":15,"frames30":96,"svg":"01-乌鸦/SVG/15-胜利.svg"},{"id":"death","name":"地面阵亡","group":"收场","duration":2.2,"index":16,"frames30":66,"svg":"01-乌鸦/SVG/16-地面阵亡.svg"},{"id":"fall","name":"空中阵亡","group":"收场","duration":2.2,"index":17,"frames30":66,"svg":"01-乌鸦/SVG/17-空中阵亡.svg"},{"id":"ult","name":"完整大招","group":"大招全程","duration":6,"index":18,"frames30":180,"svg":"01-乌鸦/SVG/18-完整大招.svg"}]},"dog":{"title":"星晷守卫","source":"源码/dog","gallery":"02-狗头/全套动作图鉴.html","totalFrames60":2278,"moves":[{"id":"idle","name":"待机呼吸","group":"常态","duration":2.8,"index":1,"frames30":84,"svg":"02-狗头/SVG/01-待机呼吸.svg"},{"id":"walk","name":"行走","group":"常态","duration":2.4,"index":2,"frames30":72,"svg":"02-狗头/SVG/02-行走.svg"},{"id":"attack","name":"重劈","group":"地面普攻","duration":1.5666666666666667,"index":3,"frames30":47,"svg":"02-狗头/SVG/03-重劈.svg","event":{"type":"contact","at":0.316}},{"id":"sweep","name":"横扫","group":"地面普攻","duration":1.5666666666666667,"index":4,"frames30":47,"svg":"02-狗头/SVG/04-横扫.svg","event":{"type":"contact","at":0.316}},{"id":"lift","name":"上挑","group":"地面普攻","duration":1.5666666666666667,"index":5,"frames30":47,"svg":"02-狗头/SVG/05-上挑.svg","event":{"type":"contact","at":0.316}},{"id":"hit","name":"受击","group":"战斗反馈","duration":1.2,"index":6,"frames30":36,"svg":"02-狗头/SVG/06-受击.svg"},{"id":"kill","name":"击杀光束","group":"战斗反馈","duration":1.5666666666666667,"index":7,"frames30":47,"svg":"02-狗头/SVG/07-击杀光束.svg","event":{"type":"contact","at":0.316}},{"id":"morph","name":"仰啸巨化","group":"巨化形态","duration":1.6,"index":8,"frames30":48,"svg":"02-狗头/SVG/08-仰啸巨化.svg"},{"id":"guard","name":"风暴守势","group":"巨化形态","duration":2.4,"index":9,"frames30":72,"svg":"02-狗头/SVG/09-风暴守势.svg"},{"id":"giant1","name":"陨星重砸","group":"巨化形态","duration":1.5666666666666667,"index":10,"frames30":47,"svg":"02-狗头/SVG/10-陨星重砸.svg","event":{"type":"contact","at":0.316}},{"id":"giant2","name":"裂空横扫","group":"巨化形态","duration":1.5666666666666667,"index":11,"frames30":47,"svg":"02-狗头/SVG/11-裂空横扫.svg","event":{"type":"contact","at":0.316}},{"id":"giant3","name":"星潮上挑","group":"巨化形态","duration":1.5666666666666667,"index":12,"frames30":47,"svg":"02-狗头/SVG/12-星潮上挑.svg","event":{"type":"contact","at":0.316}},{"id":"recast","name":"二段爆发","group":"巨化形态","duration":1.6,"index":13,"frames30":48,"svg":"02-狗头/SVG/13-二段爆发.svg"},{"id":"land","name":"收势复原","group":"巨化形态","duration":1.4,"index":14,"frames30":42,"svg":"02-狗头/SVG/14-收势复原.svg"},{"id":"victory","name":"胜利","group":"收场","duration":3.2,"index":15,"frames30":96,"svg":"02-狗头/SVG/15-胜利.svg"},{"id":"death","name":"常态阵亡","group":"收场","duration":2.2,"index":16,"frames30":66,"svg":"02-狗头/SVG/16-常态阵亡.svg"},{"id":"fall","name":"巨化阵亡","group":"收场","duration":2.2,"index":17,"frames30":66,"svg":"02-狗头/SVG/17-巨化阵亡.svg"},{"id":"ult","name":"完整大招","group":"大招全程","duration":6,"index":18,"frames30":180,"svg":"02-狗头/SVG/18-完整大招.svg"}]}};
+TiWi.garen=function(window){
+"use strict";
+const source="<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:inkscape=\"http://www.inkscape.org/namespaces/inkscape\" width=\"1200\" height=\"1200\" viewBox=\"7 1 1200 1200\" role=\"img\" aria-labelledby=\"name info\">\n<title id=\"name\">盖伦 · 破晓先锋</title>\n<desc id=\"info\">三分之四侧身的静态矢量插画。群青披风向左扬起，银白肩铠饰有金翼，剑身斜向右下。</desc>\n<defs>\n  <linearGradient id=\"h-skin\" x1=\".16\" y1=\".73\" x2=\".91\" y2=\".12\">\n    <stop stop-color=\"#f6b695\"/>\n    <stop offset=\".35\" stop-color=\"#ffccad\"/>\n    <stop offset=\".8\" stop-color=\"#ffd1b4\"/>\n    <stop offset=\"1\" stop-color=\"#ffba93\"/>\n  </linearGradient>\n  <linearGradient id=\"h-rim\" x2=\"0\" y2=\"1\">\n    <stop stop-color=\"#dd8475\"/>\n    <stop offset=\"1\" stop-color=\"#9e5053\"/>\n  </linearGradient>\n  <linearGradient id=\"h-hair\" x1=\".35\" y1=\"0\" x2=\".53\" y2=\".91\">\n    <stop stop-color=\"#773f42\"/>\n    <stop offset=\".34\" stop-color=\"#68373d\"/>\n    <stop offset=\".71\" stop-color=\"#40212e\"/>\n    <stop offset=\"1\" stop-color=\"#291425\"/>\n  </linearGradient>\n  <linearGradient id=\"h-copper\" x1=\"0\" y1=\"0\" x2=\".9\" y2=\".35\">\n    <stop stop-color=\"#874749\"/>\n    <stop offset=\".46\" stop-color=\"#cc7662\"/>\n    <stop offset=\"1\" stop-color=\"#a5534d\"/>\n  </linearGradient>\n  <linearGradient id=\"h-iris\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop stop-color=\"#1a1640\"/>\n    <stop offset=\".49\" stop-color=\"#343bb9\"/>\n    <stop offset=\"1\" stop-color=\"#248fff\"/>\n  </linearGradient>\n  <linearGradient id=\"h-shadow\" x1=\".2\" x2=\".9\" y2=\".34\">\n    <stop stop-color=\"#47212e\"/>\n    <stop offset=\"1\" stop-color=\"#1b0d20\"/>\n  </linearGradient>\n  <linearGradient id=\"ar-gold\" x1=\"0\" y1=\"0\" x2=\".51\" y2=\"1\">\n    <stop stop-color=\"#ffda80\"/>\n    <stop offset=\".55\" stop-color=\"#f4b75c\"/>\n    <stop offset=\"1\" stop-color=\"#db8c4c\"/>\n  </linearGradient>\n  <linearGradient id=\"ar-gilding\" x1=\".4\" y1=\".2\" x2=\".62\" y2=\"1\">\n    <stop stop-color=\"#ffd87d\"/>\n    <stop offset=\".37\" stop-color=\"#ecac5b\"/>\n    <stop offset=\"1\" stop-color=\"#9f5e40\"/>\n  </linearGradient>\n  <linearGradient id=\"ar-steel\" x1=\".65\" y1=\".1\" x2=\".27\" y2=\"1\">\n    <stop stop-color=\"#d4c3dd\"/>\n    <stop offset=\".48\" stop-color=\"#ad99bf\"/>\n    <stop offset=\".76\" stop-color=\"#a18bb4\"/>\n    <stop offset=\"1\" stop-color=\"#bbabc9\"/>\n  </linearGradient>\n  <linearGradient id=\"ar-iron\" x1=\"0\" y1=\".35\" x2=\".85\" y2=\".77\">\n    <stop stop-color=\"#58416f\"/>\n    <stop offset=\".35\" stop-color=\"#806b96\"/>\n    <stop offset=\".72\" stop-color=\"#ad98c0\"/>\n    <stop offset=\"1\" stop-color=\"#8e77a3\"/>\n  </linearGradient>\n  <linearGradient id=\"ar-blue\" x1=\".05\" y1=\".18\" x2=\".84\" y2=\".75\">\n    <stop stop-color=\"#382491\"/>\n    <stop offset=\".43\" stop-color=\"#2b1e76\"/>\n    <stop offset=\"1\" stop-color=\"#312181\"/>\n  </linearGradient>\n  <linearGradient id=\"cl-royal\" x1=\"117\" y1=\"722\" x2=\"396\" y2=\"1025\" gradientUnits=\"userSpaceOnUse\">\n    <stop stop-color=\"#4534c9\"/>\n    <stop offset=\".39\" stop-color=\"#3e2ab3\"/>\n    <stop offset=\"1\" stop-color=\"#442fc1\"/>\n  </linearGradient>\n  <linearGradient id=\"cl-deep\" x1=\"175\" y1=\"802\" x2=\"450\" y2=\"948\" gradientUnits=\"userSpaceOnUse\">\n    <stop stop-color=\"#23174e\"/>\n    <stop offset=\".52\" stop-color=\"#2b1c67\"/>\n    <stop offset=\"1\" stop-color=\"#271b61\"/>\n  </linearGradient>\n  <linearGradient id=\"cl-inset\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\".7\">\n    <stop stop-color=\"#1a0d2e\"/>\n    <stop offset=\"1\" stop-color=\"#29184f\"/>\n  </linearGradient>\n  <linearGradient id=\"cl-trim\" x1=\"105\" y1=\"933\" x2=\"370\" y2=\"1105\" gradientUnits=\"userSpaceOnUse\">\n    <stop stop-color=\"#d58d48\"/>\n    <stop offset=\".22\" stop-color=\"#e6a85e\"/>\n    <stop offset=\".34\" stop-color=\"#ffc779\"/>\n    <stop offset=\".47\" stop-color=\"#f9bc66\"/>\n    <stop offset=\".55\" stop-color=\"#ce8945\"/>\n    <stop offset=\".86\" stop-color=\"#ffc972\"/>\n    <stop offset=\"1\" stop-color=\"#de974c\"/>\n  </linearGradient>\n  <linearGradient id=\"cl-thread\" x1=\".44\" y1=\"0\" x2=\".63\" y2=\"1\">\n    <stop stop-color=\"#ffc879\"/>\n    <stop offset=\".67\" stop-color=\"#f8b75d\"/>\n    <stop offset=\"1\" stop-color=\"#cd8542\"/>\n  </linearGradient>\n  <linearGradient id=\"cl-spur\">\n    <stop stop-color=\"#d78d42\"/>\n    <stop offset=\".28\" stop-color=\"#ffce73\"/>\n    <stop offset=\".46\" stop-color=\"#f9b945\"/>\n    <stop offset=\".67\" stop-color=\"#ffeca6\"/>\n    <stop offset=\".9\" stop-color=\"#e2a455\"/>\n    <stop offset=\"1\" stop-color=\"#bd753a\"/>\n  </linearGradient>\n  <linearGradient id=\"cl-steel\" x2=\".92\" y2=\".16\">\n    <stop stop-color=\"#76618f\"/>\n    <stop offset=\".46\" stop-color=\"#b59dc9\"/>\n    <stop offset=\".73\" stop-color=\"#d9c3dc\"/>\n    <stop offset=\"1\" stop-color=\"#8c78a3\"/>\n  </linearGradient>\n  <linearGradient id=\"cl-grip\" x2=\".91\" y2=\".08\">\n    <stop stop-color=\"#c78849\"/>\n    <stop offset=\".54\" stop-color=\"#efaf59\"/>\n    <stop offset=\".78\" stop-color=\"#ffc86a\"/>\n    <stop offset=\"1\" stop-color=\"#cb884a\"/>\n  </linearGradient>\n  <linearGradient id=\"f-sleeve\" x1=\"851\" y1=\"737\" x2=\"905\" y2=\"694\" gradientUnits=\"userSpaceOnUse\">\n    <stop stop-color=\"#281842\"/>\n    <stop offset=\".54\" stop-color=\"#332255\"/>\n    <stop offset=\"1\" stop-color=\"#493172\"/>\n  </linearGradient>\n  <linearGradient id=\"f-ring-far\" x1=\"871\" y1=\"788\" x2=\"965\" y2=\"735\" gradientUnits=\"userSpaceOnUse\">\n    <stop stop-color=\"#a06842\"/>\n    <stop offset=\".25\" stop-color=\"#c98242\"/>\n    <stop offset=\".41\" stop-color=\"#fac05d\"/>\n    <stop offset=\".58\" stop-color=\"#ffe5ab\"/>\n    <stop offset=\".81\" stop-color=\"#ffc86a\"/>\n    <stop offset=\"1\" stop-color=\"#ca8040\"/>\n  </linearGradient>\n  <linearGradient id=\"f-bracer-far\" x1=\"910\" y1=\"818\" x2=\"965\" y2=\"757\" gradientUnits=\"userSpaceOnUse\">\n    <stop stop-color=\"#73618e\"/>\n    <stop offset=\".34\" stop-color=\"#8b78a1\"/>\n    <stop offset=\".69\" stop-color=\"#b09ac1\"/>\n    <stop offset=\"1\" stop-color=\"#d3c1da\"/>\n  </linearGradient>\n  <linearGradient id=\"f-cuff-far\" x1=\"910\" y1=\"837\" x2=\"984\" y2=\"812\" gradientUnits=\"userSpaceOnUse\">\n    <stop stop-color=\"#915735\"/>\n    <stop offset=\".22\" stop-color=\"#c98542\"/>\n    <stop offset=\".49\" stop-color=\"#ffcf75\"/>\n    <stop offset=\".71\" stop-color=\"#ffe6a3\"/>\n    <stop offset=\"1\" stop-color=\"#e89e3d\"/>\n  </linearGradient>\n  <linearGradient id=\"f-lilac\" x1=\".32\" y1=\"0\" x2=\".6\" y2=\"1\">\n    <stop stop-color=\"#ecdeef\"/>\n    <stop offset=\".29\" stop-color=\"#bba6cb\"/>\n    <stop offset=\".67\" stop-color=\"#a48db6\"/>\n    <stop offset=\"1\" stop-color=\"#89739e\"/>\n  </linearGradient>\n  <linearGradient id=\"f-grip\" x1=\"940\" y1=\"841\" x2=\"967\" y2=\"900\" gradientUnits=\"userSpaceOnUse\">\n    <stop stop-color=\"#dbc9e2\"/>\n    <stop offset=\".38\" stop-color=\"#a78eb5\"/>\n    <stop offset=\".78\" stop-color=\"#86719c\"/>\n    <stop offset=\"1\" stop-color=\"#66547f\"/>\n  </linearGradient>\n  <linearGradient id=\"f-underplate\" x1=\"435\" y1=\"633\" x2=\"521\" y2=\"689\" gradientUnits=\"userSpaceOnUse\">\n    <stop stop-color=\"#aa97be\"/>\n    <stop offset=\".43\" stop-color=\"#bcacce\"/>\n    <stop offset=\"1\" stop-color=\"#6b5784\"/>\n  </linearGradient>\n  <linearGradient id=\"f-ring-near\" x1=\"374\" y1=\"697\" x2=\"514\" y2=\"705\" gradientUnits=\"userSpaceOnUse\">\n    <stop stop-color=\"#ffe596\"/>\n    <stop offset=\".15\" stop-color=\"#efaa53\"/>\n    <stop offset=\".38\" stop-color=\"#ffda89\"/>\n    <stop offset=\".61\" stop-color=\"#fff1c9\"/>\n    <stop offset=\".77\" stop-color=\"#ffc36b\"/>\n    <stop offset=\"1\" stop-color=\"#c38443\"/>\n  </linearGradient>\n  <linearGradient id=\"f-bracer-near\" x1=\"377\" y1=\"732\" x2=\"488\" y2=\"747\" gradientUnits=\"userSpaceOnUse\">\n    <stop stop-color=\"#c9b7da\"/>\n    <stop offset=\".16\" stop-color=\"#a18bb4\"/>\n    <stop offset=\".43\" stop-color=\"#b29dbf\"/>\n    <stop offset=\".65\" stop-color=\"#c9b4d1\"/>\n    <stop offset=\"1\" stop-color=\"#9781ad\"/>\n  </linearGradient>\n  <linearGradient id=\"f-cuff-near\" x1=\"372\" y1=\"773\" x2=\"475\" y2=\"771\" gradientUnits=\"userSpaceOnUse\">\n    <stop stop-color=\"#ffc963\"/>\n    <stop offset=\".33\" stop-color=\"#eaa54c\"/>\n    <stop offset=\".6\" stop-color=\"#ffdc84\"/>\n    <stop offset=\".86\" stop-color=\"#f4ad50\"/>\n    <stop offset=\"1\" stop-color=\"#c78843\"/>\n  </linearGradient>\n  <linearGradient id=\"f-palm\" x1=\"376\" y1=\"826\" x2=\"467\" y2=\"814\" gradientUnits=\"userSpaceOnUse\">\n    <stop stop-color=\"#d4c5de\"/>\n    <stop offset=\".32\" stop-color=\"#b9a4ca\"/>\n    <stop offset=\".67\" stop-color=\"#c4aed1\"/>\n    <stop offset=\"1\" stop-color=\"#a791bc\"/>\n  </linearGradient>\n  <linearGradient id=\"f-fingers\" x1=\"410\" y1=\"843\" x2=\"402\" y2=\"889\" gradientUnits=\"userSpaceOnUse\">\n    <stop stop-color=\"#967fa9\"/>\n    <stop offset=\".46\" stop-color=\"#826c99\"/>\n    <stop offset=\"1\" stop-color=\"#63517d\"/>\n  </linearGradient>\n  <linearGradient id=\"s-metal\" x1=\".09\" x2=\".8\" y1=\".48\" y2=\".03\">\n    <stop stop-color=\"#aa97ba\"/>\n    <stop offset=\".27\" stop-color=\"#e4d7eb\"/>\n    <stop offset=\".56\" stop-color=\"#fbf8ff\"/>\n    <stop offset=\"1\" stop-color=\"#b09cbe\"/>\n  </linearGradient>\n  <linearGradient id=\"s-steel\" x1=\"701\" y1=\"843\" x2=\"631\" y2=\"1052\" gradientUnits=\"userSpaceOnUse\">\n    <stop stop-color=\"#dfcbed\"/>\n    <stop offset=\".6\" stop-color=\"#ac95bf\"/>\n    <stop offset=\"1\" stop-color=\"#755f8f\"/>\n  </linearGradient>\n  <linearGradient id=\"s-gold\" x1=\".04\" x2=\".69\" y1=\".68\" y2=\".14\">\n    <stop stop-color=\"#975029\"/>\n    <stop offset=\".23\" stop-color=\"#d8853d\"/>\n    <stop offset=\".4\" stop-color=\"#ffbf68\"/>\n    <stop offset=\".63\" stop-color=\"#fff1af\"/>\n    <stop offset=\".82\" stop-color=\"#f4b353\"/>\n    <stop offset=\"1\" stop-color=\"#d08036\"/>\n  </linearGradient>\n  <linearGradient id=\"s-shadow\" x1=\"0\" x2=\".95\" y1=\".75\" y2=\".3\">\n    <stop stop-color=\"#84442d\"/>\n    <stop offset=\".42\" stop-color=\"#ce823e\"/>\n    <stop offset=\".68\" stop-color=\"#ffc569\"/>\n    <stop offset=\"1\" stop-color=\"#cf7131\"/>\n  </linearGradient>\n  <linearGradient id=\"s-jewel\" x1=\"0\" y1=\".7\" x2=\".88\" y2=\".2\">\n    <stop stop-color=\"#311385\"/>\n    <stop offset=\".6\" stop-color=\"#2852fc\"/>\n    <stop offset=\"1\" stop-color=\"#794ee6\"/>\n  </linearGradient>\n</defs>\n<g id=\"cape\" stroke-linejoin=\"round\" stroke-linecap=\"round\" inkscape:label=\"披风\" inkscape:groupmode=\"layer\">\n  <path d=\"M285 524Q323 455 392 453L545 481L672 535 755 995 715 1065Q682 1043 645 1060C583 1084 518 1050 451 1031Q413 1015 385 1057Q368 1083 392 1113C333 1107 247 1079 218 1045Q197 1023 238 957C211 928 172 901 142 923Q118 941 123 979C67 932 35 889 53 831C69 777 141 718 207 676Q198 650 168 623Q203 536 285 524Z\" fill=\"url(#cl-royal)\" stroke=\"#190c25\" stroke-width=\"13\"/>\n  <g id=\"cl-cape-roll\">\n    <path d=\"M295 516Q339 452 404 457Q358 469 308 506Z\" fill=\"#614df4\"/>\n    <path d=\"M284 523Q325 485 392 513L375 552L291 534Z\" fill=\"#1e1036\"/>\n    <path d=\"M173 622Q229 504 380 519L374 532Q306 527 286 540L260 560L294 560Q213 577 181 617L189 643Z\" fill=\"url(#cl-thread)\"/>\n    <path d=\"M175 621L190 611L206 648Z\" fill=\"#d38b48\"/>\n    <path d=\"M184 615C238 579 332 594 436 636L454 729L359 683L386 623C319 621 276 632 207 677Q202 649 184 615Z\" fill=\"url(#cl-inset)\"/>\n    <path d=\"M203 679Q289 611 391 623\" fill=\"none\" stroke=\"#1b0d2c\" stroke-width=\"9\"/>\n    <path d=\"M283 523Q323 512 391 521\" fill=\"none\" stroke=\"#1a0e28\" stroke-width=\"10\"/>\n  </g>\n  <g id=\"cl-cape-folds\">\n    <path d=\"M321 629Q364 624 419 639L472 726L387 702C337 690 264 712 230 731Q269 665 321 629Z\" fill=\"url(#cl-deep)\"/>\n    <path d=\"M100 856Q165 757 374 678L507 718L359 841C290 805 193 846 148 876L109 927Z\" fill=\"url(#cl-deep)\"/>\n    <path d=\"M365 704L534 596L700 699L724 1049C688 1038 659 1043 635 1057Q587 1072 461 1027C424 1012 396 1025 371 1089Q351 1031 402 925L266 1003L258 981L309 848Z\" fill=\"url(#cl-deep)\"/>\n    <path d=\"M527 741L698 802L727 1042Q692 1025 650 1038L635 1056L613 1060L665 970L491 985Z\" fill=\"#251955\"/>\n    <path d=\"M649 1028L664 971L729 1007L727 1047Q681 1030 650 1042Z\" fill=\"#3d2bad\"/>\n    <path d=\"M647 1025L653 1037Q679 1027 715 1035L719 1057Q685 1035 636 1058Z\" fill=\"#ac6b42\"/>\n    <path d=\"M238 958Q253 946 269 948L257 984Q231 1014 222 1041C204 1023 223 981 238 958Z\" fill=\"#21112f\"/>\n    <path d=\"M58 836Q77 773 190 693C146 728 112 776 107 845Q104 881 115 917Q127 889 150 875C193 866 249 891 270 943L258 979C238 935 184 896 146 913Q119 925 117 965Q73 897 98 795Q78 811 58 836Z\" fill=\"url(#cl-trim)\"/>\n    <path d=\"M98 795Q115 755 174 706Q101 759 58 836Q80 811 98 795Z\" fill=\"#ffc676\"/>\n    <path d=\"M234 1014Q288 1062 371 1086L380 1106Q278 1091 225 1040Q225 1029 234 1014Z\" fill=\"url(#cl-trim)\"/>\n    <path d=\"M235 958Q212 931 182 921C149 911 122 938 123 977M254 986Q231 1011 220 1039M378 1098Q368 1061 402 1037C424 1019 449 1031 475 1040\" fill=\"none\" stroke=\"#1b0d27\" stroke-width=\"9\"/>\n  </g>\n</g>\n<g id=\"legs\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#180b23\" inkscape:label=\"腿与靴甲\" inkscape:groupmode=\"layer\">\n  <path d=\"M522 861L726 847L801 936L796 1001L692 1003L674 936L655 939Q628 969 589 1022L486 996Z\" fill=\"#23163b\" stroke-width=\"12\"/>\n  <g id=\"cl-far-leg\">\n    <path d=\"M690 996L735 924L823 931L797 1027L798 1056L812 1079L802 1093L816 1107Q843 1095 866 1151Q846 1160 756 1153L696 1150L706 1119L697 1107L716 1081L709 1047L698 1042L698 1028L688 1004Z\" fill=\"#8d779d\" stroke-width=\"13\"/>\n    <path d=\"M707 1041L761 1011L799 1025L790 1067L722 1099Z\" fill=\"#816d98\" stroke-width=\"8\"/>\n    <path d=\"M764 1019L796 1028L789 1064L753 1080Z\" fill=\"#a08ab5\" stroke=\"none\"/>\n    <path d=\"M691 1004L719 950L794 991L761 1015L706 1048Z\" fill=\"#9984aa\" stroke-width=\"8\"/>\n    <path d=\"M699 1034L766 1004L751 1019L706 1047Z\" fill=\"#c2864d\" stroke-width=\"5\"/>\n    <path d=\"M720 1083L792 1060L813 1107L757 1148L702 1149Z\" fill=\"#76638f\" stroke-width=\"7\"/>\n    <path d=\"M780 1098L797 1091L812 1105L797 1115Z\" fill=\"#eadbf0\" stroke=\"none\"/>\n    <path d=\"M699 1107L714 1088L727 1099Q767 1070 793 1065L811 1081Q765 1090 726 1127Z\" stroke-width=\"8\" fill=\"url(#cl-spur)\"/>\n    <path d=\"M706 1119L727 1130L734 1124L762 1142L758 1152L701 1150Z\" fill=\"#806b98\" stroke-width=\"7\"/>\n    <path d=\"M755 1146Q784 1115 815 1107Q844 1102 862 1146L864 1152Q812 1158 761 1153Z\" fill=\"url(#cl-steel)\" stroke-width=\"9\"/>\n    <path d=\"M801 1119Q825 1105 837 1118L852 1135L839 1136Q822 1124 801 1119Z\" fill=\"#fff7fa\" stroke=\"none\"/>\n    <path d=\"M762 1148L775 1136Q810 1139 854 1134L863 1150Q832 1157 761 1153Z\" fill=\"url(#cl-grip)\" stroke-width=\"5\"/>\n  </g>\n  <g id=\"cl-near-leg\">\n    <path d=\"M479 933L581 911L620 1010Q587 1038 577 1078L581 1092L568 1104L573 1121Q597 1137 598 1166C561 1178 486 1176 446 1162Q450 1135 457 1112L447 1096Q489 1061 478 1018L454 992Z\" stroke-width=\"13\" fill=\"#21112f\"/>\n    <path d=\"M458 990L477 940L558 943L541 976L480 1011Z\" fill=\"#9a829d\" stroke-width=\"6\"/>\n    <path d=\"M464 985L470 968L491 982L475 1007Z\" fill=\"url(#cl-grip)\" stroke=\"none\"/>\n    <path d=\"M479 1009L539 971L592 965L621 1011Q584 1047 572 1078L473 1077Q490 1041 479 1009Z\" fill=\"url(#cl-steel)\" stroke-width=\"11\"/>\n    <path d=\"M488 1019L485 1010Q510 988 543 978L586 981L608 1001Q547 967 488 1019Z\" fill=\"#77618b\" stroke=\"none\"/>\n    <path d=\"M549 990L567 1004L543 1046L520 1046Q543 1013 549 990Z\" fill=\"#fff9fc\" stroke=\"none\"/>\n    <path d=\"M562 1128Q565 1096 538 1062L469 1087L451 1163L480 1166Z\" fill=\"url(#cl-steel)\" stroke-width=\"8\"/>\n    <path d=\"M518 1077L529 1076Q523 1098 537 1112L503 1123Q505 1097 518 1077Z\" fill=\"#fff9fd\" stroke=\"none\"/>\n    <path d=\"M449 1094Q492 1048 544 1046Q570 1057 581 1090L570 1099Q558 1078 537 1071Q495 1073 460 1106Z\" fill=\"url(#cl-spur)\" stroke-width=\"8\"/>\n    <path d=\"M522 1053L543 1049L537 1067L511 1072Z\" stroke=\"none\" fill=\"#fff1b3\"/>\n    <path d=\"M459 1133L481 1149L474 1168L451 1163Z\" fill=\"#816a97\" stroke-width=\"7\"/>\n    <path d=\"M473 1166Q488 1120 539 1115Q585 1120 597 1166Q545 1177 473 1166Z\" fill=\"url(#cl-steel)\" stroke-width=\"9\"/>\n    <path d=\"M515 1126L535 1120Q553 1134 560 1151L543 1153Q535 1136 509 1130Z\" fill=\"#fff9fe\" stroke=\"none\"/>\n    <path d=\"M473 1166L481 1150Q543 1156 589 1149L596 1166Q549 1174 473 1166Z\" fill=\"url(#cl-grip)\" stroke-width=\"5\"/>\n  </g>\n</g>\n<g id=\"skirt\" stroke=\"#1a0b26\" stroke-linejoin=\"round\" stroke-linecap=\"round\" inkscape:label=\"裙甲\" inkscape:groupmode=\"layer\">\n  <path d=\"M567 782L620 766L706 764L791 775L852 764L868 827L918 961L881 978Q772 987 675 960L527 920L501 870Z\" fill=\"#271844\" stroke-width=\"13\"/>\n  <path d=\"M693 814L766 786L814 805L825 960L710 930Z\" fill=\"#40296b\" stroke-width=\"10\"/>\n  <path d=\"M712 872L726 919L782 923L767 826L742 862Z\" fill=\"#412a70\" stroke=\"none\"/>\n  <path d=\"M611 815L704 771L772 793L719 927L568 881Z\" fill=\"#392783\" stroke-width=\"10\"/>\n  <path d=\"M703 895L740 797L762 799L724 909Z\" fill=\"url(#cl-thread)\" stroke-width=\"7\"/>\n  <path d=\"M563 816L615 768L686 763L750 791L684 856L584 866L555 854Z\" fill=\"url(#cl-steel)\" stroke-width=\"11\"/>\n  <path d=\"M614 832L671 798L687 797L654 841L643 849L682 851L722 811L731 805L679 808Z\" stroke=\"none\" fill=\"#e1cfea\"/>\n  <path d=\"M656 851L676 826L704 815L725 804L729 805L681 850Z\" stroke=\"none\" fill=\"#fff8fd\"/>\n  <path d=\"M606 811Q666 779 734 804L741 795L655 768Z\" fill=\"#78618c\" stroke=\"none\"/>\n  <path d=\"M767 785L844 768L916 961L880 973L794 949Z\" fill=\"#34238a\" stroke-width=\"12\"/>\n  <path d=\"M775 796L827 845L849 792L834 788L817 799Z\" fill=\"#231759\" stroke=\"none\"/>\n  <path d=\"M783 854L812 911L884 928L885 947L867 951L798 931Z\" fill=\"#39278b\" stroke=\"none\"/>\n  <path d=\"M842 793L863 811L899 881L866 869L839 796Z\" fill=\"url(#cl-thread)\" stroke-width=\"8\"/>\n  <path d=\"M789 858L821 906L890 925L889 903L911 956L878 953L803 930Z\" fill=\"url(#cl-thread)\" stroke=\"none\"/>\n  <path d=\"M879 947L908 956L884 968L875 965Z\" fill=\"#a66a40\" stroke=\"none\"/>\n  <path d=\"M801 932L878 948L876 966L842 958Z\" fill=\"#231131\" stroke=\"none\"/>\n</g>\n<g id=\"farArm\" stroke-linejoin=\"round\" stroke-linecap=\"round\" inkscape:label=\"远侧手臂\" inkscape:groupmode=\"layer\">\n  <g id=\"f-far-sleeve\">\n    <path fill=\"#1c0d29\" d=\"M858 627 Q884 630 908 641 L914 681 L925 706 L931 710 Q943 704 953 711 Q971 717 979 737 C980 748 972 756 974 768 Q975 784 985 800 L1001 824 L999 835 L1007 848 L996 885 Q994 896 986 899 Q967 911 941 916 Q932 915 922 905 L912 895 L900 873 Q898 865 901 856 L896 849 L898 830 Q889 818 871 810 L861 799 L855 781 L841 766 L844 737 L848 701Z\"/>\n    <path fill=\"url(#f-sleeve)\" d=\"M863 638 L894 645 L907 682 L912 713 L921 720 C904 727 880 749 869 769 L863 761 L863 746 L853 732 L854 707Z\"/>\n    <path fill=\"#28183f\" d=\"M863 641 L898 645 L908 682 L901 687 Q886 700 870 727 L893 718 Q877 734 875 744 L867 753 L863 746 L853 732Z\"/>\n    <path fill=\"#1d0e2d\" d=\"M862 647 L891 651 L907 681 Q878 707 856 723Z\"/>\n    <path fill=\"#513574\" d=\"M896 701 L906 691 L912 713 L921 720 Q904 729 880 751 L875 744 Q882 729 894 718 L873 727Z\"/>\n  </g>\n  <g id=\"f-far-bracer\">\n    <path fill=\"url(#f-ring-far)\" d=\"M869 786 C877 762 919 723 951 722 Q961 724 967 737 L966 746 C955 722 891 765 879 801 L870 796Z\"/>\n    <path fill=\"#ac6d3d\" d=\"M869 786 Q873 775 884 763 L895 771 Q883 787 879 801 L870 796Z\"/>\n    <path fill=\"#ffc25a\" d=\"M883 764 Q892 751 906 744 L916 752 Q902 761 895 771Z\"/>\n    <path fill=\"#fff9d7\" d=\"M907 742 Q917 734 923 732 L934 742 L918 750Z\"/>\n    <path fill=\"#ffdb84\" d=\"M924 732 Q931 727 939 726 L949 736 L934 742Z\"/>\n    <path fill=\"#fff8da\" d=\"M875 775 C889 749 932 720 951 722 C928 726 893 752 875 775Z\"/>\n    <path fill=\"url(#f-bracer-far)\" d=\"M885 800 C891 778 934 733 959 746 C956 762 958 779 969 792 C947 788 925 798 909 824 Q900 811 885 800Z\"/>\n    <path fill=\"#806c99\" d=\"M885 800 Q890 785 906 771 Q917 777 927 797 L924 804 Q914 811 909 824 Q900 811 885 800Z\"/>\n    <path fill=\"#a995bd\" d=\"M905 771 Q912 763 922 757 Q937 775 941 789 L931 796 L926 798 Q919 781 905 771Z\"/>\n    <path fill=\"#fdf3fb\" d=\"M921 757 Q929 749 940 747 L949 783 Q954 784 960 790 Q948 789 941 794 Q934 773 921 757Z\"/>\n    <path fill=\"#af9cc0\" d=\"M940 747 Q946 745 950 745 L955 778 L963 791 L955 787 L949 783Z\"/>\n    <path fill=\"#fbf3fa\" d=\"M952 745 Q956 745 959 746 Q956 774 969 792 L962 789 Q954 774 952 745Z\"/>\n    <path fill=\"#fff7fc\" d=\"M892 785 C905 761 940 734 959 746 C942 738 908 764 892 785Z\"/>\n    <path fill=\"#e5d9ec\" d=\"M911 820 Q932 791 965 792 C940 791 926 803 911 820Z\"/>\n    <path fill=\"url(#f-cuff-far)\" d=\"M911 827 C923 805 951 789 971 797 L987 819 C961 801 935 805 910 844Z\"/>\n    <path fill=\"#fff7d5\" d=\"M934 804 Q945 796 957 796 L965 808 Q957 807 949 811Z\"/>\n    <path fill=\"#fff6c9\" d=\"M915 822 Q938 789 971 797 C949 794 931 804 915 822Z\"/>\n    <path fill=\"#e29b46\" d=\"M965 808 L958 796 L971 797 L987 819 Q977 811 965 808Z\"/>\n  </g>\n  <g id=\"f-far-fist\">\n    <path fill=\"#1d0e2a\" d=\"M911 857 C919 830 949 800 972 814 Q993 824 1004 849 L989 890 Q966 904 939 911 Q917 898 906 870Z\"/>\n    <path fill=\"url(#f-lilac)\" d=\"M944 825 Q958 815 971 821 Q986 829 995 848 L989 865 Q976 854 962 849 L966 840 L959 845 Q955 832 944 825Z\"/>\n    <path fill=\"#f9effb\" d=\"M946 825 Q957 818 967 821 L985 842 Q967 835 960 842 Q956 832 946 825Z\"/>\n    <path fill=\"#e8daef\" d=\"M952 826 Q958 823 966 824 L978 838 L964 839Z\"/>\n    <path fill=\"#fff8ff\" d=\"M955 825 Q961 821 966 824 L974 837 L960 838Z\"/>\n    <path fill=\"#89749d\" d=\"M968 839 Q979 840 995 849 L989 865 Q977 854 961 849 L966 841Z\"/>\n    <path fill=\"url(#f-lilac)\" d=\"M928 844 Q933 830 940 829 Q950 832 954 843 Q947 856 940 863Z\"/>\n    <path fill=\"#af9abd\" d=\"M929 844 L936 838 L949 837 L951 843 L940 857Z\"/>\n    <path fill=\"#f7ecf9\" d=\"M937 837 Q941 826 945 836 L942 838Z\"/>\n    <path fill=\"url(#f-grip)\" d=\"M913 868 Q916 853 924 849 Q930 851 938 868 L925 884 Q917 879 913 868Z\"/>\n    <path fill=\"#a48eb7\" d=\"M915 866 L924 849 L937 868 L930 873 L919 862Z\"/>\n    <path fill=\"#d5c4e1\" d=\"M917 861 Q921 849 925 851 L922 857Z\"/>\n    <path fill=\"url(#f-grip)\" d=\"M928 892 L946 872 L949 873 Q957 859 962 856 Q972 857 986 873 L983 884 Q965 897 942 903 Q935 901 928 892Z\"/>\n    <path fill=\"#aa96bd\" d=\"M949 872 Q958 860 962 857 Q977 860 986 873 L983 884 Q968 875 949 872Z\"/>\n    <path fill=\"#cdb9d9\" d=\"M950 871 L962 857 L966 861 L957 870Z\"/>\n    <path fill=\"#af98bc\" d=\"M939 882 L946 873 L950 874 L957 889Z\"/>\n    <path fill=\"#9a80ad\" d=\"M929 892 L936 884 L939 892 L935 890 L934 894Z\"/>\n    <path fill=\"#75608d\" d=\"M934 896 L952 896 L971 891 Q957 900 942 903Z\"/>\n  </g>\n</g>\n<g id=\"body\" stroke-linejoin=\"round\" stroke-linecap=\"round\" inkscape:label=\"胸腹甲与腰带\" inkscape:groupmode=\"layer\">\n  <path fill=\"#1f0e27\" d=\"M512 537L543 474Q586 455 630 455L759 482L868 498L925 530L931 637L883 714L848 746L863 788L817 812L760 802L599 787L608 751L610 727L556 675Z\"/>\n  <g id=\"ar-abdomen\">\n    <path fill=\"#422d6b\" d=\"M635 726Q664 701 698 695L724 716L739 753L624 747Z\"/>\n    <path fill=\"#2b1e4d\" d=\"M635 726Q673 694 698 695L718 710L691 704Q668 711 657 727L665 745L634 740Z\"/>\n    <path fill=\"url(#ar-iron)\" stroke=\"#200f29\" stroke-width=\"9\" d=\"M697 692L719 655L815 656L863 686L848 732L839 753L808 781L728 747Q726 709 697 692Z\"/>\n    <path fill=\"#d9c7e2\" d=\"M731 720Q763 725 806 746Q824 727 837 725L836 735L831 749L808 773Q774 754 731 744Z\"/>\n    <path fill=\"#a38fb7\" d=\"M749 722Q778 730 806 750L830 728L828 749L808 767Q785 750 752 740Z\"/>\n    <path fill=\"#f8ebf4\" d=\"M733 719L757 725L767 748L746 743Z\"/>\n    <path fill=\"#df9c52\" stroke=\"#220e2a\" stroke-width=\"4.5\" d=\"M727 724L750 720L756 747L735 744ZM832 725L840 726L839 749L833 752Z\"/>\n    <path fill=\"url(#ar-steel)\" stroke=\"#210f28\" stroke-width=\"8.5\" d=\"M690 683Q748 654 809 649L866 681L841 722Q821 729 807 749Q759 713 724 724Q712 699 690 683Z\"/>\n    <path fill=\"#fbf2f7\" d=\"M716 679L750 669L776 723L746 716Z\"/>\n    <path fill=\"#dacedf\" d=\"M749 715Q775 722 806 741L838 714L831 722Q820 726 807 742L782 728Z\"/>\n    <path fill=\"#735d88\" d=\"M729 677Q753 673 773 683Q795 687 812 709Q829 695 840 691Q854 696 857 702L864 675L815 637L727 658Z\"/>\n    <path fill=\"url(#ar-gold)\" stroke=\"#211029\" stroke-width=\"5.5\" d=\"M690 686L719 677Q735 688 747 717L724 722Q712 701 690 697ZM836 723Q841 700 850 687L860 695L846 730Z\"/>\n    <path fill=\"#ffdf98\" d=\"M707 687L718 682Q730 690 741 712L726 694Z\"/>\n  </g>\n  <g id=\"ar-breastplate\">\n    <path fill=\"url(#ar-iron)\" stroke=\"#200d28\" stroke-width=\"10\" d=\"M567 677Q611 590 642 542L873 531L908 603L874 678L861 706Q852 686 840 680Q826 687 814 703Q792 679 754 669Q701 673 628 730Z\"/>\n    <path fill=\"#c4afce\" d=\"M592 693L641 663L675 689Q649 700 627 722Z\"/>\n    <path fill=\"#806a98\" d=\"M595 696L634 672L660 691L629 714Z\"/>\n    <path fill=\"#c7b3d3\" d=\"M652 615L691 614L725 644L684 661L658 645Z\"/>\n    <path fill=\"#fff5f9\" d=\"M658 624L719 671L690 683L644 645Z\"/>\n    <path fill=\"#f1e7f3\" d=\"M881 644Q872 677 861 694L855 689L868 671Z\"/>\n    <path fill=\"#69517c\" d=\"M635 587L677 581L894 569L877 634Q870 670 855 669L835 657L815 692L790 660Q734 670 702 630L651 610Z\"/>\n    <path fill=\"#211029\" d=\"M654 577L692 588L885 583L889 630Q881 660 853 669L837 661L816 692L795 656Q768 667 746 663L734 655Q709 654 695 630L689 620L657 612Z\"/>\n    <path fill=\"#3e2b9d\" d=\"M649 552L681 561L696 606Q677 602 653 590Z\"/>\n  </g>\n  <g id=\"ar-belt\">\n    <path fill=\"#25142c\" stroke=\"#200e26\" stroke-width=\"11\" d=\"M603 759Q692 739 749 753L810 766L848 749L865 788L821 813L760 805L593 793Z\"/>\n    <path fill=\"url(#ar-gold)\" d=\"M757 765L810 783L851 764L858 782L821 805L765 784Z\"/>\n    <path fill=\"#ffcd77\" d=\"M757 765L811 782L853 763L850 770L814 787L760 772Z\"/>\n    <path fill=\"#ffc569\" d=\"M810 783L824 779L821 805Z\"/>\n    <path fill=\"#d6914d\" stroke=\"#200f28\" stroke-width=\"10\" d=\"M588 794L610 763Q607 740 618 740Q693 731 745 743L771 805Q688 776 588 794Z\"/>\n    <path fill=\"#905535\" d=\"M600 786L616 763L615 753L673 749L647 780Z\"/>\n    <path fill=\"#bf8044\" d=\"M647 780L672 748L700 749L682 780Z\"/>\n    <path fill=\"#fff5b7\" d=\"M682 780L697 742L708 743L724 784Z\"/>\n    <path fill=\"#f7b965\" d=\"M616 755Q614 748 622 745Q683 738 742 748L746 757Q705 747 616 755Z\"/>\n    <path fill=\"#fff8d7\" d=\"M668 743L709 744L738 748L742 754L681 750Z\"/>\n    <path fill=\"#f3b85d\" d=\"M722 756L742 757L758 795L726 786Z\"/>\n  </g>\n</g>\n<g id=\"ar-far-pauldron\" stroke-linejoin=\"round\" stroke-linecap=\"round\" inkscape:label=\"远侧肩甲\" inkscape:groupmode=\"layer\">\n  <path fill=\"#1f0e27\" d=\"M844 521L883 501L931 482Q957 502 982 551Q986 609 969 630L982 675Q962 707 915 709L884 693L860 688L884 641L866 574Z\"/>\n  <path fill=\"url(#ar-steel)\" d=\"M896 512L927 497Q950 516 970 554L968 611L959 621L969 670L932 689L899 668L883 579Z\"/>\n  <path fill=\"#806c97\" d=\"M896 512L920 507Q947 532 923 589L890 563Z\"/>\n  <path fill=\"#fdf5f9\" d=\"M893 514L927 497Q952 521 968 552Q946 562 925 589Q942 549 924 509Q921 505 893 514Z\"/>\n  <path fill=\"#ecdeef\" d=\"M903 542Q915 551 923 591L890 573Z\"/>\n  <path fill=\"#715885\" d=\"M924 640L948 632Q947 640 934 646L930 648L936 655L906 653L917 618Z\"/>\n  <path fill=\"#fff4fa\" d=\"M952 632L960 628L969 668L962 670Z\"/>\n  <path fill=\"#1d0e26\" d=\"M890 585Q937 607 894 664L962 666L926 696L882 664Z\"/>\n  <path fill=\"#905337\" d=\"M891 671Q933 645 968 666L969 671Q955 688 925 693Q940 686 940 678Q926 663 891 671Z\"/>\n  <path fill=\"url(#ar-gold)\" d=\"M895 668Q926 638 956 664L966 659L969 669L951 675Q935 654 895 668Z\"/>\n  <path fill=\"url(#ar-gold)\" stroke=\"#1e0d25\" stroke-width=\"5\" d=\"M917 596Q935 571 972 553Q972 585 968 594L971 596Q967 625 957 623L948 623L951 628Q940 640 919 635L910 617Z\"/>\n  <path fill=\"#fff4bd\" d=\"M924 593Q939 572 969 558L938 584L930 596Z\"/>\n  <path fill=\"#220f26\" d=\"M925 606Q936 590 959 594L972 590L967 601Q933 595 925 606ZM938 613L960 621L952 625L949 631Z\"/>\n  <path fill=\"url(#ar-gilding)\" stroke=\"#1e0d27\" stroke-width=\"5\" d=\"M892 573Q935 588 934 623Q934 648 909 662L894 668Q924 613 880 599Z\"/>\n  <path fill=\"#fff2b0\" d=\"M897 579Q915 585 922 598L911 610Q899 596 890 593Z\"/>\n  <path fill=\"#985938\" d=\"M892 596Q929 608 912 653L898 666Q922 620 888 603Z\"/>\n</g>\n<g id=\"head\" stroke-linecap=\"round\" stroke-linejoin=\"round\" inkscape:label=\"头部\" inkscape:groupmode=\"layer\">\n  <title>头像 · 三分之四侧面</title>\n  <g id=\"h-mane\">\n    <path fill=\"#180e22\" d=\"M648 482Q594 494 527 469L478 432Q491 435 500 431Q466 406 432 424Q435 405 451 383Q402 369 388 309Q413 308 434 300Q380 270 414 177Q436 212 498 183Q455 151 497 84Q531 145 660 90Q686 77 719 81Q680 54 609 71C670 16 775 -3 862 82Q883 106 877 172Q905 154 877 108Q930 123 954 172Q952 195 942 214Q981 226 1009 269Q1014 323 976 373Q990 321 960 297Q956 355 899 392L824 442L758 522L637 503Z\"/>\n    <path fill=\"url(#h-hair)\" d=\"M416 196Q442 221 530 187Q475 171 497 105C524 147 596 128 638 113Q726 69 789 121Q745 74 663 50Q762 16 850 93Q876 118 859 190Q853 128 848 126Q799 112 764 127L670 294L606 380L543 419Q505 443 470 415L450 408L477 372Q428 368 406 319Q451 319 490 289Q437 311 420 242Z\"/>\n    <path fill=\"#472333\" d=\"M418 199Q412 260 461 292Q430 297 414 258Q411 226 418 199Z\"/>\n    <path fill=\"#5a2f38\" d=\"M516 445Q563 421 574 389L606 480L579 470Q530 479 497 441Z\"/>\n    <path fill=\"#2c1425\" d=\"M498 441Q535 432 542 416Q552 438 568 451Q527 462 498 441ZM643 321L668 416L606 402Z\"/>\n    <path fill=\"#1b0e23\" d=\"M469 236Q485 275 573 231L605 257L696 214L663 365L636 386L596 366Q536 343 491 371L515 358Q481 351 462 338Q504 337 533 318Q482 293 469 236Z\"/>\n    <path fill=\"#68363d\" d=\"M490 260Q526 281 595 256L651 287Q611 337 578 358L605 323Q573 343 511 343Q549 329 569 306Q515 296 490 260Z\"/>\n    <path fill=\"#9d524d\" d=\"M490 260Q528 278 573 266Q591 278 610 283L582 298L636 306Q564 330 523 339Q547 327 569 306Q514 296 490 260Z\"/>\n    <path fill=\"#361a2a\" d=\"M554 235Q621 262 680 222L696 252Q670 289 614 287Q570 272 554 235Z\"/>\n    <path fill=\"#150c20\" d=\"M579 298Q626 280 670 248L680 292Q621 317 579 298Z\"/>\n    <path fill=\"#65313a\" d=\"M639 346L658 405L625 348L648 324Z\"/>\n    <path fill=\"url(#h-hair)\" d=\"M835 240L899 156Q911 151 904 136Q922 145 939 173L924 212Q881 211 836 264Z\"/>\n    <path fill=\"url(#h-copper)\" d=\"M904 136Q928 151 939 172L891 206Q913 174 904 136Z\"/>\n    <path fill=\"url(#h-hair)\" d=\"M872 233Q929 201 997 272Q1002 300 990 332Q986 294 950 278Q947 324 915 361L881 381L839 288Z\"/>\n    <path fill=\"#b06056\" d=\"M906 224Q964 223 998 272Q970 257 948 249Q928 229 906 224Z\"/>\n    <path fill=\"#281122\" d=\"M891 230Q947 254 927 329Q926 283 893 269L915 328L897 373L865 264Z\"/>\n  </g>\n  <g id=\"h-neck\">\n    <path fill=\"#dd876d\" stroke=\"#190e26\" stroke-width=\"12\" d=\"M628 436L634 506L743 546L817 508L751 453Z\"/>\n    <path fill=\"#592536\" d=\"M644 456L707 516L783 511L775 461Z\"/>\n  </g>\n  <g id=\"h-face\">\n    <path fill=\"url(#h-skin)\" stroke=\"#190d21\" stroke-width=\"11.8\" d=\"M643 332Q651 266 714 242Q773 206 842 250Q867 247 875 257Q894 289 899 321L897 397L900 430Q900 456 867 490Q861 498 848 498Q779 496 697 484Q662 482 650 451Q628 468 590 457C558 447 531 412 552 377Q569 347 610 359Q629 364 655 402Q645 376 643 332Z\"/>\n    <path fill=\"#ef9f87\" d=\"M655 333Q673 294 716 273L739 285Q738 261 786 251Q804 246 836 270L863 262L891 318Q889 286 871 257Q863 252 839 260C778 216 706 229 655 301Z\"/>\n    <path fill=\"#f2ad94\" d=\"M660 344L669 416L648 411L610 365Q631 370 655 402L645 349Z\"/>\n    <path fill=\"#e59784\" d=\"M647 438Q660 461 716 472L787 489Q736 485 690 477Q665 474 650 452Q634 462 607 454Q636 454 647 438Z\"/>\n    <path fill=\"#f2ab8d\" d=\"M584 372Q559 382 556 403Q554 367 588 363Q608 360 621 372Q603 366 584 372Z\"/>\n    <path fill=\"url(#h-rim)\" d=\"M570 412C564 385 587 375 605 385Q623 393 632 418Q608 399 607 422Q606 431 622 436C597 438 582 419 604 400Q580 387 570 412Z\"/>\n    <path fill=\"#ffdbb7\" d=\"M579 397Q599 390 604 400Q590 395 583 410Z\"/>\n    <path fill=\"#f5b091\" d=\"M672 309Q723 295 813 334L830 352Q819 350 817 359L749 354L698 323Z\"/>\n    <path fill=\"#f3b397\" d=\"M848 375Q865 332 889 327L896 347L889 380L888 350Z\"/>\n    <path fill=\"#ffdfbb\" d=\"M810 384L740 388L718 378L754 398ZM855 395L864 401L843 410Z\"/>\n  </g>\n  <g id=\"h-eyes\">\n    <path fill=\"#1b1027\" d=\"M683 323Q739 328 809 350L822 366L806 361Q801 385 784 384Q750 385 732 377Q715 369 700 346Z\"/>\n    <path fill=\"#fff9f6\" d=\"M711 339L803 358Q799 381 783 380L746 377Q724 374 711 339Z\"/>\n    <path fill=\"#c6bcd3\" d=\"M711 339L800 356L801 366L720 352Z\"/>\n    <path fill=\"#1a122e\" d=\"M756 343L808 355L803 370Q800 382 784 382Q761 383 756 343Z\"/>\n    <path fill=\"url(#h-iris)\" d=\"M764 346L801 357Q801 379 785 379Q770 380 764 346Z\"/>\n    <path fill=\"#5998ff\" d=\"M773 363L781 359Q787 377 798 367Q793 389 773 363Z\"/>\n    <path fill=\"#1b1344\" d=\"M780 350L794 354Q794 369 788 369Q782 368 780 350Z\"/>\n    <path fill=\"#f2faff\" d=\"M769 352L775 355L771 359L766 356Z\"/>\n    <path fill=\"#190e22\" d=\"M854 372L859 355Q875 346 902 342L897 354L888 356Q885 387 875 386Q861 386 854 372Z\"/>\n    <path fill=\"#eee8f6\" d=\"M857 372L887 356Q884 385 874 383Q865 382 857 372Z\"/>\n    <path fill=\"#1a1231\" d=\"M866 363L889 354Q885 385 875 385Q866 382 866 363Z\"/>\n    <path fill=\"url(#h-iris)\" d=\"M870 364L885 356Q883 382 875 381Q870 379 870 364Z\"/>\n    <path fill=\"#151239\" d=\"M875 359L882 357Q880 370 877 371Q875 369 875 359Z\"/>\n    <path fill=\"#c9efff\" d=\"M871 364L874 366L871 369L869 367Z\"/>\n    <path fill=\"#1b1025\" d=\"M664 311L732 285Q740 283 746 286L821 329L814 312Q835 332 829 353L731 318Q696 311 664 311ZM857 354L862 337Q877 327 894 306L906 324Z\"/>\n    <path fill=\"#422037\" d=\"M682 310L736 288L779 315L731 297Z\"/>\n    <path fill=\"#241228\" d=\"M850 381L873 390L864 403L866 393Z\"/>\n    <path fill=\"#1a0e22\" d=\"M793 420Q813 425 867 422L862 427Q831 431 806 428Q799 428 793 420Z\"/>\n    <path fill=\"#d78471\" d=\"M821 434L851 432L843 435Z\"/>\n  </g>\n  <g id=\"h-fringe\">\n    <path fill=\"#1a0e22\" d=\"M416 196Q458 204 533 163L752 108L845 127Q867 174 842 261Q815 231 780 240Q750 242 730 261Q729 291 745 314Q702 299 691 268Q674 281 660 299Q648 332 668 376L653 365L667 416L647 410Q619 382 608 343L637 310Q570 302 528 226Q592 224 632 201L679 155L555 209L486 225Q427 251 416 196Z\"/>\n    <path fill=\"url(#h-hair)\" d=\"M417 196Q460 225 548 176L663 119Q730 87 782 120Q719 111 635 201Q584 225 528 226L543 243Q486 258 462 221Q443 217 417 196Z\"/>\n    <path fill=\"#b76759\" d=\"M417 196Q457 225 529 188Q495 212 460 218L469 239Q431 220 417 196Z\"/>\n    <path fill=\"#6a353b\" d=\"M498 105Q541 153 646 111L728 94L642 176L584 195Q511 186 498 105Z\"/>\n    <path fill=\"url(#h-copper)\" d=\"M498 105Q540 148 626 118L569 151L583 159Q521 151 498 105ZM604 159Q677 111 751 119Q693 131 649 190L664 146Z\"/>\n    <path fill=\"#bd685b\" d=\"M669 50Q777 16 854 95L818 78L831 106Q778 47 669 50Z\"/>\n    <path fill=\"url(#h-hair)\" d=\"M553 235Q599 236 642 206Q704 148 746 131Q786 129 836 139Q855 172 842 231Q829 194 804 185Q753 174 732 242Q717 281 732 308Q698 281 691 251Q630 307 553 235Z\"/>\n    <path fill=\"url(#h-copper)\" d=\"M553 235Q614 235 654 196Q718 130 755 131Q790 131 823 137Q743 136 698 199L707 170L631 225L598 240L648 245Q591 256 553 235Z\"/>\n    <path fill=\"#1a0d20\" d=\"M647 246Q674 237 699 197Q684 251 723 298L695 268L666 294Q650 313 658 354L643 339Q646 374 657 404Q634 384 625 348L647 319L650 288L685 260Z\"/>\n    <path fill=\"#582b34\" d=\"M625 348L644 329Q646 374 656 403Q633 377 625 348Z\"/>\n    <path fill=\"#1c0d20\" d=\"M725 281Q716 264 731 224Q751 173 805 160Q840 179 837 263Q786 231 763 243L731 266L732 294Z\"/>\n    <path fill=\"#341728\" d=\"M750 211Q796 148 834 237Q806 180 750 211Z\"/>\n    <path fill=\"#180d20\" d=\"M835 268Q854 240 881 227L912 270L874 264Q867 255 835 268Z\"/>\n  </g>\n</g>\n<g id=\"scarf\" stroke-linejoin=\"round\" stroke-linecap=\"round\" inkscape:label=\"蓝围巾与胸徽\" inkscape:groupmode=\"layer\">\n  <path fill=\"url(#ar-blue)\" stroke=\"#200f28\" stroke-width=\"11\" d=\"M610 491Q673 479 759 489L846 492Q869 493 887 504L889 526Q912 532 895 560Q874 601 815 612Q710 590 651 551Q639 523 610 491Z\"/>\n  <path fill=\"#432fbe\" d=\"M617 494Q737 479 825 533Q849 518 876 508Q882 515 873 536Q838 561 764 556Q854 594 884 554L895 534Q896 553 880 569Q833 596 794 585Q735 574 650 526L634 510Q691 522 753 545Q721 515 617 494Z\"/>\n  <path fill=\"#624df5\" d=\"M665 492Q761 486 826 533L813 535Q750 508 665 492Z\"/>\n  <path fill=\"#1f0e28\" d=\"M745 490Q782 498 825 533L867 511Q862 504 840 505L860 501Z\"/>\n  <path fill=\"#614bfa\" d=\"M847 505Q863 500 881 508Q894 522 844 542Q810 557 766 555Q831 532 869 512Q866 506 847 505Z\"/>\n  <path fill=\"#35258c\" d=\"M693 570L726 564L752 574L771 596Q715 582 693 570ZM784 601L771 584L807 592L844 589Q878 580 886 568Q870 595 821 605Z\"/>\n  <path fill=\"#1d0d2b\" d=\"M887 516L894 532L886 541L865 564Q880 539 887 516Z\"/>\n  <g id=\"ar-wing-badge\">\n    <path fill=\"url(#ar-gold)\" stroke=\"#200e26\" stroke-width=\"7.5\" d=\"M674 569Q715 589 797 614L815 590L837 615Q868 606 885 588Q892 612 882 621Q884 641 872 647Q864 662 854 665L836 655L816 689L795 651Q756 672 739 650Q706 647 694 617Q676 606 674 569Z\"/>\n    <path fill=\"#fff2ae\" d=\"M726 595L757 605L772 645L757 644Z\"/>\n    <path fill=\"#fff0bd\" d=\"M679 575L735 596L791 615L795 620L742 603L697 586ZM842 616Q868 608 883 596Q871 610 846 620Z\"/>\n    <path fill=\"#fff7bf\" d=\"M698 618Q726 624 755 623L785 628L743 627L715 624Z\"/>\n    <path fill=\"#21102b\" d=\"M682 605Q693 616 743 619Q774 621 792 628L788 633Q772 626 743 625Q701 623 691 617ZM728 642Q742 646 773 639L743 654ZM839 632Q865 625 884 616L886 621L842 636ZM855 642L874 645L873 652Z\"/>\n    <path fill=\"#fff2af\" d=\"M841 636L882 624Q877 629 844 639ZM777 637L752 653L746 652Z\"/>\n    <path fill=\"#f2b460\" stroke=\"#200e28\" stroke-width=\"7.5\" d=\"M814 593L844 635L816 687L789 632Z\"/>\n    <path fill=\"#fff4b3\" d=\"M814 600L825 634L793 632Z\"/>\n    <path fill=\"#fffdf1\" d=\"M814 601L815 625L794 632L825 634Z\"/>\n    <path fill=\"#ad6b40\" d=\"M793 632L825 634L816 680L806 655Z\"/>\n    <path fill=\"url(#ar-gold)\" d=\"M799 644L825 634L815 680Z\"/>\n    <path fill=\"#834832\" d=\"M825 634L840 635L816 680Z\"/>\n    <path fill=\"#fce09a\" d=\"M814 600L840 635L826 631Z\"/>\n  </g>\n</g>\n<g id=\"sword\" stroke-linejoin=\"round\" stroke-linecap=\"round\" inkscape:label=\"佩剑\" inkscape:groupmode=\"layer\">\n  <title>佩剑 · 银面与靛蓝菱石</title>\n  <g id=\"s-hilt\" stroke=\"#180d24\">\n    <path fill=\"#342147\" stroke-width=\"11\" d=\"M307 832L335 777L561 862L532 916Z\"/>\n    <path fill=\"#54316a\" stroke=\"none\" d=\"M324 800L344 789L503 855L501 866Z\"/>\n    <path fill=\"#201233\" stroke=\"none\" d=\"M328 819L504 881L475 891L313 835Z\"/>\n    <path fill=\"none\" stroke-width=\"4\" d=\"M371 798L350 845M403 800L381 855M444 818L427 875M475 834L449 889\"/>\n    <path fill=\"url(#s-gold)\" stroke-width=\"11\" d=\"M282 793Q311 750 331 759L356 787Q322 797 333 837L309 845Q289 838 282 793Z\"/>\n    <path fill=\"url(#s-shadow)\" stroke=\"none\" d=\"M288 793L325 810L327 832L309 837Q295 829 288 793Z\"/>\n    <path fill=\"#fff3a1\" stroke=\"none\" d=\"M308 767L321 764L333 785L324 794Z\"/>\n    <path fill=\"none\" stroke=\"#44243b\" stroke-width=\"4\" d=\"M308 839Q295 785 340 770\"/>\n  </g>\n  <g id=\"s-silver\">\n    <path fill=\"url(#s-metal)\" d=\"M589 836L1082 1057L1161 1131L1012 1100L526 945Z\"/>\n    <path fill=\"url(#s-steel)\" d=\"M524 875L1151 1127L1010 1100L523 942Z\"/>\n    <path fill=\"#7c648c\" d=\"M532 878L589 836L650 864L629 874L660 907L619 894L592 914L558 917L590 962L510 939Z\"/>\n    <path fill=\"#a892b2\" d=\"M580 915L619 905L666 942L588 956Z\"/>\n    <path fill=\"#fffaff\" d=\"M634 862L698 891L724 928L661 905ZM854 956L929 990L958 1020L878 989ZM915 977L941 990L960 1016L951 1012Z\"/>\n    <path fill=\"#dac9e4\" d=\"M635 911L695 933L731 1007L678 986ZM1000 1068L1045 1085L1073 1111L1018 1100Z\" opacity=\".5\"/>\n    <path fill=\"#fff5f9\" d=\"M581 891L1052 1081L1115 1109L590 906Z\"/>\n    <path fill=\"#fcc36a\" d=\"M581 884L1008 1057L1056 1081L583 899Z\"/>\n    <path fill=\"#b36638\" d=\"M584 884L1008 1057L1056 1081L583 892Z\"/>\n    <path fill=\"#fffef5\" d=\"M649 868L1083 1060L1145 1117L1080 1067Z\"/>\n    <path fill=\"none\" stroke=\"#190e23\" stroke-width=\"10.5\" d=\"M589 836L1082 1057L1161 1131L1012 1100L526 945Z\"/>\n    <path fill=\"#180e22\" d=\"M1079 1061L1169 1136L1010 1098L1147 1122Z\"/>\n  </g>\n  <g id=\"s-wings\">\n    <path fill=\"url(#s-gold)\" stroke=\"#1a0d23\" stroke-width=\"11\" d=\"M388 905Q462 918 483 856L466 821L512 817Q543 797 505 759Q553 752 593 789Q638 831 665 825Q640 873 585 861L610 903L546 902Q591 943 576 1003Q551 962 498 959Q416 951 388 905Z\"/>\n    <path fill=\"#ffdf89\" d=\"M517 765Q552 763 583 789Q616 821 654 830Q604 840 558 810L548 790Z\"/>\n    <path fill=\"url(#s-shadow)\" d=\"M517 765Q541 770 562 794Q597 833 650 830Q610 850 559 818Q581 850 633 854Q605 863 573 854L554 827L540 830Q565 799 517 765Z\"/>\n    <path fill=\"#fff1b5\" d=\"M525 765Q555 767 581 790L624 819Q588 808 565 790Z\"/>\n    <path fill=\"url(#s-shadow)\" d=\"M397 911Q482 929 517 899Q553 909 571 961Q538 926 511 929L509 952Q429 948 397 911Z\"/>\n    <path fill=\"#ffde85\" d=\"M412 916Q474 917 519 892L565 941Q551 924 511 926L502 946Q466 928 412 916Z\"/>\n    <path fill=\"#fff0ae\" d=\"M410 916L497 907L477 921Z\"/>\n    <path fill=\"none\" stroke=\"#30152c\" stroke-width=\"6\" d=\"M548 786Q568 819 556 836M559 813Q594 845 651 829M397 909Q468 930 522 892\"/>\n    <path fill=\"url(#s-gold)\" stroke=\"#211126\" stroke-width=\"7.5\" d=\"M466 821L558 829L605 901L511 899Q504 867 466 821Z\"/>\n    <path fill=\"#fff4bb\" d=\"M472 825L554 833L502 840Z\"/>\n    <path fill=\"#b26732\" d=\"M515 893L561 867L600 897Z\"/>\n    <path fill=\"url(#s-jewel)\" stroke=\"#301630\" stroke-width=\"4.7\" d=\"M496 836L554 841L581 887L524 885Z\"/>\n    <path fill=\"#9aabff\" d=\"M496 836L546 853L554 841Z\"/>\n    <path fill=\"#fffaff\" d=\"M523 840L547 854L553 844Z\"/>\n    <path fill=\"#252297\" d=\"M498 837L541 860L524 885Z\"/>\n    <path fill=\"#171466\" d=\"M542 862L580 885L526 884Z\"/>\n    <path fill=\"#687bf5\" d=\"M542 862L526 884L524 882Z\"/>\n    <path fill=\"#a6cdff\" d=\"M546 853L552 842L558 849L557 864Z\"/>\n    <path fill=\"#fff\" d=\"M548 853L552 843L556 854L566 858L556 860L554 869L551 859L539 855Z\"/>\n  </g>\n</g>\n<g id=\"nearArm\" stroke-linejoin=\"round\" stroke-linecap=\"round\" inkscape:label=\"近侧手臂\" inkscape:groupmode=\"layer\">\n  <g id=\"f-near-sleeve\">\n    <path fill=\"#1c0d28\" d=\"M445 605 L552 629 L561 664 L535 694 L523 707 L527 724 Q522 735 502 743 L485 764 Q493 779 485 795 L495 812 L493 825 L471 828 L462 852 L458 889 L449 901 Q410 900 401 890 Q386 887 378 878 Q359 874 355 865 Q351 854 353 829 L365 801 L358 779 Q356 768 365 758 Q376 739 365 713 Q358 700 360 692 L384 666 L414 644Z\"/>\n    <path fill=\"#25132d\" d=\"M463 613 L551 632 L551 655 L527 689 L517 694 L420 653Z\"/>\n    <path fill=\"url(#f-underplate)\" d=\"M432 654 L450 634 Q492 634 528 672 L516 698 Q491 654 432 654Z\"/>\n    <path fill=\"#78618f\" d=\"M442 643 L450 634 Q492 634 528 672 L521 687 Q491 642 442 643Z\"/>\n    <path fill=\"#bca4cc\" d=\"M435 651 L443 643 Q481 645 507 668 L501 677 Q472 654 433 653Z\"/>\n    <path fill=\"#fff1f5\" d=\"M461 654 L465 647 L480 652 L476 660Z\"/>\n    <path fill=\"#f9f1fa\" d=\"M432 654 L435 652 Q468 651 487 666 Q461 652 432 654Z\"/>\n  </g>\n  <g id=\"f-near-bracer\">\n    <path fill=\"url(#f-ring-near)\" d=\"M373 696 C403 649 487 653 513 720 L502 728 C480 672 395 665 378 712Z\"/>\n    <path fill=\"#e4a14d\" d=\"M375 697 Q386 681 397 675 L390 694 Q381 704 378 712Z\"/>\n    <path fill=\"#f8be62\" d=\"M390 694 L398 674 Q405 669 414 668 L425 681 Q405 681 390 694Z\"/>\n    <path fill=\"#fff8dd\" d=\"M429 667 Q444 663 464 671 L458 684 Q440 680 426 680Z\"/>\n    <path fill=\"#fff3d2\" d=\"M462 671 L477 678 L468 686 L458 684Z\"/>\n    <path fill=\"#fff9eb\" d=\"M380 687 C411 650 483 659 507 706 C479 664 415 654 380 687Z\"/>\n    <path fill=\"#b2723c\" d=\"M502 728 Q488 693 449 684 Q482 687 506 725Z\"/>\n    <path fill=\"url(#f-bracer-near)\" d=\"M382 718 C398 675 470 681 494 729 Q480 744 471 763 C450 742 413 735 377 764 Q391 744 382 718Z\"/>\n    <path fill=\"#9c87b3\" d=\"M390 706 Q400 697 410 694 L414 735 L407 741 L392 751 Q398 735 390 706Z\"/>\n    <path fill=\"#f6e9f6\" d=\"M382 718 Q385 710 390 706 Q398 735 390 752 L377 764 Q391 743 382 718Z\"/>\n    <path fill=\"#fdf5fb\" d=\"M427 689 Q443 689 454 694 L441 739 L447 748 L418 745 L424 736Z\"/>\n    <path fill=\"#f4ecf3\" d=\"M411 742 L424 735 L441 738 L451 749 Q432 743 407 747Z\"/>\n    <path fill=\"#82709a\" d=\"M476 707 Q488 716 494 729 Q480 745 471 763 L457 752 Q459 730 476 707Z\"/>\n    <path fill=\"#b39dc4\" d=\"M448 743 L457 747 L465 757 L448 750Z\"/>\n    <path fill=\"#e0d1e5\" d=\"M379 761 C399 742 441 731 470 761 Q423 729 379 761Z\"/>\n    <path fill=\"#f8f0f6\" d=\"M392 703 C402 690 433 684 456 695 C431 687 407 691 392 703Z\"/>\n    <path fill=\"url(#f-cuff-near)\" d=\"M372 773 C392 739 463 741 476 781 L474 788 C448 763 394 757 374 782Z\"/>\n    <path fill=\"#fbca73\" d=\"M373 772 L386 760 L383 774 L374 782Z\"/>\n    <path fill=\"#fff7d6\" d=\"M420 750 Q433 749 441 753 L438 767 L416 765Z\"/>\n    <path fill=\"#fff9df\" d=\"M376 768 C398 739 458 744 473 772 C449 745 401 744 376 768Z\"/>\n    <path fill=\"#ecac54\" d=\"M441 753 L454 758 L450 772 L438 768Z\"/>\n  </g>\n  <g id=\"f-near-fist\">\n    <path fill=\"#1c0d28\" d=\"M354 826 Q358 813 371 788 C391 758 452 759 477 791 L493 816 L468 822 L461 842 L455 888 L444 898 L409 894 L401 888 L383 882 L379 878 Q357 873 355 863Z\"/>\n    <path fill=\"url(#f-palm)\" d=\"M365 826 L382 789 C407 771 450 776 467 795 L475 812 L464 814 L458 837 L440 830 C422 834 385 830 365 826Z\"/>\n    <path fill=\"#f8edf9\" d=\"M365 826 L382 789 L393 784 L379 823 L408 827 L439 828 L457 836 L440 830 C423 834 386 831 365 826Z\"/>\n    <path fill=\"#fff8ff\" d=\"M422 780 L440 783 Q439 812 441 822 L451 832 L440 828 L410 829 Q418 807 422 780Z\"/>\n    <path fill=\"#d1bfdc\" d=\"M383 789 Q407 773 435 781 Q406 775 383 789Z\"/>\n    <path fill=\"#a995bc\" d=\"M440 784 Q457 789 466 796 L474 811 L464 813 L458 835 L443 825Z\"/>\n    <path fill=\"url(#f-fingers)\" d=\"M364 835 L379 838 Q377 852 379 866 L367 861 Q364 851 364 835Z\"/>\n    <path fill=\"#b7a2c6\" d=\"M364 835 L379 838 L378 847 L364 844Z\"/>\n    <path fill=\"url(#f-fingers)\" d=\"M384 838 L400 840 Q399 859 401 878 Q392 877 386 872 Q382 862 384 838Z\"/>\n    <path fill=\"#b6a2cb\" d=\"M384 838 L400 840 L400 853 L384 849Z\"/>\n    <path fill=\"url(#f-fingers)\" d=\"M407 840 L425 839 Q422 865 423 886 Q413 885 407 881 Q404 863 407 840Z\"/>\n    <path fill=\"#bdaacb\" d=\"M407 840 L425 839 L423 856 Q413 857 406 855Z\"/>\n    <path fill=\"url(#f-fingers)\" d=\"M431 839 L441 837 L455 842 Q449 866 448 887 L440 891 Q431 889 430 887 Q427 873 431 839Z\"/>\n    <path fill=\"#bda9ca\" d=\"M431 839 L441 837 L455 842 L452 859 L441 860 L429 858Z\"/>\n    <path fill=\"#dfcbe3\" d=\"M431 839 L437 838 L433 854 L429 858Z\"/>\n    <path fill=\"#d0bcdc\" d=\"M385 839 L387 839 L384 849Z M407 840 L409 840 L406 852Z\"/>\n  </g>\n</g>\n<g id=\"shoulders\" stroke-linecap=\"round\" stroke-linejoin=\"round\" inkscape:label=\"近侧肩甲\" inkscape:groupmode=\"layer\">\n  <g id=\"ar-near-pauldron\">\n    <path fill=\"#200e28\" d=\"M338 578L390 430Q474 438 540 463L569 461Q654 492 665 590L658 598L666 601Q664 678 590 702L574 694L556 677Q535 696 523 698Q494 662 454 662L392 683Q360 664 337 636L359 591Z\"/>\n    <path fill=\"#180a21\" d=\"M378 642Q404 591 485 613L541 646L583 633L575 662L535 685Q495 643 429 649L403 660Z\"/>\n    <path fill=\"#806b94\" stroke=\"#210e28\" stroke-width=\"5\" d=\"M431 653L449 634Q498 636 529 671L515 698Q490 655 431 653Z\"/>\n    <path fill=\"#ab95ba\" d=\"M431 653L442 642Q485 641 520 681L515 698Q490 655 431 653Z\"/>\n    <path fill=\"#fbf6fb\" d=\"M435 649L440 644L466 648L462 652L473 656L480 650L488 657L479 665L455 655L431 653Z\"/>\n    <path fill=\"#c9b6cf\" d=\"M442 643L432 653L458 655L462 647Z\"/>\n    <path fill=\"#291936\" d=\"M617 651Q597 622 627 593Q640 590 639 605Q637 637 617 651Z\"/>\n    <path fill=\"#95593a\" d=\"M578 680Q641 662 642 600L658 606Q654 668 590 691Z\"/>\n    <path fill=\"#d3914e\" d=\"M597 672Q632 653 640 623L654 631Q643 665 615 680Z\"/>\n    <path fill=\"#f8ba61\" d=\"M617 658Q631 648 639 628L648 636Q643 650 627 664Z\"/>\n    <path fill=\"url(#ar-steel)\" d=\"M392 449Q430 451 491 462L565 472Q622 498 649 567L578 623L601 645Q572 639 543 657Q512 627 428 611L358 641L350 633Q364 599 388 559L350 571Z\"/>\n    <path fill=\"#f9f0f8\" d=\"M352 568L385 474L384 508L368 529L385 502L384 534Z\"/>\n    <path fill=\"#f9f1fa\" d=\"M350 632Q365 588 389 561L413 551L375 612Z\"/>\n    <path fill=\"#221029\" d=\"M350 571Q371 559 411 552Q380 560 358 603L364 577Z\"/>\n    <path fill=\"#fff9fa\" d=\"M407 442Q494 456 562 489L598 535L525 519L515 488L469 478Z\"/>\n    <path fill=\"#bfaccf\" d=\"M513 481L554 492L590 522L598 566L530 517Z\"/>\n    <path fill=\"#f8eff9\" d=\"M479 575L524 585L511 617L467 605Z\"/>\n    <path fill=\"#78628b\" opacity=\".6\" d=\"M406 477Q408 535 448 543Q468 588 513 589Q530 620 568 612L585 626L636 566L443 474Z\"/>\n    <path fill=\"#fcf4fc\" d=\"M543 474L566 471Q601 486 619 514L579 489Z\"/>\n    <path fill=\"#dbcae6\" d=\"M548 475Q569 472 585 482L605 499Q587 493 574 505Z\"/>\n    <path fill=\"#24122b\" d=\"M532 468Q596 486 605 554Q585 489 515 463Z\"/>\n    <path fill=\"url(#ar-gold)\" stroke=\"#200d27\" stroke-width=\"7\" d=\"M397 438Q481 456 493 469L596 549L587 577L580 608Q530 610 514 581Q468 588 451 545Q415 538 410 481Q398 469 397 438Z\"/>\n    <path fill=\"#ffefaf\" d=\"M481 505L525 509L540 545L531 570L508 542Z\"/>\n    <path fill=\"#fff6bc\" d=\"M517 546L541 548L535 570Z\"/>\n    <path fill=\"#fffbf6\" d=\"M399 440Q482 451 558 492Q588 510 596 547Q572 513 494 506L475 472Z\"/>\n    <path fill=\"#c7b3d4\" d=\"M512 480Q577 484 598 548L587 551Q569 527 526 512Z\"/>\n    <path fill=\"#fff2bd\" d=\"M416 489Q453 503 500 507L534 517L578 545L534 521Q458 513 416 495ZM458 547Q486 549 523 548L538 553L508 553L478 552Z\"/>\n    <path fill=\"#1f0f28\" d=\"M401 466C431 524 567 480 595 560L590 562C559 491 436 536 407 484Z\"/>\n    <path fill=\"#211028\" d=\"M415 487Q435 545 486 543C523 545 562 533 587 565L579 569Q561 547 522 550Q459 553 440 541Q414 531 412 487Z\"/>\n    <path fill=\"#210e27\" d=\"M466 566Q501 587 552 569L514 592L508 585Q469 578 466 566Z\"/>\n    <path fill=\"#fff3b4\" d=\"M548 571L525 587L542 584L532 587L524 586Z\"/>\n    <path fill=\"#854e34\" d=\"M350 632L379 606Q466 586 545 643Q575 625 606 645Q570 643 542 661Q510 620 423 618Q390 618 379 642L405 662L393 672Q364 651 350 632Z\"/>\n    <path fill=\"#ae6c40\" d=\"M381 608Q453 595 496 619L460 623Q418 613 393 626Z\"/>\n    <path fill=\"#cc8b4b\" d=\"M483 611Q529 626 546 642L543 660Q510 634 456 621Z\"/>\n    <path fill=\"#f4b661\" d=\"M350 631L376 605Q402 588 474 605L452 606L384 606L353 636ZM509 620L546 643L562 634L554 646L541 655Z\"/>\n    <path fill=\"#fff4c8\" d=\"M350 631L381 601Q470 586 545 641Q558 632 582 624L595 635Q566 633 544 647Q469 592 382 606L353 635Z\"/>\n    <path fill=\"url(#ar-gold)\" d=\"M612 500Q645 532 653 581Q603 565 600 624L605 645Q588 626 569 618Q548 535 635 550Z\"/>\n    <path fill=\"#ffeca4\" d=\"M565 592Q576 541 611 549L635 566Q591 577 582 615Z\"/>\n    <path fill=\"#ffe998\" d=\"M617 511Q632 527 641 550L632 545Z\"/>\n    <path fill=\"#1e0d28\" d=\"M600 635Q588 589 627 573L648 579Q608 589 600 635Z\"/>\n    <path fill=\"#9e613e\" d=\"M600 635Q592 625 592 601C592 561 637 556 653 581Q606 568 600 635Z\"/>\n    <path fill=\"#cc8a4a\" d=\"M544 646Q562 629 583 626Q573 618 567 605L593 612L605 645Q566 640 542 660Z\"/>\n    <path fill=\"#f2b863\" d=\"M546 643Q574 624 584 625Q579 616 569 601L592 607Q593 630 605 645Q576 628 546 650Z\"/>\n    <path fill=\"#26112b\" d=\"M592 550Q565 563 571 600Q572 613 584 626Q559 615 563 585Q566 558 592 550Z\"/>\n    <path fill=\"#fff5b8\" d=\"M578 563Q589 552 602 550L622 565Q607 566 600 577Z\"/>\n  </g>\n</g>\n</svg>\n";
+/* Screen-space heel strike, toe-off and a projected two-bone leg.
+   The stationary pelvis and boot coordinates come from the supplied vector. */
+function greaves(part, phase=0, stride=0, offsetX=0, offsetY=0, spread=0, toe=0) {
+  const ink = '#180b23';
+  const p = Math.PI, n = v => Math.round(v * 1000) / 1000;
+  const clamp = x => Math.max(0, Math.min(1,x));
+  const smooth = v => { const u=clamp(v); return u*u*(3-2*u) };
+  const layer = s => '<g stroke="'+ink+'" stroke-linecap="round" stroke-linejoin="round">'+s+'</g>';
+  const origin = '<path d="M522 861L726 847L801 936L796 1001L692 1003L674 936L655 939Q628 969 589 1022L486 996Z" fill="#23163b" stroke-width="12"/>';
+  const rear=part('cl-far-leg'), front=part('cl-near-leg');
+  if (!stride && !offsetX && !offsetY && !spread && !toe) return layer(origin+rear+front);
+  const str = clamp(stride), jump = clamp(toe);
+  const by = (x,y,body) => '<g transform="translate('+n(x)+' '+n(y)+')">'+body+'</g>';
+  const rot = (a,x,y,body) => '<g transform="rotate('+n(a*180/p)+' '+x+' '+y+')">'+body+'</g>';
+  // Map the old segment onto a new pair of joints without stretching across its width.
+  function bone(x,y,u,v,X,Y,U,V,body) {
+    const r=Math.atan2(v-y,u-x), t=Math.atan2(V-Y,U-X);
+    const k=Math.hypot(U-X,V-Y)/Math.hypot(u-x,v-y);
+    const a=Math.cos(r), b=Math.sin(r), c=Math.cos(t), d=Math.sin(t);
+    const xx=c*a*k+d*b, xy=c*b*k-d*a, yx=d*a*k-c*b, yy=d*b*k+c*a;
+    return '<g transform="matrix('+[xx,yx,xy,yy,X-xx*x-xy*y,Y-yx*x-yy*y].map(v=>Math.round(v*1e5)/1e5).join(' ')+')">'+body+'</g>';
+  }
+  function leg(near, source) {
+    const paths=source.match(/<path\b[^>]*\/>/g);
+    const [hx,hy,kx,ky,ax,ay] = near ? [573,856,558,986,517,1099] : [707,850,759,990,752,1093];
+    const u = ((phase/p+(near?1:0))%2+2)%2;
+    const swing = u >= 1, t = swing ? u-1 : u;
+    // Contact is linear while the ground passes beneath the feet. The returning
+    // cubic matches that velocity at both ends, including the short follow-through.
+    const track = swing ? t*(t*(6-4*t)-1) : 1-t;
+    const stepX = 336*(track-.5) + (near ? 106 : -105);
+    const lift = swing ? 95*Math.sin(t*p)**2*(1+.19*Math.sin(t*2*p)) : 0;
+    const roll = (swing
+      ? 17+8*smooth(t/.2)-38*smooth((t-.2)/.6)+2*smooth((t-.8)/.2)
+      : -11*(1-smooth(t/.18))+17*smooth((t-.73)/.27)) * str * p/180;
+    const tip=roll>=0, rx=tip?(near?79:109):(near?-69:-54), ry=near?66:57;
+    // Pivot about the sole rather than about the ankle while the foot rolls.
+    const X=ax+str*stepX+(near?-spread:spread)+rx*(1-Math.cos(roll))+ry*Math.sin(roll);
+    const Y=ay-str*lift+ry*(1-Math.cos(roll))-rx*Math.sin(roll);
+    const H=hx+offsetX, J=hy+offsetY, dx=X-H, dy=Y-J;
+    const d=Math.max(.001, Math.hypot(dx,dy)), d0=Math.hypot(ax-hx,ay-hy);
+    const base=((kx-hx)*(ax-hx)+(ky-hy)*(ay-hy))/(d0*d0);
+    const bend0=((kx-hx)*(ay-hy)-(ky-hy)*(ax-hx))/d0;
+    // Preserve the drawing's initial knee offset. When the hip drops or the
+    // heel lifts, convert the available compression into a forward knee bend.
+    const slack=Math.max(0,d0*d0-d*d);
+    const bend=bend0+Math.min(84,Math.sqrt(22*22+.24*slack)-22);
+    const K=H+dx*base+dy/d*bend;
+    // At full compression, move the knee up instead of rotating the metal
+    // plate through the ground. Its lower edge remains under the ankle trim.
+    const L=Math.min(J+dy*base-dx/d*bend,Y-Math.max(34,Math.abs(K-X)*.57));
+    const upper=near
+      ? '<path d="M522 861L593 831L641 865L655 939Q628 969 589 1022L486 996Z" fill="#23163b" stroke-width="12"/><path d="M540 878L593 934L543 979L508 974Z" fill="#35254e" stroke="none"/>'
+      : '<path d="M671 862L726 847L801 936L796 1001L692 1003L674 936Z" fill="#23163b" stroke-width="12"/><path d="M708 904L763 889L782 956L707 975Z" fill="#35254e" stroke="none"/>';
+    // Split the continuous silhouette underneath the gold ankle cuff. All the
+    // painted facets and outlines above and below it reuse the original paths.
+    const shin=near
+      ? paths[0].replace(/L581 1092.*?L447 1096/,'L564 1088L504 1097L459 1084')+paths.slice(1,6).join('')
+      : paths[0].replace(/L812 1079.*?L716 1081/,'L797 1073L725 1100L716 1081')+paths.slice(1,5).join('');
+    const boot=near
+      ? paths[0].replace(/M479 933.*?L581 1092/,'M459 1091L504 1067L545 1059L581 1092').replace(/L447 1096Q.*?Z/,'L447 1096Z')+paths.slice(6).join('')
+      : paths[0].replace(/M690 996.*?L812 1079/,'M711 1090L795 1062L812 1079').replace(/L716 1081L.*?Z/,'L716 1081Z')+paths.slice(5).join('');
+    return '<g data-limb="'+(near?'near':'far')+'">'+
+      bone(hx,hy,kx,ky,H,J,K,L,upper)+
+      bone(kx,ky,ax,ay,K,L,X,Y,shin)+
+      by(X-ax,Y-ay,rot(roll+jump*(near ? .57 : .46),ax,ay,boot))+'</g>';
+  }
+  const hip=by(offsetX,offsetY,'<path d="M522 861L726 847L753 908L674 936L655 939L524 923Z" fill="#23163b" stroke-width="12"/>');
+  return layer(hip+leg(false,rear)+leg(true,front));
+}
+
+// 原点为目标脚下，人物施法、光柱命中和圣剑落地分别计时。
+function judgement(time) {
+  const empty = {back:'', front:''};
+  if (!(time >= .49 && time < 1.54)) return empty;
+  const t = +time, impact = .68, dt = t - impact;
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const u = (a,b) => clamp((t-a)/(b-a));
+  const s = (a,b) => {const x=u(a,b); return x*x*(3-2*x)};
+  const ease = x => 1-(1-x)**3;
+  const env = (a,b,c,d) => s(a,b)*(1-s(c,d));
+  const n = x => Math.round(x*100)/100;
+  const tau = Math.PI*2;
+  const g = (content, transform='', opacity=1) => !content || opacity<.003 ? '' :
+    '<g'+(transform?' transform="'+transform+'"':'')+(opacity<1?' opacity="'+n(opacity)+'"':'')+'>'+content+'</g>';
+  const paint = c => c.startsWith('@') ? 'url(#jd-'+c.slice(1)+')' : c==='none' ? 'none' : '#'+c;
+  const path = (d,col,stroke='',width=1,alpha=1) => alpha<.003 ? '' : '<path d="'+d+'" fill="'+paint(col)+'"'+
+    (stroke?' stroke="'+paint(stroke)+'" stroke-width="'+n(width)+'"':'')+(alpha<1?' opacity="'+n(alpha)+'"':'')+'/>';
+  const oval = (x,y,w,h,color,alpha=1) => alpha<.003 ? '' :
+    '<ellipse cx="'+n(x)+'" cy="'+n(y)+'" rx="'+n(w)+'" ry="'+n(h)+'" fill="'+paint(color)+'" opacity="'+n(alpha)+'"/>';
+  const glint = (x,y,w,h,a=1,col='fffdec') => a<=0 ? '' :
+    g(path('M0 -1C.045 -.12 .06 -.04 1 0C.06 .04 .045 .12 0 1C-.045 .12 -.06 .04 -1 0C-.06 -.04 -.045 -.12 0 -1Z',col),
+      'translate('+n(x)+' '+n(y)+') scale('+n(w)+' '+n(h)+')',a);
+  const gradient = (type,key,rule,stops) => {
+    const name = type+'Gradient';
+    return '<'+name+' id="jd-'+key+'" '+rule+'>'+stops.map(([at,col,a=1]) =>
+      '<stop offset="'+at+'" stop-color="#'+col+'" stop-opacity="'+a+'"/>').join('')+'</'+name+'>';
+  };
+  const light = env(.49,.54,.61,.76), erupt = env(.49,.54,.60,.735);
+  const blade = env(.57,.605,.76,1.02), burst=env(.676,.694,.714,.82);
+  const shock=env(.68,.72,.775,1.04), ash=1-s(1.05,1.54);
+  const defs='<defs>'+
+    gradient('radial','aura','',[[0,'fffef0'],[.22,'fff598',.98],[.49,'ffcc27',.68],[.76,'ff8c12',.28],[1,'e26807',0]])+
+    gradient('radial','dust','',[[0,'562935',.62],[.53,'955128',.46],[.78,'b9753b',.24],[1,'b47149',0]])+
+    gradient('linear','column','',[[0,'ce6917',0],[.20,'ff9d10',.25],[.38,'ffce29',.72],[.5,'fffbd3'],[.61,'ffcd2e',.76],[.88,'ff9217',.23],[1,'eb7928',0]])+
+    gradient('linear','bright','',[[0,'ec7513'],[.10,'ffa716'],[.16,'fff78a'],[.33,'fffffd'],[.68,'fffde4'],[.86,'ffe974'],[.97,'ffaf0d'],[1,'e8690a']])+
+    gradient('linear','gold','x1=".18" y1="0" x2=".63" y2="1"',[[0,'fff8a1'],[.19,'fffddd'],[.33,'ffd52b'],[.57,'ff9810'],[.69,'fff47b'],[.85,'ffaa18'],[1,'d86612']])+
+    gradient('linear','fire','x1="0" y1="0" x2="0" y2="1"',[[0,'ff9d25',0],[.33,'ffb20e',.59],[.77,'ffee37',.97],[1,'fffdd1']])+
+    '</defs>';
+  let back='', front='';
+  // 地面没有预警环。第一束光冲上来时，天上三道锐光汇入同一点。
+  if (light>0) {
+    back+=oval(0,-43,163,139,'@aura',light*.95);
+    back+=g(path('M-94 -556H105L51 0H-53Z','@column')+
+      path('M-30 -544H37L12 -1H-11Z','@fire')+
+      path('M-62 -582L-50 -582L-17 -14ZM68 -600L89 -600L29 -12ZM-13 -550L9 -546L3 -49Z','ffd326')+
+      path('M-59 -570L-55 -573L-23 -80ZM71 -585L81 -570L27 0ZM-3 -567L5 -550L1 -11Z','fffef5'),
+      'scale('+n(.53+.47*light)+' 1)',light*.88);
+    for(let j=0;j<10;j++){
+      const p=(j*.617+(t-.49)*3.5)%1, x=(j%2?-1:1)*(30+j*10), y=-615+720*p;
+      back+=g(path('M0 -160L3 0L-1 82L-2 0Z',j%3?'ffbf12':'fffef0'),
+        'translate('+x+' '+n(y)+')',light*Math.sin(Math.PI*p));
+    }
+  }
+  if(erupt>0) {
+    const h=ease(u(.49,.55)), k=1-.75*u(.6,.73);
+    back+=oval(0,1,154,39,'@aura',erupt);
+    for(const side of [-1,1]){
+      back+=g(path('M0 9L5 -184L22 -68L54 -158L43 -65L81 -112L67 -41L106 -86L70 -11Z','ffae12','dc7416',1.6)+
+        path('M0 6L13 -129L22 -41L49 -111L38 -34L85 -81L52 -10Z','ffe828')+
+        path('M0 7L9 -80L20 -39L34 -69L27 -23L64 -58L38 5Z','fffddd'),
+        'scale('+n(side*(.65+.45*h))+' '+n(h*k*(side===1?.72:1))+')',erupt);
+    }
+    front+=glint(0,-43,153,142,erupt*.98)+glint(0,-9,187,31,erupt,'fffefb');
+  }
+  // 裂纹从中心向外分叉并横向咬合。熔金先冷却，留下较深的破碎石面。
+  if(dt>=0){
+    const r=ease(u(.68,.854)), lava=1-s(.87,1.35);
+    back+=oval(0,3,230*r,66*r,'@dust',ash);
+    let veins='',branches='', web='';
+    const point=(rr,ang)=>n(rr*Math.cos(ang))+' '+n(rr*Math.sin(ang));
+    const roots=Array.from({length:11},(_,i)=>i*tau/11+.067*Math.sin(i*23.1));
+    for(let i=0;i<11;i++){
+      const a=roots[i], b=roots[(i+1)%11]+(i===10?tau:0), step=b-a;
+      const length=166+i*29%50, d=(i%2===0?-1:1)*.092;
+      const p=(f,v=0)=>point(f*length,a+v);
+      veins+='M0 0L'+p(.24,d)+' '+p(.37,-d)+' '+p(.57,d*.25)+' '+p(.68,-d*.90)+' '+p(.79,d*.36)+' '+p(1,-d*.70);
+      branches+='M'+p(.57,d*.25)+'L'+p(.69,.185)+' '+p(.85,.147)+' '+p(.94,.257)+
+        'M'+p(.37,-d)+'L'+p(.47,-.19)+' '+p(.6,-.27);
+      if(i%4!==2) web+='M'+p(.57,d*.25)+'L'+p(.52,step*.26)+' '+p(.58,step*.51)+' '+p(.49,step*.71)+' '+point((166+((i+1)%11)*29%50)*.57,b-d*.25);
+      if(i%3!==0) web+='M'+p(.79,d*.36)+'L'+p(.88,step*.28)+' '+p(.74,step*.62)+' '+point((166+((i+1)%11)*29%50)*.79,b-d*.36);
+    }
+    const ground=path(veins,'none','774435',10,.70)+path(branches+web,'none','68402f',5,.92)+
+      path(veins,'none','442231',6)+path(veins,'none','ff8d14',7,lava)+
+      path(veins,'none','ffed6c',3.3,lava)+path(branches+web,'none','ffb017',2.8,lava)+
+      path(web,'none','fff9a3',1.2,lava);
+    back+=g(ground,'scale('+n(r)+' '+n(r*.34)+')',ash);
+    back+=oval(0,0,148,47,'@aura',lava*.86);
+  }
+  if(shock>0){
+    const grow=ease(u(.68,.767));
+    back+=oval(0,-10,240,149,'@aura',shock);
+    for (const side of [-1,1]){
+      const fire=path('M0 0L12 -334L31 -108L77 -235L54 -87L98 -151L77 -77L168 -183L104 -64L201 -115L137 -47L225 -59L114 0Z','f79b11','dd6a13',1.6)+
+        path('M0 0L20 -223L34 -92L67 -186L49 -58L84 -103L70 -40L145 -136L94 -41L176 -95L128 -26L207 -55L110 5Z','ffdf20')+
+        path('M0 0L19 -154L36 -65L58 -123L43 -37L104 -93L77 -17L157 -72L95 -3Z','fffca1')+
+        path('M0 0L36 -78L34 -18L103 -57L57 2Z','ffffff')+
+        path('M103 -117L178 -246L133 -137ZM65 -141L99 -302L95 -217ZM143 -68L230 -162L189 -95ZM133 -29L229 -38L182 -18Z','ffaf0f');
+      back+=g(fire,'scale('+n(side*(.68+.32*grow))+' '+n(grow*(1-.82*s(.754,1.02))*(side<0?.84:1))+')',shock);
+    }
+  }
+  // 斜降的白金剑。轮廓由圣光勾勒，左右剑格向下成钩。
+  if(blade>0) {
+    const drop=u(.57,.68), y=-558*(1-drop*(.57+.43*drop))+15*ease(u(.68,.711))-6*s(.711,.77);
+    const dissolve=s(.765,1.02), bright=1-dissolve;
+    const base=path('M0 -526L18 -504L12 -487L18 -427H-18L-12 -487L-18 -504Z','@gold','c66a16',3)+
+      path('M0 -519L10 -504L0 -492L-10 -504ZM-4 -485H5L9 -429H-8Z','fffbd8')+
+      path('M-15 -484H15L12 -479H-12ZM-16 -458H16L20 -453H-20Z','ffca21','c57110',1.4);
+    const edge=path('M0 0L-30 -86L-33 -326L-45 -357L-32 -405H32L45 -357L33 -326L30 -86Z','@bright','dd7912',3.2)+
+      path('M0 -6L-24 -99L-26 -347L-11 -381H11L26 -347L24 -99Z','fffef4')+
+      path('M0 -29L-11 -107L-13 -339L0 -324L13 -339L11 -107Z','fff295')+
+      path('M0 -41L-5 -106L-6 -313L0 -300L6 -313L5 -106Z','ffffff')+
+      path('M-33 -349L-31 -109L-22 -134L-22 -312ZM28 -112L27 -328L18 -214L21 -129Z','ffffff')+
+      path('M-32 -405L0 -346L32 -405L0 -322Z','ffc116')+
+      path('M-15 -314L0 -294L15 -314L0 -274Z','ffdb41')+
+      path('M0 -292L5 -302L0 -282L-5 -302Z','ffffff');
+    const hook=path('M6 -426C41 -418 83 -423 118 -390L108 -393Q130 -362 116 -305Q106 -362 47 -365L26 -351L8 -387Z','@gold','cf7111',3.8)+
+      path('M17 -414C65 -407 117 -414 117 -337Q109 -393 14 -394Z','fffab2')+
+      path('M19 -396Q104 -397 116 -321Q97 -374 44 -374L27 -355Z','ec8212')+
+      path('M38 -395Q112 -388 116 -326Q105 -373 44 -381Z','ffd336')+
+      path('M28 -420Q85 -412 104 -393L67 -404L31 -405Z','fffde4');
+    let sword=oval(0,-274,95,356,'@aura',.98)+
+      path('M-70 -642H70L23 -46L0 0L-23 -46Z','@fire','',1,.8*(1-drop))+
+      base+edge+hook+g(hook,'scale(-1 1)')+
+      path('M0 -461L42 -398L0 -337L-42 -398Z','@gold','b95b0b',3.2)+
+      path('M0 -449L27 -398L0 -351L-27 -398Z','ffc01c','fffbb1',3)+
+      path('M0 -444L0 -391L-23 -398Z','fff8aa')+
+      path('M23 -398L0 -391L0 -354Z','e7760d')+
+      glint(0,-399,90,69,.89,'fffde0')+glint(-29,-237,25,43,.92);
+    sword+=path('M0 -12L-29 -94L-37 -353L-114 -382L-30 -406L0 -450L30 -406L114 -382L37 -353L29 -94Z','fffdd3','',1,dissolve*.84);
+    back+=g(sword,'rotate(10) translate(0 '+n(y-76*dissolve)+') scale('+n(1-.34*dissolve)+' 1)',blade);
+    back+=g(path('M-73 -624H70L25 -76L0 0L-25 -76Z','@column'),'rotate(10)',dissolve*bright);
+  }
+  if(dt>=0) {
+    // 扁圆前后波分层。第一个光圈最亮，第二个很快跟上。
+    for(let j=0;j<2;j++){
+      const z=u(.68+.037*j,1.05+.09*j);
+      if (z<=0 || z>=1)continue;
+      const r=(.07+.93*ease(z))*(1-j*.06), tr='scale('+n(r)+' '+n(r*(1-j*.23))+')';
+      const k=1-z**2.4;
+      back+=g(path('M-233 0C-209 -99 211 -96 233 0C206 -77 -180 -79 -233 0Z','ffbc12','d68112',1.8)+
+        path('M-224 -7C-193 -90 171 -92 219 -15C162 -78 -175 -85 -224 -7Z','fff4a6'),tr,k);
+      front+=g(path('M-233 0C-216 86 210 109 233 0C180 69 -166 60 -233 0Z','ffb20d','e08812',1.5)+
+        path('M-233 0C-194 86 212 98 233 0C158 76 -150 59 -233 0Z','fff8ad')+
+        path('M-219 7Q-170 50 -61 47L-34 53L61 55C-91 58 -182 43 -219 7Z','ffffff'),tr,k);
+    }
+    if (burst>0) {
+      front+=g(path('M-228 1L-75 -8L-150 -42L-41 -25L-91 -137L-18 -51L7 -172L27 -39L90 -121L60 -18L164 -48L74 -9L242 3L79 12L147 49L26 19L2 65L-26 18L-104 41L-71 10Z','ffe532','ff9d0c',1.8),'',burst);
+      front+=glint(0,-4,244,121,burst,'fffdec')+glint(0,-38,125,131,burst,'ffffff');
+    }
+    if(t<1.50){
+      const shape='M-69 11Q-48 7 -41 0Q-23 -15 -9 -17Q2 -45 30 -29Q43 -38 53 -21Q76 -16 77 -2Q104 0 112 11Q42 23 -69 11Z';
+      for(let i=0;i<6;i++){
+        const p=u(.708+i*.029,1.30+i*.044);
+        if (p<=0||p>=1) continue;
+        const dir=i%2===1?1:-1, x=dir*(35+(113+i*5)*ease(p)), y=-4-30*p+(i%3)*11;
+        const tr='translate('+n(x)+' '+n(y)+') scale('+n(dir*(.35+.48*p))+' '+n(.26+(1-i%3*.20)*ease(p))+')';
+        back+=g(path(shape,'ba772c')+path('M-35 -4Q-20 -18 -8 -14Q1 -37 26 -26Q42 -33 51 -18Q70 -17 74 -7L59 -9Q48 -20 36 -14Q19 -26 6 -9Z','ffe59b')+
+          path('M-51 10Q16 13 29 2L52 5L91 2L76 13Z','864423'),tr,Math.sin(Math.PI*p)*.39);
+      }
+    }
+    for(let i=0;i<26;i++){
+      const p=(dt-(i*11%7)*.012)/(.33+(i*3%8)*.044);
+      if (p<=0||p>=1)continue;
+      const dir=i%2?1:-1,k=(i*7%26)/26,x=dir*(21+p*(85+129*k)),y=-4*p*(1-p)*(38+163*(1-k)*(.47+.45*Math.abs(Math.cos(i*2.62))))+p*(42*Math.cos(i*12.1));
+      const rock=path('M-7 -5L2 -10L8 -2L4 7L-7 5Z','7c4531','5d3022',1.45)+
+        path('M-7 -5L2 -10L8 -2L1 -4L-7 1Z','ffd159')+path('M-7 1L1 -4L4 7L-7 5Z','b16f37');
+      const spark=path('M-3 -2L2 -13L5 4L-2 8Z','ffa61a','ed9410',1)+path('M-3 -3L2 -12L0 5Z','ffffbc');
+      front+=g(i%3===0?rock:spark,'translate('+n(x)+' '+n(y)+') rotate('+n(dir*411*p+61*i)+') scale('+n((.31+.87*(i*13%17)/17)*(1-.33*p))+')',1-p**4);
+    }
+  }
+  if(t>.758){
+    for(let i=0;i<23;i++){
+      const p=(t-.758-(i%9)*.029)/(.30+.21*((i*7)%23)/23);
+      if(p<=0||p>=1)continue;
+      const y=-(27+i*35%414)-p*(80+i%8*11);
+      const x=-y*.176+(i%2?-1:1)*(7+(23+11*(i%7))*p);
+      const k=Math.sin(p*Math.PI), w=2+i%5;
+      back+=g(path('M0 -13L3 -1L-1 7L-4 0Z','ffb40e')+path('M0 -12L0 4L-3 0Z','fff8cb'),
+        'translate('+n(x)+' '+n(y)+') rotate('+n(14+23*Math.sin(p*2+i))+') scale('+n(w*.16)+')',k);
+      if(i%4===0)back+=glint(x,y,2*w,3*w,k,'ffef9d');
+    }
+  }
+  const loc='translate(711 531)';
+  return {back:back?defs+g(back,loc):'',front:g(front,loc)};
+}
+
+// Seconds. Recovery and VFX tails are visual, not attack / R cooldowns.
+const timing=window.garenTiming={baseAS:.625,windupFraction:.18,interval:1.6,hit:.288,cast:.435,light:.56,ground:.755,ultRise:.97,ultReady:1.35,attackReady:[.62,.57,.64],cooldowns:[120,100,80]}
+const moves=window.moves=[
+ ['idle','待机呼吸','基础',2.8],['walk','行走','基础',2.4],
+ ['attack','普攻 · 斜劈','战斗',timing.interval],['attack2','普攻 · 横扫','战斗',timing.interval],
+ ['attack3','普攻 · 上挑','战斗',timing.interval],['hit','受击','反馈',1.2],['kill','击杀','反馈',timing.interval],
+ ['ult','大招 · 德玛西亚正义','战斗',1.6],['victory','胜利','收场',3.2],['death','阵亡','收场',2.2]
+].map(([id,name,group,duration])=>({id,name,group,duration}))
+const attacks=['attack','attack2','attack3']
+const basic=id=>attacks.includes(id)
+// Independent unmodified timing benchmarks. The illustration starts with R ready.
+window.garenCycle=(seconds,rank=1)=>{
+ const duration=timing.cooldowns[rank-1]||120,ms=duration*1000
+ const raw=Math.round(seconds*1e6)/1000
+ const t=(raw%ms+ms)%ms,period=1600
+ const atkEnd=ms-ms%period
+ const id=t<period?'ult':(t<atkEnd?attacks[(Math.floor(t/period)-1)%3]:'idle')
+ const local=(t>=atkEnd?t-atkEnd:t%period)/1000
+ return {duration,id,local,remaining:duration-t/1000}
+}
+const PI=Math.PI,TAU=2*PI,R=PI/180,{sin,cos,abs,min,max,sqrt,pow}=Math
+const cl=(x,a=0,b=1)=>max(a,min(b,x)),sm=x=>(x=cl(x),x*x*(3-2*x)),mix=(a,b,u)=>a+(b-a)*u
+const ease=(x,a,b)=>sm((x-a)/(b-a)),bump=(x,a,b,c,d)=>ease(x,a,b)*(1-ease(x,c,d)),pulse=(x,p,width)=>sm(1-abs(x-p)/width)
+const fmt=x=>Math.round(x*100)/100
+function curve(t,keys) {
+ let k=1;while(k<keys.length-1&&keys[k][0]<t)k++
+ const a=keys[k-1],b=keys[k],u=cl((t-a[0])/(b[0]-a[0])),pre=keys[max(0,k-2)],next=keys[min(k+1,keys.length-1)]
+ return a.slice(1).map((v,j)=>{let i=j+1,edge=(p,q)=>p*q>0?2*p*q/(p+q):0
+ let m=edge(v-pre[i],b[i]-v),n=edge(b[i]-v,next[i]-b[i]);return mix(v,b[i],sm(u))+u*(1-u)*((1-u)*m-u*n)})
+}
+// time, hips X/Y, trunk, chin, upper/lower near arm, blade orientation,
+// upper/lower far arm, torso turn, feet apart, cape lift, shout, jump height
+const rest=[0,0,0,0,116,101,21,79,67,0,0,0,0,0]
+const K=(t,...a)=>[t,...rest.map((v,i)=>a[i]??v)]
+// After each recovery, the 1.6 s clock continues in guard.
+const guard=(at)=>[K(at),K(.88,-2,-7,-.9,-2,118,103,18,80,65,-.03,0,.13),K(1.27,3,6,1,1,114,99,22.5,77,69,.02,0,.05),K(1.6)]
+const tracks={
+ attack:[
+  K(0),K(.063,-27,23,-10,2,110,25,-19,96,115,-.15,14,.14),
+  K(.155,-80,62,-16,8,53,-101,-151,129,178,.12,45,.25),
+  K(.202,-64,38,-11,1,7,-121,-134,120,181,.28,68,.44,.4),
+  K(.288,105,87,25,10,38,4,23,112,80,.96,86,1.08,1),
+  K(.318,110,119,27,14,52,16,27,104,95,.98,88,1.17,1),
+  K(.38,88,99,21,11,65,22,25,83,64,.8,73,1,.72),
+  K(.5,17,25,6,5,88,54,20,89,64,.21,26,.6,.1),
+  ...guard(.62)
+ ],
+ attack2:[
+  K(0),K(.095,-52,30,-5,4,146,104,9,42,14,-.48,27,.1),
+  K(.182,-82,90,-11,8,171,141,1,28,-4,-.81,62,.44,.18),
+  K(.209,-66,95,-9,9,191,164,-5,25,1,-.81,79,.58,.34),
+  K(.288,118,80,19,5,19,-9,-3,100,80,1,92,1.1,1),
+  K(.337,127,88,23,7,6,-17,-10,98,68,1,98,1.22,.96),
+  K(.398,78,67,14,7,27,9,-7,90,60,.91,75,.98,.52),
+  K(.5,11,12,0,1,100,68,17,83,60,.21,21,.47),
+  ...guard(.57)
+ ],
+ attack3:[
+  K(0),K(.093,-28,63,5,5,126,105,14,54,16,-.33,21,.22),
+  K(.17,-76,137,14,6,149,96,14,25,8,-.62,64,.49,.18),
+  K(.211,-65,156,17,2,147,76,13,22,14,-.44,87,.54,.33),
+  K(.254,36,88,12,-1,68,31,15,84,98,.54,90,.71,.87),
+  K(.288,99,26,3,-11,31,-19,-13,108,122,.98,77,1.13,1,25),
+  K(.349,66,-18,-11,-20,6,-62,-67,116,124,.77,54,1.18,.93,64),
+  K(.398,56,26,-7,-12,32,-50,-54,106,115,.6,42,1.08,.69,18),
+  K(.455,43,68,7,-2,71,-13,-15,98,88,.41,36,.89,.23),
+  K(.542,12,26,5,3,106,64,17,83,58,.12,14,.52),
+  ...guard(.64)
+ ],
+ ult:[
+  K(0),K(.026,-23,46,-5,7,95,39,28,74,92,.29,21,.23),
+  K(.083,-30,7,-11,-9,-25,-63,73,60,48,1,14,.4,.5,144),
+  K(.164,-42,-8,-13,-3,-40,-64,83,49,55,1,8,.81,1,163),
+  K(.214,-24,-9,-6,1,-36,-59,85,49,76,1,21,1,1,142),
+  K(.273,33,34,12,9,17,-41,86,66,104,1,62,1.12,1,53),
+  K(.323,88,129,27,15,46,-21,86,88,110,1,87,1.26,1),
+  K(.372,82,115,23,14,45,-17,86,83,104,1,82,1.13,.84),
+  K(.435,80,110,22,13,47,-12,86,84,104,1,81,1.05,.84),
+  K(.684,73,99,21,10,46,-10,86,90,104,1,78,.77,.4),
+  K(.82,69,106,22,11,47,-12,86,86,105,.98,75,.91,.36),
+  K(.97,62,98,19,9,45,-12,86,83,95,.95,71,.64,.17),
+  K(1.085,27,39,9,1,47,-26,76,71,58,.58,44,.38),
+  K(1.19,-10,-7,-4,-5,52,-46,27,76,55,.14,17,.24),
+  K(1.35,0,4,1,1,111,92,17,80,66,0,0,.15),K(1.47,-2,-3,-1,-2,118,102,22,78,65,0,0,.09),K(1.57),K(1.60)
+ ],
+ hit:[K(0),K(.09,-96,32,-18,-19,136,76,26,45,23,-.34,24,.48,.55),K(.17,-103,55,-21,-9,141,69,20,39,29,-.48,28,.69,.47),K(.37,-35,67,6,15,133,99,14,85,82,.19,22,.4),K(.72),K(.96,2,-4,1,-1),K(1.2)],
+}
+function pose(id,t){
+ const d=moves.find(m=>m.id===id).duration
+ // Compress the first frames after contact, then accelerate into the follow-through.
+ if(basic(id)&&t>timing.hit&&t<.397){
+   const dt=t-timing.hit, pause=id==='attack3'?.013:.021
+   t=timing.hit+(dt<pause?dt*.08:dt-.92*pause*(1-ease(dt,pause,.397-timing.hit)))
+ }
+ const wave=TAU*t/d
+ let stride=0,phase=0,blink=0,air=0,fade=1
+ const v=tracks[id]?curve(t,tracks[id]):rest.slice()
+ if(id==='idle'){
+  const f=sin(wave),b=sin(wave-.58)
+  v.splice(0,14,3*b,4*f,1.2*b,2.5*sin(wave-.95),116+2*b,101-2*f,21+2.6*sin(wave-.67),79-2*f,67+2*b,0,0,.13+.10*sin(wave-.79),0,0)
+  blink=pulse(t,1.84,.089);air=12*f
+ }
+ if(id==='walk'){
+  phase=wave*2;stride=.94*window.stride
+  const sw=-cos(phase-.055),f=cos(2*phase-.25)
+  v.splice(0,14,-10*sw,23+37*f,5-3*sw,2.7*sin(2*phase-.4),109+sw*30,86+sw*29,14-4*f-6*sw,78-46*sw,48-46*sw,-.34*sw,0,.47+.17*sin(phase*2-1.7),0,0)
+  blink=pulse(t,d*.76,.071);air=4*f
+ }
+ if(id==='hit'){blink=bump(t,.02,.085,.15,.30);v[6]-=10*bump(t,0,.1,.28,.57)}
+ if(basic(id))air=8*sin(wave*1.63)*bump(t,.38,.65,1.31,1.6)
+ if(id==='attack2'&&t>.209&&t<timing.hit){
+   const f=sm((t-.209)/(timing.hit-.209))
+   // Project the crossing swing toward the camera, skimming the waist.
+   v[4]=mix(191,19,f);v[5]=mix(164,-9,f)
+ }
+ if(basic(id))v[2]+=window.lean*bump(t,.14,.288,.37,.56);
+ const [x,y,tilt,nod,a,b,blade,c,e,tw,wide,wind,yell,jump]=v
+ const u=id==='ult'
+ const plunge=u?bump(t,.223,.318,1.015,1.22):0
+ const grasp=u?bump(t,.014,.086,1.009,1.16):id==='attack'?bump(t,.054,.14,.368,.502):0
+ const s={id,t,plunge,x,y,tilt,nod,a,b,blade,c,e,tw,wide,wind,yell,jump,air,fade,stride,phase,blink,wave,lift:u?bump(t,.022,.09,.212,.317):0,grasp}
+ if(id==='victory'||id==='death')return finalePose(id,t,s)
+ return s
+}
+
+// All painted parts come from the user-supplied layered vector.
+// from the supplied layered SVG, in its original illustration coordinates.
+const defs=source.match(/<defs>[\s\S]*?<\/defs>/)[0]
+const groups={}
+for(const m of source.matchAll(/<g id="([^"]+)"/g)){
+ let tags=/<g(?:\s|>)|<\/g>/g,depth=0,q;tags.lastIndex=m.index
+ while(q=tags.exec(source)){depth+=q[0][1]==='/'?-1:1;if(!depth)break}
+ groups[m[1]]=source.slice(m.index,tags.lastIndex).replace(/ inkscape:[^=]+="[^"]+"/g,'')
+}
+const part=id=>groups[id]||''
+function group(body,tr='',opacity=1){
+ if(opacity<=0||!body)return ''
+ return '<g'+(tr?' transform="'+tr+'"':'')+(opacity<.9995?' opacity="'+(Math.round(opacity*1000)/1000)+'"':'')+'>'+body+'</g>'
+}
+const T=(x,y)=>'translate('+fmt(x)+' '+fmt(y)+') ',rot=a=>'rotate('+fmt(a)+') ',S=(x,y=x)=>'scale('+Math.round(x*10000)/10000+' '+Math.round(y*10000)/10000+') '
+const pivot=(s,x,y,a,ox,oy,sx=1,sy=1)=>group(s,T(x,y)+rot(a)+S(sx,sy)+T(-ox,-oy))
+const outline='#1c1027'
+const pathD=(d,c,w=0,ink=outline,op=1)=>'<path d="'+d+'" fill="'+c+'"'+(w?' stroke="'+ink+'" stroke-width="'+w+'"':'')+(op!==1?' opacity="'+fmt(op)+'"':'')+'/>'
+const disc=(x,y,rx,ry,c,op=1)=>'<ellipse cx="'+fmt(x)+'" cy="'+fmt(y)+'" rx="'+fmt(rx)+'" ry="'+fmt(ry)+'" fill="'+c+'" opacity="'+fmt(op)+'"/>'
+const joint=(x,y,a,len)=>[x+len*cos(a*R),y+len*sin(a*R)]
+function torsoPoint(s,x,y){
+ const r=s.tilt*R,dx=x-710,dy=(y-782)*(1-s.air/310)
+ return [710+s.x+dx*cos(r)-dy*sin(r),782+s.y+dx*sin(r)+dy*cos(r)]
+}
+const eyes=part('h-eyes').match(/<path\b[^>]+\/>/g)
+function face(s,id,t) {
+ const focus=cl(s.yell*1.2+abs(s.tw)*.45)
+ const facial=pivot(eyes.slice(0,14).join(''),790,364,.4*focus,790,364,1,max(.065,1-s.blink*.935-focus*.07))+
+  group(eyes.slice(14,16).join(''),T(0,focus*5))+eyes[16]+
+  (s.yell>.24?pivot('<path d="M780 430Q799 394 854 410L864 429Q807 461 774 454Z" fill="#701d34" stroke="#210e25" stroke-width="6"/><path d="M791 421Q815 404 851 413L853 422Q832 416 791 432Z" fill="#fff7ee"/><path d="M783 449Q790 427 824 441Q799 450 783 449Z" fill="#ed6a69"/>',821,427,7,821,427,1,.3+.67*s.yell)
+   :id==='death'||id==='hit'||focus>.1?'<path d="M793 427Q818 419 860 424Q811 426 790 433Z" fill="#211122"/>':eyes.slice(17).join(''))
+ const shift=sin(s.wave*2-.7)*1.2-4*s.wind
+ return part('h-mane')+part('h-neck')+part('h-face')+facial+pivot(part('h-fringe'),708,250,shift*.27,708,250,1+.01*s.wind,1)
+}
+function fabric(s){
+ const lift=s.wind,phase=s.stride?s.phase:s.wave
+ return part('cape').replace(/d="(M[^"]+)"/g,(_,d)=>'d="'+d.replace(/([0-9]+) ([0-9]+)/g,(_,xx,yy)=>{
+  let x=+xx,y=+yy,u=cl((690-x)/555),v=cl((y-448)/580),w=sin(phase*2-.009*(y+x)+.6)
+  return fmt(x-u*(lift*(115*v+34)+w*(13+15*lift)))+' '+fmt(y+u*(24*w-180*lift*(.62+v*.55))-v*(s.y*.8+lift*57))
+ })+'"')
+}
+const nearCuff='<path d="M370 695Q432 627 508 688L521 720L489 768L485 796L465 814L377 802L360 781L371 746Z" fill="#22112d" stroke="#1b0b24" stroke-width="11"/>'
+const farCuff='<path d="M858 777Q883 737 944 714L963 723L973 752L969 774L992 818L920 859L902 837L893 817L863 800Z" fill="#1e102a" stroke="#170b20" stroke-width="10"/>'
+const armSpecs=[{x:502,y:567,u:147,v:140,ex:441,ey:702,ox:414,oy:835,ang:101},{x:872,y:608,u:140,v:120,ex:913,ey:750,ox:951,oy:863,ang:71}]
+function arm(s,far=false,grip){
+ const z=armSpecs[+far],p=torsoPoint(s,z.x+(far?-94:128)*s.tw+(far?106:176)*s.lift,z.y+(far?6:-30)*s.tw-(far?191:172)*s.lift)
+ const tucked=far&&s.id!=='walk'?cl((s.tw-.3)/.55)*(1-s.grasp):0
+ let a=far?s.c+31*tucked:s.a,b=far?s.e+42*tucked:s.b,el=joint(...p,a,z.u),f=joint(...el,b,z.v),bend=b-z.ang
+ if(far&&s.grasp&&grip){
+  // The upper hand follows a point on the hilt. Bend the elbow instead of detaching the gauntlet.
+  const target=joint(...grip,s.blade,s.id==='attack'?154:-148)
+  f=[mix(f[0],target[0],s.grasp),mix(f[1],target[1],s.grasp)]
+  const dx=f[0]-p[0],dy=f[1]-p[1],d=Math.max(1,Math.hypot(dx,dy)),l=Math.max(134,d*.54)
+  const k=Math.sqrt(Math.max(0,l*l-d*d*.25))
+  let elbow=[p[0]+dx*.5-dy*k/d,p[1]+dy*.5+dx*k/d]
+  el=[mix(el[0],elbow[0],s.grasp),mix(el[1],elbow[1],s.grasp)]
+  b=Math.atan2(f[1]-el[1],f[0]-el[0])/R
+  bend=b-z.ang
+ }
+ // Lift the elbow beyond the cheek, keeping the armor on its shoulder pivot.
+ const shoulder=far?p:[p[0]-s.lift*105,p[1]+s.lift*162]
+ if(!far && s.lift>0){
+   f[0]+=62*s.lift
+   el[0]+=10*s.lift
+   el[1]+=125*s.lift
+   b=Math.atan2(f[1]-el[1],f[0]-el[0])/R
+   bend=b-z.ang
+ }
+ if(!far&&s.plunge){
+   f[0]+=s.plunge*69
+   el[0]+=s.plunge*34
+   b=Math.atan2(f[1]-el[1],f[0]-el[0])/R
+   bend=b-z.ang
+ }
+ const stretch='M'+shoulder.map(fmt).join(' ')+'L'+el.map(fmt).join(' ')
+ const sleeve=pathD(stretch,'none',far?130:144,'#190d24')+pathD(stretch,'none',far?108:122,'#32204e')+pathD(stretch,'none',far?62:72,'#4d3973')
+ const bracer=far?farCuff+part('f-far-bracer'):nearCuff+part('f-near-bracer')
+ const cuff=pivot(bracer,...el,bend,z.ex,z.ey,1,Math.max(.48,Math.hypot(f[0]-el[0],f[1]-el[1])/z.v))
+ const wrist=far?bend+((s.blade+38-bend+540)%360-180)*s.grasp:s.blade-21.25
+ const glove=pivot(part(far?'f-far-fist':'f-near-fist'),...f,wrist,z.ox,z.oy)
+ const jointBall=disc(...f,51,51,'#21102d')+disc(...joint(...f,b,-45),49,48,'#21102d')
+ const rotator=cl(((a-(far?79:116)+540)%360-180)*.26,-21,31)
+ const pauldron=pivot(part(far?'ar-far-pauldron':'shoulders'),...shoulder,rotator+s.lift*21,z.x,z.y)
+ return {p,f,el,sleeve,cuff:cuff+jointBall,glove,pauldron}
+}
+function camera(id,t,s){
+ const impact=basic(id)?timing.hit:({ult:timing.ground,hit:.1})[id]
+ const dt=impact?t-impact:0
+ const shake=dt>0?Math.exp(-dt*25)*(id==='ult'?8:basic(id)?6:3):0
+ const k=id==='ult'?bump(t,0,.27,1.08,1.57):0
+ const scale=.346-k*.017
+ return {x:418-42*k+shake*sin(dt*116),y:543+shake*sin(dt*101)-scale*s.jump,scale}
+}
+function weapon(s,arm,id,t){
+ const shift=id==='attack'?150*s.grasp:0
+ const [x,y]=joint(...arm.f,s.blade,shift)
+ const baseAngle=Math.atan2(301,755)/R
+ const L=id==="attack"?1-.21*Math.exp(-(((s.blade+135)/60)**2)):1-.19*ease(-s.blade,45,105)-.055*s.stride-.115*bump(-s.blade,34,76,94,136)
+ const shorten=id==='attack2'?.48*bump(t,.05,.195,.207,.282):0
+ const length=(id==='ult'?mix(L,.97,s.grasp):L)-shift/813-shorten
+ const bladeLength=Math.hypot(755,301)
+ const flat=min(length,(1170-y)/max(1,bladeLength*sin(s.blade*R)))
+ // Only foreshorten the silver blade. The hilt keeps its full width between both gloves.
+ const split=164
+ const outer=rot(-baseAngle)+T(-414,-835)
+ const silver=group(part('s-silver'),T(split,0)+S((flat*bladeLength-split)/(bladeLength-split),1)+T(-split,0)+outer)
+ // Extra wrap length sits between the two gloves. The crossguard stays ahead of both hands.
+ const hilt=group(part('s-hilt'),S(1+s.grasp*.64,1)+outer)
+ const sword=group(hilt+silver+group(part('s-wings'),outer),T(x,y)+rot(s.blade))
+ return {sword,tip:joint(x,y,s.blade,bladeLength*flat)}
+}
+function hero(id,t,s){
+ const near=arm(s),far=arm(s,true,near.f),cam=camera(id,t,s)
+ const hips=T(s.x,s.y)
+ const cape=pivot(fabric(s),615+s.x+3.7*s.tilt,510+s.y,s.tilt*.41,615,510)
+ const leg=greaves(part,s.phase,s.stride,s.x,s.y,s.wide,cl(s.jump/90))
+ const skirt=pivot(part('skirt'),710+s.x,778+s.y,s.tilt*.21+3.5*sin(s.phase)*s.stride,710,778,1+.062*abs(s.tw),1-.0014*max(0,s.y))
+ const torso=hips+T(710,782)+rot(s.tilt)+S(1-.06*abs(s.tw),1-s.air/310)+T(-710,-782)
+ const chest=group(part('body'),torso)
+ const scarf=group(part('scarf'),torso+T(-13*s.tw,3*sin(s.wave)*(.22+s.wind)))
+ const headBase=torsoPoint(s,680,490)
+ const head=pivot(face(s,id,t),headBase[0]-s.tw*22-s.lift*42-s.plunge*46,headBase[1]+7-s.air*.22,s.nod+s.tilt*.23,680,490,1-.05*abs(s.tw),1)
+ const {sword,tip}=weapon(s,near,id,t)
+ const cover=basic(id)?false:s.blade<-24&&s.blade>-155&&near.f[0]<503
+ const hands=s.grasp>.922
+ const farParts=far.sleeve+(hands?'':far.cuff+far.glove)
+ const jointUp=(basic(id)&&t>.04&&t<.58)||near.f[1]<660||near.f[0]>622
+ const openArm=(hands?far.cuff:'')+near.sleeve+(jointUp?near.pauldron:'')+near.cuff+(cover?'':sword)+(hands?far.glove:'')+near.glove+(jointUp?'':near.pauldron)
+ let art=cape+leg+skirt+farParts+chest+far.pauldron+(cover?sword:'')+head+scarf+openArm
+ const body=group(art,T(cam.x,cam.y)+S(cam.scale)+T(-663,-1175),s.fade)
+ const screen=([x,y])=>[cam.x+cam.scale*(x-663),cam.y+cam.scale*(y-1175)]
+ return {body,cam,tip:screen(tip),grip:screen(near.f)}
+}
+
+const fxdefs='<defs><radialGradient id="sole"><stop stop-color="#3a1b3b" stop-opacity=".34"/><stop offset="1" stop-color="#402247" stop-opacity="0"/></radialGradient><radialGradient id="solar"><stop stop-color="#fffde5"/><stop offset=".24" stop-color="#ffde64" stop-opacity=".87"/><stop offset="1" stop-color="#ffab08" stop-opacity="0"/></radialGradient></defs>'
+const sparkle='<path d="M0 -41Q3 -5 28 0Q3 4 0 41Q-4 4 -28 0Q-3 -5 0 -41Z" fill="#fffad7" stroke="#ffb42b" stroke-width="2"/>'
+function shimmer(x,y,s,a=1){return group(disc(0,0,51,51,'url(#solar)',.9)+sparkle,T(x,y)+S(s),a)}
+function burst(x,y,z,power=1,kind=0) {
+ if(z<0||z>1)return ''
+ let s='',f=(1-z)**2
+ for(let i=0;i<18;i++){
+  let a=i*2.4-.3,k=sin(22.1*i)*.43+.6,r=(34+k*125)*(1-f)
+  let dx=cos(a)*r,dy=(kind===1?-abs(sin(a))*r*1.3:sin(a)*r)+z*z*54
+  s+=group(pathD('M-5 0L1 -3L22 0L1 3Z',i%4===0?'#3d68ed':i%2?'#ffb208':'#fff18a',.7,'#efa11e'),T(dx,dy)+rot(a/R)+S((.55+k)*(1-z)),(1-z*z)*ease(z,0,.058))
+ }
+ return group(shimmer(0,0,3*f,cl(f*2))+s,T(x,y)+S(power))
+}
+function flashes(id,t,s,a){
+ let back='',front='',x=a.cam.x
+ if(id==='ult'){
+   const j=judgement(t-.075*ease(t,.46,.73))
+   back+=j.back;front+=j.front
+   const flash=bump(t,.365,.435,.46,.62)
+   if(flash>0)front+=shimmer(...a.grip,1.5*flash)+burst(...a.grip,(t-.435)/.24,.39)
+ }
+ if(id==='victory'||id==='death')return finaleFX(id,t,s,a)
+ const when=basic(id)?timing.hit:0
+ if(when){
+  const rise=id==="attack2"?.21:id==="attack3"?.197:.202,hi=id==="attack3"?.342:when
+  const z=t-when,alpha=bump(t,rise,rise+.035,hi+.02,hi+.155)
+  const edge=(time)=>{
+   let q=pose(id,time),arm1=arm(q),c=camera(id,Math.min(time,when),q)
+   let [ix,iy]=weapon(q,arm1,id,time).tip
+   return [c.x+(ix-663)*c.scale,c.y+(iy-1175)*c.scale]
+  }
+  const lead=edge(when)
+  if(alpha>0){
+   const start=mix(rise,hi-.024,ease(t,hi-.018,hi+.18)),end=cl(t,start,hi)
+   const line=[],side=[],cross=[],under=[]
+   for(let j=0;j<=36;j++){
+    const p=j/36,v=mix(start,end,p),[px,py]=edge(v)
+    let [xx,yy]=edge(v-.002),[nx,ny]=edge(v+.002)
+    let dx=nx-xx,dy=ny-yy,d=Math.hypot(dx,dy)||1
+    let sx=dy/d,sy=-dx/d
+    let w=pow(max(0,sin(PI*p)),.72),amp=0
+    const label=(r)=>fmt(px+sx*r*w)+' '+fmt(py+sy*r*w+amp)
+    line.push(label(-2));side.push(label(15+12*p));cross.push(label(8));under.push(label(34+12*p))
+   }
+   function smoothLine(arr){
+    let pts=arr.map(v=>v.split(' ').map(Number)),line=arr[0]
+    for(let i=1;i<pts.length-1;i++){const p=pts[i],q=pts[i+1];line+='Q'+arr[i]+' '+fmt((p[0]+q[0])*.5)+' '+fmt((p[1]+q[1])*.5)}
+    return line+'L'+arr[arr.length-1]
+   }
+   const ribbon=(a,b,c,o=1)=>pathD('M'+smoothLine(a)+'L'+smoothLine(b.slice().reverse())+'Z',c,0,'none',o)
+   const warm=id!=='attack2'
+   const slash=ribbon(line,under,warm?'#ffb12a':'#80a7fa',.34)+ribbon(line,side,warm?'#ffbd1e':'#5a80e9')+ribbon(line,cross,'#fffce6')+pathD('M'+smoothLine(line),'none',1.35,'#fff5ad')+pathD('M'+smoothLine(under),'none',1.75,warm?'#ffb328':'#ffb331')
+   front+=group(slash,'',alpha*.98)
+  }
+  if(z>=0 && z<.19){
+   const e=cl(z/.19),k=1-e*e,angle=id==='attack3'?-46:id==='attack'?56:-9
+   front+=group(pathD('M-120 0L-28 -7L-45 -46L-9 -18L12 -64L13 -14L54 -30L29 -6L87 1L18 8L35 43L5 19L-21 46L-13 11L-60 20L-31 3Z','#ffac13')+
+     pathD('M-89 0L-18 -6L-29 -31L-6 -10L9 -51L10 -9L35 -19L12 0L68 1L11 4L23 31L1 11L-14 28L-9 5Z','#fffce0'),T(...lead)+rot(angle)+S((.71+.33*ease(e,0,.13))*k),k)
+   }
+   front+=burst(lead[0],lead[1],z/.38,.73)
+ }
+ if(basic(id)){
+   for(let i=0;i<8;i++){
+    let p=s.stride?(s.phase/PI+i*.136)%1:(t-(when||0)-.012*i)/.4
+    if(p<0||p>1)continue
+    back+=disc(x-34-(40+9*i)*p,540-26*Math.sin(PI*p)*(i%3+.5),4+p*9,2+p*3,'#bd8261',(.15+.15*sin(i))*sin(p*PI))
+   }
+ }
+ return {back,front}
+}
+function clip(id,t,on=true){
+ const s=pose(id,t)
+
+ const a=hero(id,t,s),f=on?flashes(id,t,s,a):{back:'',front:''}
+ let shadow=disc(a.cam.x,543,171-.3*s.jump,18,'url(#sole)',s.fade*(1-s.jump*.004))
+ return f.back+shadow+a.body+f.front
+}
+window.garenFrame=function(id,t,on=true){
+ const motion=moves.find(m=>m.id===id)
+ if(!motion)throw Error('未知动作 '+id)
+ t=cl(t,0,motion.duration)
+ let content=clip(id==='kill'?'attack':id,t,on)
+ if(id==='kill'&&on){
+  const v=bump(t,.31,.46,.61,1.02)
+  if(v)content+=group(disc(748,309,76,350,'url(#solar)',.9)+pathD('M727 0H770L754 503L745 527L738 505Z','#ffb744')+pathD('M739 0H756L750 509L745 518Z','#fffce3')+shimmer(748,479,1.8),T(816,517)+S(1,v)+T(-748,-517),v)
+ }
+ return defs+fxdefs+'<g stroke-linejoin="round" stroke-linecap="round">'+content+'</g>'
+}
+
+// Victory rises in two distinct beats: a fast upward cut and a weighty landing.
+// Death transfers weight from heels to knees, then the head and sword settle.
+const finaleTracks={
+ victory:[
+   K(0),
+   K(.16,-22,33,1,6,121,108,21,65,48,-.11,14,.15),
+   K(.325,-28,88,11,16,131,92,15,39,16,-.08,39,.30),
+   K(.405,-21,59,4,7,149,127,-7,41,0,-.17,58,.44,.21),
+   K(.50,0,-3,-8,-11,177,181,-71,45,-9,-.32,64,.76,.75,46),
+   K(.605,8,-16,-10,-18,209,245,-109,43,-17,-.30,55,1.03,1,98),
+   K(.715,13,-7,-8,-17,199,252,-118,45,-13,-.22,65,1.05,.99,70),
+   K(.835,19,78,-2,-6,183,242,-125,42,14,-.06,81,.78,.83),
+   K(.925,19,45,-5,-11,191,249,-122,50,28,-.08,76,.55,.86),
+   K(1.128,13,-10,-9,-16,212,257,-107,48,10,-.22,65,.70,.98),
+   K(1.42,11,0,-7,-13,207,252,-112,49,8,-.26,62,.62,.46),
+   K(1.835,10,-4,-6,-10,205,249,-113,55,14,-.26,61,.39),
+   K(2.005,3,5,-4,-6,191,230,-126,51,15,-.30,65,.35),
+   K(2.205,-11,45,-3,4,177,194,-136,44,-5,-.37,71,.50),
+   K(2.35,6,20,2,0,148,131,-65,54,16,-.07,69,.74),
+   K(2.535,39,60,12,10,93,46,15,87,62,.55,68,.89),
+   K(2.645,24,49,8,7,93,54,17,93,84,.45,49,.67),
+   K(2.88,0,6,0,-1,112,94,18,80,72,.04,9,.22),
+   K(3.052,-3,-4,-1,-1,118,103,20,78,66,-.02,0,.06),
+   K(3.2)
+ ],
+ death:[
+   K(0),
+   K(.052,-22,6,-6,-4,127,94,16,68,47,-.08,8,.19),
+   K(.161,-124,32,-27,-27,158,73,-8,25,-23,-.62,47,.77,.97,23),
+   K(.235,-141,68,-24,-18,166,83,-1,25,-34,-.65,55,.94,.90),
+   K(.392,-90,93,-4,10,140,96,19,40,17,-.12,59,.59,.42),
+   K(.545,-58,55,4,6,116,98,16,70,54,.14,62,.31),
+   K(.722,-33,80,14,14,103,75,13,67,49,.29,68,.18),
+   K(.908,-12,166,29,28,113,58,10,57,44,.35,84,.26),
+   K(1.016,-19,148,23,18,117,64,11,54,39,.29,80,.15),
+   K(1.205,-10,170,35,31,111,57,9,55,41,.36,83,.09),
+   K(1.39,-3,178,39,34,108,55,9,52,40,.39,82,.025),
+   K(1.80,2,183,41,36,108,53,8,51,39,.39,82,0),
+   K(2.2,2,183,41,36,108,53,8,51,39,.39,82,0)
+ ]
+}
+function finalePose(id,t,s){
+ if(id==='victory'){
+   s.blink=max(pulse(t,.302,.095),pulse(t,.843,.073),pulse(t,2.56,.076))
+   s.air=4*sin(t*8.35)*bump(t,.8,1.16,1.95,2.5)
+ }else if(id==='death'){
+   s.blink=max(bump(t,.028,.125,.22,.385),.34*bump(t,.33,.48,.65,.88),ease(t,.70,.91))
+   s.air=8*ease(t,.7,.91)
+   s.fade=1-ease(t,1.28,1.807)
+   // Let the wrist and point make contact on the same plane while he sinks.
+   const f=arm(s).f
+   const lie=Math.asin(cl((1163-f[1])/815,-.5,.7))/R
+   s.blade=mix(s.blade,lie,bump(t,.32,.414,.425,.58)*.87+ease(t,.63,.879))
+ }
+ return s
+}
+// The gold laurel opens along an ellipse, leaf by leaf; it is independent
+// of the torso and never becomes part of the costume.
+function finaleLaurel(t,x) {
+ const a=bump(t,.78,1.10,1.99,2.34)
+ if(a<=0)return ''
+ const open=ease(t,.79,1.25),fall=ease(t,2.00,2.34)
+ const stem=pathD('M126 228C278 170 374 -10 241 -151Q281 -91 293 -39C314 62 233 171 126 228Z','#cd741c')+
+   pathD('M139 221C285 149 351 -22 247 -140Q305 -52 291 22C274 128 196 181 139 221Z','#ffd546')
+ const leaf=pathD('M0 0Q-24 -8 -18 -54Q-3 -41 1 -23L0 -35Q8 -23 0 0Z','#f3a31c',1.7,'#cf7917')+
+  pathD('M0 0Q-14 -21 -16 -51Q4 -31 0 0Z','#ffe466')+
+  pathD('M-14 -45L-3 -20L-6 -34Z','#fffbce')
+ let side=group(stem,'',.91*open)
+ for(let i=0;i<9;i++){
+  const angle=(56-i*11.1)*R, r=299, p=ease(t,.8+i*.033,1.035+i*.033)
+  if(p<=0)continue
+  const bx=r*cos(angle),by=244*sin(angle), tilt=angle/R+6
+  const shape=.86+.19*sin(i*.51)
+  side+=group(leaf,T(bx,by)+rot(tilt-37+16*(1-p))+S(p*shape),p)
+  if(i<8)side+=group(leaf,T(bx+3,by-6)+rot(tilt+39-18*(1-p))+S(-p*shape,p*shape*1.1),p)
+ }
+ side+=group(leaf,T(258,-129)+rot(-28)+S(1,.89),open)
+ const d=mix(.84,1,open)-.08*fall
+ return group(group(side,S(d,1))+group(side,S(-d,1)),T(x,304+46*(1-open)+33*fall),a)
+}
+function finaleArc(t,start,end,tail) {
+ if(t<=start||t>=end+tail)return ''
+ // Derive the changing radius from the same camera, grip and projection as the sword.
+ const edge=p=>{
+   const q=pose('victory',p), hand=arm(q), cam=camera('victory',p,q), tip=weapon(q,hand,'victory',p).tip
+   return [cam.x+cam.scale*(tip[0]-663),cam.y+cam.scale*(tip[1]-1175),cam.x+cam.scale*(hand.f[0]-663),cam.y+cam.scale*(hand.f[1]-1175)]
+ }
+ const begin=max(start,t-tail),last=min(t,end)
+ const points=[]
+ for(let i=0;i<=18;i++){
+   const f=i/18,[x,y,gx,gy]=edge(mix(begin,last,f))
+   points.push([x,y,(gx-x)*sin(f*PI),(gy-y)*sin(f*PI)])
+ }
+ const ribbon=(off,w,col,alpha)=>{
+   const pointsAt=d=>points.map(([x,y,dx,dy])=>fmt(x+dx*d)+' '+fmt(y+dy*d))
+   return pathD('M'+pointsAt(off).join('L')+'L'+pointsAt(w).reverse().join('L')+'Z',col,0,'none',alpha)
+ }
+ return group(ribbon(-.045,.22,'#ffc12e',.23)+ribbon(-.012,.105,'#ef9414',.86)+ribbon(0,.056,'#fff5a2',1)+
+  ribbon(-.045,-.034,'#f5ad22',.87)+ribbon(.136,.154,'#4b62d4',.67),'',bump(t,start,start+.033,end,end+tail))
+}
+function finaleGround(t,x,start,strength) {
+ const z=cl((t-start)/.45)
+ if(z<=0||z>=1)return ''
+ const d=1-(1-z)**3
+ const dust=pathD('M2 1Q31 -2 53 -17L48 -8L79 -27L69 -11L111 -18L99 -12L140 -12Q107 5 65 6Z','#e8b965')+
+   pathD('M9 1Q60 -5 93 -14L71 -4L120 -9Q70 4 9 1Z','#fff3af')+
+   pathD('M62 -19L101 -38L96 -30ZM101 -18L137 -27L126 -20Z','#ec9c21')
+ const ring=pathD('M-195 0C-168 42 157 53 195 0C149 40 -135 34 -195 0Z','#f6bd55')+
+   pathD('M-183 4Q-88 50 114 24L48 33Q-120 38 -183 4Z','#fffac8')
+ let p=group(ring,T(x,543)+S(d*strength,d),1-z*z)
+ for(const h of [-1,1]){
+  p+=group(dust,T(x+h*(55+65*d),545)+S(h*d*strength,(1-z)*strength),sin(PI*pow(z,.64)))
+ }
+ return p
+}
+function finaleFX(id,t,s,a) {
+ let back='',front=''
+ const x=a.cam.x,[gx,gy]=a.grip,[tx,ty]=a.tip
+ if(id==='victory'){
+   const glow=bump(t,.42,.62,1.49,2.28), flare=bump(t,.90,1.105,1.22,1.72)
+   if(glow>0){
+    back+=disc(x,360,309,300,'url(#solar)',.45*glow)
+    let rays=''
+    for(let i=0;i<15;i++){
+      const ang=11.1*i-77, len=203+51*cos(i*13.4)+53*flare
+      rays+=group(pathD('M0 -54L-11 -153L2 -306L8 -137Z',i%3===0?'#fed353':'#ffbe36'),rot(ang)+S(1,len/274),.11+.14*flare)
+    }
+    back+=group(rays,T(x,365)+rot(4.2*sin(t*4.3)),glow)
+    const bladeFlash=bump(t,.445,.577,.654,.94)+bump(t,.923,1.125,1.28,1.65)
+    if(bladeFlash>0) {
+      const place=t<.93?ease(t,.45,.583):ease(t,.955,1.12)
+      front+=shimmer(mix(gx,tx,place),mix(gy,ty,place),bladeFlash*(.65+(t<.93?.24:.62)*place))
+      front+=shimmer(mix(gx,tx,.25),mix(gy,ty,.25),bladeFlash*.55)
+    }
+    front+=burst(tx,ty,(t-.60)/.39,.28)+burst(tx,ty,(t-1.115)/.52,.43)
+   }
+   back+=finaleLaurel(t,x+11)+finaleArc(t,.355,.603,.134)+finaleArc(t,2.215,2.53,.145)
+   back+=finaleGround(t,x,.816,1.12)
+   if(t>.57&&t<2.67) {
+     // Paper strips and foil flutter around (not over) the head.
+     for(let j=0;j<41;j++){
+       const z=cl((t-(j%3===1?.57:1.03)-.031*(j%8))/(.94+(j*31%83)*.008))
+       if(z<=0||z>=1)continue
+       const sign=j%2?1:-1,dx=sign*(128+(j*127%180)*sin(z*PI*.7)+68*z)+17*sin(5*z+j)
+       const yy=460-4*z*(1-z)*(185+(j*83%190))-77*z+178*z*z*z
+       const piece=pathD('M-4 -9Q2 -5 5 -9L3 6L-4 9Z',j%4===0?'#4567e3':j%3===0?'#ec8d12':'#ffcc39')+
+           pathD('M-4 -8L2 -5L-3 4Z','#fffdd6',0,'none',.68)
+       const shard=group(piece,T(x+dx,yy)+rot(j*107+230*z*sign)+S(.90*cos(j+13*z),.68+.26*sin(j*14)),bump(z,0,.15,.61,1))
+       if(j%5===0&&abs(dx)>206)front+=shard
+       else back+=shard
+     }
+     for(let i=0;i<9;i++){
+       const z=pulse(t,1.02+.121*i,.19)
+       if(z>0)back+=shimmer(x+(i%2?1:-1)*(227+94*sin(35.9*i)),105+i*37,z*.82,z)
+     }
+   }
+   if(t>2.27&&t<2.73)front+=shimmer(tx,ty,.82*pulse(t,2.516,.154))
+ }
+ if(id==='death'){
+   // The chest plate takes the flash. A second impact is confined to the sword point.
+   const center=torsoPoint(s,802,640)
+   const cx=x+(center[0]-663)*a.cam.scale,cy=a.cam.y+(center[1]-1175)*a.cam.scale
+   if(t<.55){
+    const hit=bump(t,.022,.075,.106,.244)
+    front+=burst(cx,cy,(t-.054)/.42,.84)
+    front+=group(pathD('M-122 -16L-20 -10L-64 -70L-7 -23L14 -114L16 -21L94 -62L26 -7L120 13L23 11L49 64L6 23L-10 73L-12 12Z','#ffbf32')+
+        pathD('M-78 -9L-12 -8L8 -53L9 -11L64 -32L14 -1L64 10L7 10L-6 40L-10 4Z','#fffabe'),
+        T(cx,cy)+rot(-9)+S(hit),hit*.92)
+   }
+   front+=burst(544,539,(t-.39)/.33,.41,1)+burst(692,539,(t-.887)/.34,.47,1)
+   back+=finaleGround(t,x,.89,.88)
+   const disperse=bump(t,1.146,1.475,1.709,2.185)
+   if(disperse>0){
+     const k=ease(t,1.25,1.87)
+     back+=disc(x+58,434-61*k,215,181,'url(#solar)',disperse*.68)
+     const shard=pathD('M-8 -9L6 -5L10 2L-3 12L-10 4Z','#3453bb',1.4,'#272b65')+
+       pathD('M-7 -8L6 -4L-3 10Z','#8ebcff')+pathD('M-7 -8L6 -4L-8 4Z','#fff5b2')
+     const gold=pathD('M-4 -11L6 -3L5 7L-3 10L-7 2Z','#ed9a20',1.2,'#b26921')+
+       pathD('M-4 -10L6 -3L-2 8L-6 2Z','#ffdb66')+pathD('M-4 -10L2 -4L-6 2Z','#fffeca')
+     const ivory=pathD('M-4 -12L6 -1L-5 11L-7 6Z','#9385bc',1.1,'#5e4c88')+
+       pathD('M-4 -11L6 -1L-5 5Z','#fbfaff')
+     // Each fragment drifts out of its own painted region: cloak, face, chest, sword.
+     for(let j=0;j<62;j++){
+       const p=j%7===0?3:j%3,r=(j*17%61)/61,q=(j*47%53)/53
+       const z=cl((t-1.16-.27*q-(p===0?0:.055))/(.51+.195*r))
+       if(z<=0||z>=1)continue
+       const ax=[x-175+189*r,x+44+141*r,x-40+143*r,mix(gx,tx,r)][p]
+       const ay=[369+100*q,273+110*q,389+134*q,mix(gy,ty,r)][p]
+       const xx=ax+z*((r-.5)*186-26)+22*sin(j+z*7)*z
+       const yy=ay-(77+166*q)*pow(z,1.57)-24*sin(z*PI)
+       const scale=(.42+.76*q)*bump(z,.005,.26,.54,.995)
+       const alpha=bump(z,.0,.22,.53,.99)*disperse
+       const piece=group(p===0?shard:p===1||j%2?gold:ivory,T(xx,yy)+rot(j*62+z*191*(j%2?1:-1))+S(scale,scale*(1+.48*z)),alpha)
+       if(j%3!==0)front+=piece
+       else back+=piece
+       if(j%8===0&&z>.32)front+=shimmer(xx,yy,.43*pulse(z,.63,.26),alpha)
+     }
+     const wave=bump(t,1.16,1.36,1.49,1.83)
+     front+=shimmer(cx,cy,1.8*wave,wave)+shimmer(gx,gy,.87*wave,disperse)
+     const crest=part('ar-wing-badge').replace(/ id="[^"]+"/g,'')
+     const w=ease(t,1.31,2.16)
+     const key=bump(t,1.35,1.665,1.80,2.155)
+     if(key>0) front+=group(pivot(crest,cx-50*w,cy-145*w,18*(1-w),813,630,.36+.25*key,.36+.25*key),'',key)
+     if(key>0)front+=shimmer(cx-50*w,cy-145*w,1.32*pulse(t,1.918,.19),key)
+   }
+ }
+ return {back,front}
+}
+
+Object.assign(tracks,finaleTracks);
+};
+const CAST={"crow":{"title":"鸦群君主","source":"源码/crow","gallery":"01-乌鸦/全套动作图鉴.html","totalFrames60":2316,"moves":[{"id":"idle","name":"待机呼吸","group":"常态","duration":3.2,"index":1,"frames30":96,"svg":"01-乌鸦/SVG/01-待机呼吸.svg"},{"id":"walk","name":"行走","group":"常态","duration":2.4,"index":2,"frames30":72,"svg":"01-乌鸦/SVG/02-行走.svg"},{"id":"attack","name":"横挥","group":"地面普攻","duration":1.6,"index":3,"frames30":48,"svg":"01-乌鸦/SVG/03-横挥.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"thrust","name":"推掌","group":"地面普攻","duration":1.6,"index":4,"frames30":48,"svg":"01-乌鸦/SVG/04-推掌.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"lift","name":"上挑","group":"地面普攻","duration":1.6,"index":5,"frames30":48,"svg":"01-乌鸦/SVG/05-上挑.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"hit","name":"受击","group":"战斗反馈","duration":1.2,"index":6,"frames30":36,"svg":"01-乌鸦/SVG/06-受击.svg"},{"id":"kill","name":"击杀光束","group":"战斗反馈","duration":1.6,"index":7,"frames30":48,"svg":"01-乌鸦/SVG/07-击杀光束.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"morph","name":"腾空展翅","group":"展翼形态","duration":1.6,"index":8,"frames30":48,"svg":"01-乌鸦/SVG/08-腾空展翅.svg"},{"id":"hover","name":"悬停汲取","group":"展翼形态","duration":2.4,"index":9,"frames30":72,"svg":"01-乌鸦/SVG/09-悬停汲取.svg"},{"id":"wing1","name":"空中横挥","group":"展翼形态","duration":1.6,"index":10,"frames30":48,"svg":"01-乌鸦/SVG/10-空中横挥.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"wing2","name":"空中推掌","group":"展翼形态","duration":1.6,"index":11,"frames30":48,"svg":"01-乌鸦/SVG/11-空中推掌.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"wing3","name":"空中上挑","group":"展翼形态","duration":1.6,"index":12,"frames30":48,"svg":"01-乌鸦/SVG/12-空中上挑.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"recast","name":"二段爆发","group":"展翼形态","duration":1.6,"index":13,"frames30":48,"svg":"01-乌鸦/SVG/13-二段爆发.svg"},{"id":"land","name":"收翼落地","group":"展翼形态","duration":1.4,"index":14,"frames30":42,"svg":"01-乌鸦/SVG/14-收翼落地.svg"},{"id":"victory","name":"胜利","group":"收场","duration":3.2,"index":15,"frames30":96,"svg":"01-乌鸦/SVG/15-胜利.svg"},{"id":"death","name":"地面阵亡","group":"收场","duration":2.2,"index":16,"frames30":66,"svg":"01-乌鸦/SVG/16-地面阵亡.svg"},{"id":"fall","name":"空中阵亡","group":"收场","duration":2.2,"index":17,"frames30":66,"svg":"01-乌鸦/SVG/17-空中阵亡.svg"},{"id":"ult","name":"完整大招","group":"大招全程","duration":6,"index":18,"frames30":180,"svg":"01-乌鸦/SVG/18-完整大招.svg"}]},"dog":{"title":"星晷守卫","source":"源码/dog","gallery":"02-狗头/全套动作图鉴.html","totalFrames60":2278,"moves":[{"id":"idle","name":"待机呼吸","group":"常态","duration":2.8,"index":1,"frames30":84,"svg":"02-狗头/SVG/01-待机呼吸.svg"},{"id":"walk","name":"行走","group":"常态","duration":2.4,"index":2,"frames30":72,"svg":"02-狗头/SVG/02-行走.svg"},{"id":"attack","name":"重劈","group":"地面普攻","duration":1.5666666666666667,"index":3,"frames30":47,"svg":"02-狗头/SVG/03-重劈.svg","event":{"type":"contact","at":0.316}},{"id":"sweep","name":"横扫","group":"地面普攻","duration":1.5666666666666667,"index":4,"frames30":47,"svg":"02-狗头/SVG/04-横扫.svg","event":{"type":"contact","at":0.316}},{"id":"lift","name":"上挑","group":"地面普攻","duration":1.5666666666666667,"index":5,"frames30":47,"svg":"02-狗头/SVG/05-上挑.svg","event":{"type":"contact","at":0.316}},{"id":"hit","name":"受击","group":"战斗反馈","duration":1.2,"index":6,"frames30":36,"svg":"02-狗头/SVG/06-受击.svg"},{"id":"kill","name":"击杀光束","group":"战斗反馈","duration":1.5666666666666667,"index":7,"frames30":47,"svg":"02-狗头/SVG/07-击杀光束.svg","event":{"type":"contact","at":0.316}},{"id":"morph","name":"仰啸巨化","group":"巨化形态","duration":1.6,"index":8,"frames30":48,"svg":"02-狗头/SVG/08-仰啸巨化.svg"},{"id":"guard","name":"风暴守势","group":"巨化形态","duration":2.4,"index":9,"frames30":72,"svg":"02-狗头/SVG/09-风暴守势.svg"},{"id":"giant1","name":"陨星重砸","group":"巨化形态","duration":1.5666666666666667,"index":10,"frames30":47,"svg":"02-狗头/SVG/10-陨星重砸.svg","event":{"type":"contact","at":0.316}},{"id":"giant2","name":"裂空横扫","group":"巨化形态","duration":1.5666666666666667,"index":11,"frames30":47,"svg":"02-狗头/SVG/11-裂空横扫.svg","event":{"type":"contact","at":0.316}},{"id":"giant3","name":"星潮上挑","group":"巨化形态","duration":1.5666666666666667,"index":12,"frames30":47,"svg":"02-狗头/SVG/12-星潮上挑.svg","event":{"type":"contact","at":0.316}},{"id":"recast","name":"二段爆发","group":"巨化形态","duration":1.6,"index":13,"frames30":48,"svg":"02-狗头/SVG/13-二段爆发.svg"},{"id":"land","name":"收势复原","group":"巨化形态","duration":1.4,"index":14,"frames30":42,"svg":"02-狗头/SVG/14-收势复原.svg"},{"id":"victory","name":"胜利","group":"收场","duration":3.2,"index":15,"frames30":96,"svg":"02-狗头/SVG/15-胜利.svg"},{"id":"death","name":"常态阵亡","group":"收场","duration":2.2,"index":16,"frames30":66,"svg":"02-狗头/SVG/16-常态阵亡.svg"},{"id":"fall","name":"巨化阵亡","group":"收场","duration":2.2,"index":17,"frames30":66,"svg":"02-狗头/SVG/17-巨化阵亡.svg"},{"id":"ult","name":"完整大招","group":"大招全程","duration":6,"index":18,"frames30":180,"svg":"02-狗头/SVG/18-完整大招.svg"}]},"garen":{"title":"盖伦 · 破晓先锋","moves":[{"id":"idle","name":"待机呼吸","group":"基础","duration":2.8,"svg":"透明SVG/01-待机呼吸.svg","frames":84},{"id":"walk","name":"行走","group":"基础","duration":2.4,"svg":"透明SVG/02-行走.svg","frames":72},{"id":"attack","name":"普攻 · 斜劈","group":"战斗","duration":1.6,"svg":"透明SVG/03-普攻 · 斜劈.svg","frames":48,"hit":0.288,"ready":0.62},{"id":"attack2","name":"普攻 · 横扫","group":"战斗","duration":1.6,"svg":"透明SVG/04-普攻 · 横扫.svg","frames":48,"hit":0.288,"ready":0.57},{"id":"attack3","name":"普攻 · 上挑","group":"战斗","duration":1.6,"svg":"透明SVG/05-普攻 · 上挑.svg","frames":48,"hit":0.288,"ready":0.64},{"id":"hit","name":"受击","group":"反馈","duration":1.2,"svg":"透明SVG/06-受击.svg","frames":36},{"id":"kill","name":"击杀","group":"反馈","duration":1.6,"svg":"透明SVG/07-击杀.svg","frames":48},{"id":"ult","name":"大招 · 德玛西亚正义","group":"战斗","duration":1.6,"svg":"透明SVG/08-大招 · 德玛西亚正义.svg","frames":48},{"id":"victory","name":"胜利","group":"收场","duration":3.2,"svg":"透明SVG/09-胜利.svg","frames":96},{"id":"death","name":"阵亡","group":"收场","duration":2.2,"svg":"透明SVG/10-阵亡.svg","frames":66}],"timing":{"baseAS":0.625,"windupFraction":0.18,"interval":1.6,"hit":0.288,"cast":0.435,"light":0.56,"ground":0.755,"ultRise":0.97,"ultReady":1.35,"attackReady":[0.62,0.57,0.64],"cooldowns":[120,100,80],"idleAfterUlt":1.57}}};
 
 </script>
 <script id="motion">
@@ -6157,7 +6979,7 @@ const Studio=(()=>{
 const hero=id=>MotionSource.heroes.get(id),bio=id=>BIO[+hero(id).num],R=id=>MotionSource.bySkill(hero(id));
 const slot=s=>MotionSource.bySkill(hero(s.id),s.slot||'R');
 const skillName=s=>slot(s).key==='R'?'大招 R':slot(s).key==='P'?'被动 P':'技能 '+slot(s).key;
-const native=id=>id==='swain'?'crow':id==='nasus'?'dog':'';
+const native=id=>id==='swain'?'crow':id==='nasus'?'dog':id==='garen'?'garen':'';
 const kinds=['呼吸','移动','普攻 Ⅰ','普攻 Ⅱ','普攻 Ⅲ','受伤','击杀','大招 R','胜利','死亡'];
 const ids=['idle','walk','attack','thrust','lift','hit','kill','ult','victory','death'];
 const rounded=x=>Math.round(x*10000)/10000;
@@ -6166,6 +6988,10 @@ const key=(id,style)=>native(id)&&style==='tiwi'?native(id):'';
 function defaults(id,style='toon',ref=R(id).analysis,code='R'){
  const h=hero(id),nativeRole=key(id,style),role=code==='R'&&nativeRole,cfg=makeConfig(h,slot({id,slot:code}),'toon',ref);
  const range=bio(id).reach>=300;
+ if(nativeRole==='garen'){
+  const {hit,ground}=CAST.garen.timing,ult=CAST.garen.moves[7].duration;
+  return {rate:1,beat:hit,stride:1,lean:0,ult:role?ult:cfg.length,burst:role?rounded(ground/ult):trim(round2(cfg.hit/cfg.length),.12,.85),power:1,size:1};
+ }
  return {rate:1,beat:nativeRole==='crow'?.224:nativeRole==='dog'?.316:range?.25:.31,stride:1,lean:0,ult:role?6:cfg.length,burst:role?.5:trim(round2(cfg.hit/cfg.length),.12,.85),power:1,size:1};
 }
 function checked(params){const out={};for(const [k,[label,lo,hi]] of Object.entries(param)){
@@ -6189,6 +7015,10 @@ function tiwi(role,opt){
  // The isolated SVG stages build trusted strings without attaching IDs to the workbench DOM.
  const defs={innerHTML:'',insertAdjacentHTML(k,v){this.innerHTML+=v}},layer={innerHTML:''};
  const ctx={clearSky:true,lean:opt.lean,stride:opt.stride},doc={getElementById:()=>({querySelector:q=>q==='defs'?defs:layer})};
+ if(role==='garen'){
+  TiWi.garen(ctx);
+  return {ctx,svg:(id,t,on)=>'<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680">'+ctx.garenFrame(id,t,on)+'</svg>'};
+ }
  TiWi[role](ctx,doc);
  function svg(id,t,on){ctx.paintCrow(t,on,id);return '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" stroke-linejoin="round" stroke-linecap="round"><defs>'+defs.innerHTML+'</defs>'+layer.innerHTML+'</svg>'}
  return {ctx,svg}
@@ -6199,21 +7029,27 @@ function timeline(s,stage){
  const raw=[6.4,3.2,1.6,1.6,1.6,2.4,1.6,base.len,3.2,2.2];
  const label=['待机呼吸','循环移动',near?'侧身横挥':'横挥发射',near?'踏步前刺':'前探推掌',near?'蓄力上挑':'抬手上挑','后仰受击','击杀光束',skill.name,'跃起庆祝','跪倒消散'];
  return ids.map((v,i)=>{
-  const id=i===7&&skill.key!=='R'?'skill_'+skill.key:role==='dog'&&i===3?'sweep':v,m=ref?.find(a=>a.id===id),attack=[2,3,4,6].includes(i),ult=i===7;
+  const id=i===7&&skill.key!=='R'?'skill_'+skill.key:role==='garen'?ref[i].id:role==='dog'&&i===3?'sweep':v,m=ref?.find(a=>a.id===id),attack=[2,3,4,6].includes(i),ult=i===7;
   const duration=m?.duration||raw[i],len=(ult?p.ult:duration)/p.rate;
-  const authored=attack?(m?.event.at||.56):ult?(role&&m?3:base.hit):duration/2;
-  const keyTime=(attack?p.beat:ult?p.burst*p.ult:duration/2)/p.rate;
+  const garen=role==='garen'?CAST.garen.timing:null;
+  const authored=attack?(garen?.hit??m?.event?.at??.56):ult?(garen&&m?garen.ground:role&&m?3:base.hit):duration/2;
+  const burst=garen&&m&&p.burst===rounded(garen.ground/duration)?garen.ground/duration:p.burst;
+  const keyTime=(attack?p.beat:ult?burst*p.ult:duration/2)/p.rate;
   const scale=(time,mark,total,to,end)=>time<=mark?time*to/mark:to+(end-to)*(time-mark)/(total-mark);
   const remap=t=>scale(t,authored,duration,keyTime,len),clock=t=>scale(trim(t,0,len),keyTime,len,authored,duration);
   const events=[];function put(type,t){if(t>=0&&t<=duration)events.push({type,at:rounded(remap(t))})}
   if(attack){
    const ranged=role?role==='crow':!near;
    put(ranged?'projectileRelease':'contact',authored);
+   if(garen&&i!==6)put('recover',garen.attackReady[i-2]);
    if(i===6){
-    if(role==='crow'){const a=stage||tiwi(role,p);a.ctx.paintCrow(.5,true,'kill');put('killBeam',a.ctx.stamp)}
+    if(garen)put('killBeam',.31);
+    else if(role==='crow'){const a=stage||tiwi(role,p);a.ctx.paintCrow(.5,true,'kill');put('killBeam',a.ctx.stamp)}
     else put('killBeam',authored+(ranged?.38:.04));
    }else if(!role&&ranged)put('impact',authored+.38);
-  }else if(ult){if(role&&m){put('morph',0);put('sustain',1.6);put('recast',3);put('land',4.6)}else{
+  }else if(ult){if(garen&&m){
+   put('castComplete',garen.cast);put('targetLight',garen.light);put('judgementImpact',garen.ground);put('recover',garen.ultReady)
+  }else if(role&&m){put('morph',0);put('sustain',1.6);put('recast',3);put('land',4.6)}else{
    put('cast',base.cast);for(const [k,type] of [['shots','projectileRelease'],['hits','impact'],['heal','heal'],['control','control']])for(const t of base[k])put(type,t);put('recover',base.finish)
   }}else if(i===5)put('hit',role?.28:.85);else if(i===9)put('stop',duration);
   events.sort((a,b)=>a.at-b.at);
@@ -6282,7 +7118,7 @@ function scene(s){
   if(stage){
    const hybrid=i===7&&overlay;
    let take=clip.id,at=t;
-   if(hybrid){const skill=slot(s),hit=rig(i).plan.cast;take=({Q:'attack',W:role==='crow'?'thrust':'sweep',E:'lift',P:'idle'})[skill.key];const source=CAST[role].moves.find(m=>m.id===take);at=take==='idle'?t%source.duration:mapPhase(t,[hit,rig(i).plan.len],[source.event.at,source.duration]);}
+   if(hybrid){const skill=slot(s),hit=rig(i).plan.cast;take=({Q:'attack',W:role==='garen'?'attack2':role==='crow'?'thrust':'sweep',E:role==='garen'?'attack3':'lift',P:'idle'})[skill.key];const source=CAST[role].moves.find(m=>m.id===take);at=take==='idle'?t%source.duration:mapPhase(t,[hit,rig(i).plan.len],[source.event?.at??CAST[role].timing.hit,source.duration]);}
    const svg=stage.svg(take,at,s.fx&&!hybrid);if(/NaN|Infinity/.test(svg))throw Error('矢量关节位置无效');
    const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();picture=img;
    if(hybrid&&s.fx){rig(i).render(t,{layer:'effects'});g.clearRect(0,0,w,h);g.drawImage(img,0,0);g.drawImage(overlay,0,52,w,h-52);picture=view}
@@ -6332,7 +7168,7 @@ function save(name,item){
  const link=document.createElement('a');link.download=name;link.href=URL.createObjectURL(item);document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
 }
 const asJSON=x=>JSON.stringify(x,null,2);
-function manifest(s,clips,rev){return {format:'yiqi/ten-1',hero:s.id,name:Studio.hero(s.id).name,skill:Studio.slot(s).id,version:rev,groups:8,fps:30,reference:s.source,notes:s.notes,fx:s.fx,mirrored:s.flip,clips:clips.map(({clock,...c})=>({...c,category:c.index>=3&&c.index<=5?'普攻':c.category,playback:c.loop?'loop':'once',events:c.events.filter(e=>s.fx||e.type!=='killBeam')}))}}
+function manifest(s,clips,rev){return {format:'yiqi/ten-1',hero:s.id,name:Studio.hero(s.id).name,skill:Studio.slot(s).id,version:rev,groups:8,fps:30,reference:s.source,notes:s.notes,fx:s.fx,mirrored:s.flip,clips:clips.map(({clock,...c})=>({...c,category:c.index>=3&&c.index<=5?'普攻':c.category,playback:c.loop?'loop':'once',events:c.events.filter(e=>s.fx||!['killBeam','targetLight','judgementImpact'].includes(e.type))}))}}
 function fileBase(s){return Studio.hero(s.id).name+'_'+Studio.slot(s).key+'_'+Studio.slot(s).name}
 function offline(s,rev,index=0){
  const core=['catalog','core','tiwi','motion'].map(n=>document.getElementById(n).textContent).join('\n');
@@ -6405,7 +7241,7 @@ const $=id=>document.getElementById(id),q=(sel,root=document)=>[...root.querySel
 const say=(id,v)=>$(id).textContent=v,show=(id,on)=>$(id).hidden=!on,copy=structuredClone;
 const S=Studio,D=Delivery,seen=new Map(),selected=new Set(),videos=new Map(),cache=new Map();
 let mode='local',step=1,filter='all',multi=false,item,model,choice=0,compare=-1,engine,other,active=7,play=true,auto=false,time=0,clock=0,token=0,drawn='',busy=false,cancel,settings={},toaster,db,writeChain=Promise.resolve(),visible=[],suggestions=[];
-const publicSite=location.protocol==='https:';
+const publicSite=location.protocol==='https:'||location.protocol==='http:'&&location.hostname!=='127.0.0.1';
 const cloud=location.protocol==='http:'&&location.hostname==='127.0.0.1';
 const titles={toon:'拟真卡通 Q 版',hero:'金铲铲 / LOL 风格',duck:'鸭子',tiwi:'TiWi 定稿',custom:'自定立绘'};
 const typeOf=s=>s.art?'custom':s.style;
@@ -6509,10 +7345,19 @@ async function redraw(rewind){
  say('versionA',step===3?'V'+(choice+1):'');say('versionB',b?'V'+(compare+1):'');$('fx').checked=s.fx;$('flip').checked=s.flip;$('fx').disabled=$('flip').disabled=step===3;
  $('clips').replaceChildren();e.clips.forEach((c,i)=>{const btn=make('button',c.category);btn.dataset.clip=c.id;btn.title=c.name;btn.append(make('small',c.seconds.toFixed(2)+' s'));btn.onclick=()=>{auto=false;choose(i)};$('clips').append(btn)});choose(active,rewind)
 }
+const cueNames={contact:'命中',recover:'回到戒备',killBeam:'击杀光束',castComplete:'施法完成',targetLight:'目标亮光',judgementImpact:'圣剑落地'};
 function choose(i,rewind=true){
  active=i;const c=engine.clips[i];if(rewind){time=0;play=true}else time=Math.min(time,c.seconds);
  clock=0;drawn='';$('scrub').max=c.seconds;say('plate',c.name+'   /   '+c.frames+' F');q('#clips button').forEach((b,j)=>b.classList.toggle('on',j===i));$('markers').replaceChildren();
  for(const a of c.events){const m=make('i');m.title=a.type+' '+a.at+'s';m.style.left=a.at/c.seconds*100+'%';$('markers').append(m)}
+ const cues=$('eventCues');cues.replaceChildren();
+ if(S.key(model.id,model.style)==='garen')for(const {type,at} of c.events){
+  const name=cueNames[type];if(!name)continue;
+  if(!model.fx&&['killBeam','targetLight','judgementImpact'].includes(type))continue;
+  const button=make('button',name+' '+at.toFixed(3)+' s');
+  button.onclick=()=>seek(at);cues.append(button)
+ }
+ cues.hidden=!cues.childElementCount;
  say('auto',auto?'停止连播':'连播');$('auto').classList.toggle('on',auto);updateTime()
 }
 function updateTime(){if(!engine)return;$('scrub').value=time;say('time',time.toFixed(2)+' / '+engine.clips[active].seconds.toFixed(2));say('start',play?'Ⅱ':'▶')}

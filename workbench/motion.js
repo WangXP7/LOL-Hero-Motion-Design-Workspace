@@ -3,7 +3,7 @@ const Studio=(()=>{
 const hero=id=>MotionSource.heroes.get(id),bio=id=>BIO[+hero(id).num],R=id=>MotionSource.bySkill(hero(id));
 const slot=s=>MotionSource.bySkill(hero(s.id),s.slot||'R');
 const skillName=s=>slot(s).key==='R'?'大招 R':slot(s).key==='P'?'被动 P':'技能 '+slot(s).key;
-const native=id=>id==='swain'?'crow':id==='nasus'?'dog':'';
+const native=id=>id==='swain'?'crow':id==='nasus'?'dog':id==='garen'?'garen':'';
 const kinds=['呼吸','移动','普攻 Ⅰ','普攻 Ⅱ','普攻 Ⅲ','受伤','击杀','大招 R','胜利','死亡'];
 const ids=['idle','walk','attack','thrust','lift','hit','kill','ult','victory','death'];
 const rounded=x=>Math.round(x*10000)/10000;
@@ -12,6 +12,10 @@ const key=(id,style)=>native(id)&&style==='tiwi'?native(id):'';
 function defaults(id,style='toon',ref=R(id).analysis,code='R'){
  const h=hero(id),nativeRole=key(id,style),role=code==='R'&&nativeRole,cfg=makeConfig(h,slot({id,slot:code}),'toon',ref);
  const range=bio(id).reach>=300;
+ if(nativeRole==='garen'){
+  const {hit,ground}=CAST.garen.timing,ult=CAST.garen.moves[7].duration;
+  return {rate:1,beat:hit,stride:1,lean:0,ult:role?ult:cfg.length,burst:role?rounded(ground/ult):trim(round2(cfg.hit/cfg.length),.12,.85),power:1,size:1};
+ }
  return {rate:1,beat:nativeRole==='crow'?.224:nativeRole==='dog'?.316:range?.25:.31,stride:1,lean:0,ult:role?6:cfg.length,burst:role?.5:trim(round2(cfg.hit/cfg.length),.12,.85),power:1,size:1};
 }
 function checked(params){const out={};for(const [k,[label,lo,hi]] of Object.entries(param)){
@@ -35,6 +39,10 @@ function tiwi(role,opt){
  // The isolated SVG stages build trusted strings without attaching IDs to the workbench DOM.
  const defs={innerHTML:'',insertAdjacentHTML(k,v){this.innerHTML+=v}},layer={innerHTML:''};
  const ctx={clearSky:true,lean:opt.lean,stride:opt.stride},doc={getElementById:()=>({querySelector:q=>q==='defs'?defs:layer})};
+ if(role==='garen'){
+  TiWi.garen(ctx);
+  return {ctx,svg:(id,t,on)=>'<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680">'+ctx.garenFrame(id,t,on)+'</svg>'};
+ }
  TiWi[role](ctx,doc);
  function svg(id,t,on){ctx.paintCrow(t,on,id);return '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" stroke-linejoin="round" stroke-linecap="round"><defs>'+defs.innerHTML+'</defs>'+layer.innerHTML+'</svg>'}
  return {ctx,svg}
@@ -45,21 +53,27 @@ function timeline(s,stage){
  const raw=[6.4,3.2,1.6,1.6,1.6,2.4,1.6,base.len,3.2,2.2];
  const label=['待机呼吸','循环移动',near?'侧身横挥':'横挥发射',near?'踏步前刺':'前探推掌',near?'蓄力上挑':'抬手上挑','后仰受击','击杀光束',skill.name,'跃起庆祝','跪倒消散'];
  return ids.map((v,i)=>{
-  const id=i===7&&skill.key!=='R'?'skill_'+skill.key:role==='dog'&&i===3?'sweep':v,m=ref?.find(a=>a.id===id),attack=[2,3,4,6].includes(i),ult=i===7;
+  const id=i===7&&skill.key!=='R'?'skill_'+skill.key:role==='garen'?ref[i].id:role==='dog'&&i===3?'sweep':v,m=ref?.find(a=>a.id===id),attack=[2,3,4,6].includes(i),ult=i===7;
   const duration=m?.duration||raw[i],len=(ult?p.ult:duration)/p.rate;
-  const authored=attack?(m?.event.at||.56):ult?(role&&m?3:base.hit):duration/2;
-  const keyTime=(attack?p.beat:ult?p.burst*p.ult:duration/2)/p.rate;
+  const garen=role==='garen'?CAST.garen.timing:null;
+  const authored=attack?(garen?.hit??m?.event?.at??.56):ult?(garen&&m?garen.ground:role&&m?3:base.hit):duration/2;
+  const burst=garen&&m&&p.burst===rounded(garen.ground/duration)?garen.ground/duration:p.burst;
+  const keyTime=(attack?p.beat:ult?burst*p.ult:duration/2)/p.rate;
   const scale=(time,mark,total,to,end)=>time<=mark?time*to/mark:to+(end-to)*(time-mark)/(total-mark);
   const remap=t=>scale(t,authored,duration,keyTime,len),clock=t=>scale(trim(t,0,len),keyTime,len,authored,duration);
   const events=[];function put(type,t){if(t>=0&&t<=duration)events.push({type,at:rounded(remap(t))})}
   if(attack){
    const ranged=role?role==='crow':!near;
    put(ranged?'projectileRelease':'contact',authored);
+   if(garen&&i!==6)put('recover',garen.attackReady[i-2]);
    if(i===6){
-    if(role==='crow'){const a=stage||tiwi(role,p);a.ctx.paintCrow(.5,true,'kill');put('killBeam',a.ctx.stamp)}
+    if(garen)put('killBeam',.31);
+    else if(role==='crow'){const a=stage||tiwi(role,p);a.ctx.paintCrow(.5,true,'kill');put('killBeam',a.ctx.stamp)}
     else put('killBeam',authored+(ranged?.38:.04));
    }else if(!role&&ranged)put('impact',authored+.38);
-  }else if(ult){if(role&&m){put('morph',0);put('sustain',1.6);put('recast',3);put('land',4.6)}else{
+  }else if(ult){if(garen&&m){
+   put('castComplete',garen.cast);put('targetLight',garen.light);put('judgementImpact',garen.ground);put('recover',garen.ultReady)
+  }else if(role&&m){put('morph',0);put('sustain',1.6);put('recast',3);put('land',4.6)}else{
    put('cast',base.cast);for(const [k,type] of [['shots','projectileRelease'],['hits','impact'],['heal','heal'],['control','control']])for(const t of base[k])put(type,t);put('recover',base.finish)
   }}else if(i===5)put('hit',role?.28:.85);else if(i===9)put('stop',duration);
   events.sort((a,b)=>a.at-b.at);
@@ -128,7 +142,7 @@ function scene(s){
   if(stage){
    const hybrid=i===7&&overlay;
    let take=clip.id,at=t;
-   if(hybrid){const skill=slot(s),hit=rig(i).plan.cast;take=({Q:'attack',W:role==='crow'?'thrust':'sweep',E:'lift',P:'idle'})[skill.key];const source=CAST[role].moves.find(m=>m.id===take);at=take==='idle'?t%source.duration:mapPhase(t,[hit,rig(i).plan.len],[source.event.at,source.duration]);}
+   if(hybrid){const skill=slot(s),hit=rig(i).plan.cast;take=({Q:'attack',W:role==='garen'?'attack2':role==='crow'?'thrust':'sweep',E:role==='garen'?'attack3':'lift',P:'idle'})[skill.key];const source=CAST[role].moves.find(m=>m.id===take);at=take==='idle'?t%source.duration:mapPhase(t,[hit,rig(i).plan.len],[source.event?.at??CAST[role].timing.hit,source.duration]);}
    const svg=stage.svg(take,at,s.fx&&!hybrid);if(/NaN|Infinity/.test(svg))throw Error('矢量关节位置无效');
    const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();picture=img;
    if(hybrid&&s.fx){rig(i).render(t,{layer:'effects'});g.clearRect(0,0,w,h);g.drawImage(img,0,0);g.drawImage(overlay,0,52,w,h-52);picture=view}

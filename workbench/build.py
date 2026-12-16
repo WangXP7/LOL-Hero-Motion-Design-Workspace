@@ -34,6 +34,14 @@ for role,parts in order.items():
   s=s.replace('const age=t-stamp,expand=', 'window.stamp=stamp;const age=t-stamp,expand=')
   s=s.replace("return '<g mask=\"url(#floorMask)\">'+pavement+'</g>';", "return window.clearSky?'':'<g mask=\"url(#floorMask)\">'+pavement+'</g>';")
  wrappers+=f'TiWi.{role}=function(window,document){{\n'+s+'\n};\n'
+# Garen uses the supplied layered original and six source modules.
+garen=json.loads(read('vendor/garen/动作清单.json'))
+cast['garen']={'title':garen['title'],'moves':garen['actions'],'timing':garen['timing']}
+garen_dir='vendor/garen/'
+garen_body='\n'.join(read(garen_dir+name+'.js') for name in ('feet','judgement','moves','rig','fx','finale'))
+garen_body=garen_body.replace('stride=.94','stride=.94*window.stride')
+garen_body=garen_body.replace('const [x,y,tilt,nod', 'if(basic(id))v[2]+=window.lean*bump(t,.14,.288,.37,.56);\n const [x,y,tilt,nod')
+wrappers+='TiWi.garen=function(window){\n"use strict";\nconst source='+dump(read(garen_dir+'原始分层立绘.svg'))+';\n'+garen_body+'\nObject.assign(tracks,finaleTracks);\n};\n'
 engine=read('vendor/engine.js')
 for old,new in [
  ('pivot(640,floorY,0,worldScale);','worldScale*=cfg.camera||1;pivot(640,floorY,0,worldScale);'),
