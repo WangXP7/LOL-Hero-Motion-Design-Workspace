@@ -1,0 +1,199 @@
+{
+  "title": "琥珀巡刃",
+  "width": 960,
+  "height": 680,
+  "unit": "seconds",
+  "svgFPS": 30,
+  "timing": {
+    "reference": "阿卡丽",
+    "assumptions": "所有时长为原创预览编排。事件仅作表现标记。",
+    "anchor": {
+      "actor": [
+        352,
+        525
+      ],
+      "target": [
+        700,
+        522
+      ],
+      "ground": 535
+    },
+    "attackRelease": [
+      0.22,
+      0.25,
+      0.3
+    ],
+    "attackImpact": [
+      0.22,
+      0.25,
+      0.3
+    ],
+    "attackReady": [
+      0.61,
+      0.66,
+      0.74
+    ]
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "name": "待机呼吸",
+      "duration": 2.8,
+      "group": "基础",
+      "events": [],
+      "svg": "透明SVG/01-待机呼吸.svg",
+      "frames": 84
+    },
+    {
+      "id": "walk",
+      "name": "移动",
+      "duration": 2.4,
+      "group": "基础",
+      "events": [],
+      "svg": "透明SVG/02-移动.svg",
+      "frames": 72
+    },
+    {
+      "id": "attack",
+      "name": "反手切",
+      "duration": 1.25,
+      "group": "普攻",
+      "events": [
+        {
+          "type": "impact",
+          "time": 0.22
+        },
+        {
+          "type": "ready",
+          "time": 0.61
+        }
+      ],
+      "svg": "透明SVG/03-反手切.svg",
+      "frames": 38
+    },
+    {
+      "id": "attack2",
+      "name": "跨步横斩",
+      "duration": 1.25,
+      "group": "普攻",
+      "events": [
+        {
+          "type": "impact",
+          "time": 0.25
+        },
+        {
+          "type": "ready",
+          "time": 0.66
+        }
+      ],
+      "svg": "透明SVG/04-跨步横斩.svg",
+      "frames": 38
+    },
+    {
+      "id": "attack3",
+      "name": "旋身上挑",
+      "duration": 1.25,
+      "group": "普攻",
+      "events": [
+        {
+          "type": "impact",
+          "time": 0.3
+        },
+        {
+          "type": "ready",
+          "time": 0.74
+        }
+      ],
+      "svg": "透明SVG/05-旋身上挑.svg",
+      "frames": 38
+    },
+    {
+      "id": "hit",
+      "name": "受击",
+      "duration": 0.9,
+      "group": "反馈",
+      "events": [
+        {
+          "type": "recoil",
+          "time": 0.12
+        }
+      ],
+      "svg": "透明SVG/06-受击.svg",
+      "frames": 27
+    },
+    {
+      "id": "kill",
+      "name": "击杀反馈",
+      "duration": 1.25,
+      "group": "反馈",
+      "events": [
+        {
+          "type": "impact",
+          "time": 0.22
+        },
+        {
+          "type": "confirm",
+          "time": 0.32
+        }
+      ],
+      "svg": "透明SVG/07-击杀反馈.svg",
+      "frames": 38
+    },
+    {
+      "id": "ult",
+      "name": "双闪折返",
+      "duration": 3.15,
+      "group": "技能",
+      "events": [
+        {
+          "type": "dashStart",
+          "time": 0.24
+        },
+        {
+          "type": "impact",
+          "time": 0.42
+        },
+        {
+          "type": "recastStart",
+          "time": 2.15
+        },
+        {
+          "type": "impact",
+          "time": 2.34
+        },
+        {
+          "type": "ready",
+          "time": 2.9
+        }
+      ],
+      "svg": "透明SVG/08-双闪折返.svg",
+      "frames": 95
+    },
+    {
+      "id": "victory",
+      "name": "扬刃归鞘",
+      "duration": 2.8,
+      "group": "收场",
+      "events": [],
+      "svg": "透明SVG/09-扬刃归鞘.svg",
+      "frames": 84
+    },
+    {
+      "id": "death",
+      "name": "折膝退场",
+      "duration": 2.2,
+      "group": "收场",
+      "events": [
+        {
+          "type": "stop",
+          "time": 2.2
+        }
+      ],
+      "loop": false,
+      "svg": "透明SVG/10-折膝退场.svg",
+      "frames": 66
+    }
+  ],
+  "source": "源码/hero.svg",
+  "sourceSHA256": "299844eb5d867ca141af0fa7db2417b2a09fead5fcba01929c5991d7351b3637"
+}

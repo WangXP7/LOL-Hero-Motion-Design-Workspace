@@ -42,6 +42,23 @@ garen_body='\n'.join(read(garen_dir+name+'.js') for name in ('feet','judgement',
 garen_body=garen_body.replace('stride=.94','stride=.94*window.stride')
 garen_body=garen_body.replace('const [x,y,tilt,nod', 'if(basic(id))v[2]+=window.lean*bump(t,.14,.288,.37,.56);\n const [x,y,tilt,nod')
 wrappers+='TiWi.garen=function(window){\n"use strict";\nconst source='+dump(read(garen_dir+'原始分层立绘.svg'))+';\n'+garen_body+'\nObject.assign(tracks,finaleTracks);\n};\n'
+# Integrate authored SVG Studio scenes in a private window for each instance.
+import importlib.util
+studio_dir=Path('vendor/svg-studio')
+spec=importlib.util.spec_from_file_location('compile_art',studio_dir/'compile_art.py')
+compiler=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(compiler)
+for role in ('akali','karthus'):
+ folder=studio_dir/role
+ source=json.loads(read(folder/'spec.json'))
+ cast[role]={'title':source['title'],'moves':source['actions'],'timing':source['timing'],'svgStudio':True}
+ art=compiler.extract(folder/'hero.svg')
+ expected='idle walk attack attack2 attack3 hit kill ult victory death'.split()
+ if art['sha256']!=source['sourceSHA256'] or [a['id'] for a in source['actions']]!=expected:
+  raise ValueError(f'{role}: 母稿哈希或十动作顺序与清单不一致')
+ wrappers+=f'TiWi.{role}=function(window){{\n"use strict";\nconst art='+dump(art)+';\n'
+ wrappers+="const part=id=>{if(!Object.hasOwn(art.parts,id))throw Error('缺少分组 '+id);return art.parts[id]};\n"
+ wrappers+=read(studio_dir/'motion.js')+';\n'+read(folder/'scene.js')+'\n};\n'
 engine=read('vendor/engine.js')
 for old,new in [
  ('pivot(640,floorY,0,worldScale);','worldScale*=cfg.camera||1;pivot(640,floorY,0,worldScale);'),

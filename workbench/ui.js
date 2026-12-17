@@ -33,7 +33,7 @@ function switchDraft(doc,style,code,art=null){stash(doc);const old=doc.draft,d=S
 }
 const curr=()=>step===3?item.versions[choice].design:item.draft;
 function pageMode(){document.body.dataset.step=step;q('#steps button').forEach(b=>b.classList.toggle('on',+b.dataset.step===step));show('styleSection',step===1);show('transport',step!==1);for(let j=0;j<3;j++)show(['one','two','three'][j],step===j+1);$('side').scrollTop=0;$('video').pause();if(step!==2){$('video').onerror=null;$('video').removeAttribute('src');$('video').load()}}
-const pinned=['swain','nasus','malzahar','yasuo','ahri','ashe','gwen','lux','garen','janna'];
+const pinned=['swain','nasus','malzahar','yasuo','ahri','ashe','gwen','lux','garen','akali','karthus','janna'];
 function initList(){
  const pending=[];let rendering=false;
  const obs=new IntersectionObserver(entries=>{for(let a of entries)if(a.isIntersecting){obs.unobserve(a.target);pending.push(a.target)}if(!rendering)next()},{root:$('list'),rootMargin:'100px'});
@@ -107,13 +107,14 @@ async function redraw(rewind){
  say('versionA',step===3?'V'+(choice+1):'');say('versionB',b?'V'+(compare+1):'');$('fx').checked=s.fx;$('flip').checked=s.flip;$('fx').disabled=$('flip').disabled=step===3;
  $('clips').replaceChildren();e.clips.forEach((c,i)=>{const btn=make('button',c.category);btn.dataset.clip=c.id;btn.title=c.name;btn.append(make('small',c.seconds.toFixed(2)+' s'));btn.onclick=()=>{auto=false;choose(i)};$('clips').append(btn)});choose(active,rewind)
 }
-const cueNames={contact:'命中',recover:'回到戒备',killBeam:'击杀光束',castComplete:'施法完成',targetLight:'目标亮光',judgementImpact:'圣剑落地'};
+const cueNames={release:'放出',impact:'命中',ready:'回到戒备',confirm:'击杀反馈',dashStart:'首段突进',recastStart:'二段突进',channelStart:'开始引导',channelEnd:'引导完成',spiritStart:'残响开始',recoil:'受击后退',stop:'结束',contact:'命中',recover:'回到戒备',killBeam:'击杀光束',castComplete:'施法完成',targetLight:'目标亮光',judgementImpact:'圣剑落地'};
 function choose(i,rewind=true){
  active=i;const c=engine.clips[i];if(rewind){time=0;play=true}else time=Math.min(time,c.seconds);
  clock=0;drawn='';$('scrub').max=c.seconds;say('plate',c.name+'   /   '+c.frames+' F');q('#clips button').forEach((b,j)=>b.classList.toggle('on',j===i));$('markers').replaceChildren();
  for(const a of c.events){const m=make('i');m.title=a.type+' '+a.at+'s';m.style.left=a.at/c.seconds*100+'%';$('markers').append(m)}
  const cues=$('eventCues');cues.replaceChildren();
- if(S.key(model.id,model.style)==='garen')for(const {type,at} of c.events){
+ const role=S.key(model.id,model.style);
+ if(role==='garen'||CAST[role]?.svgStudio)for(const {type,at} of c.events){
   const name=cueNames[type];if(!name)continue;
   if(!model.fx&&['killBeam','targetLight','judgementImpact'].includes(type))continue;
   const button=make('button',name+' '+at.toFixed(3)+' s');

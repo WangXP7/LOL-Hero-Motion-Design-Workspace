@@ -1,0 +1,211 @@
+{
+  "title": "潮汐钟使",
+  "width": 960,
+  "height": 680,
+  "unit": "seconds",
+  "svgFPS": 30,
+  "timing": {
+    "reference": "卡尔萨斯",
+    "assumptions": "所有时长为原创预览编排。事件仅作表现标记。",
+    "anchor": {
+      "actor": [
+        352,
+        525
+      ],
+      "target": [
+        700,
+        522
+      ],
+      "ground": 535
+    },
+    "attackRelease": [
+      0.3,
+      0.34,
+      0.4
+    ],
+    "attackImpact": [
+      0.49,
+      0.53,
+      0.65
+    ],
+    "attackReady": [
+      0.72,
+      0.79,
+      0.88
+    ]
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "name": "待机呼吸",
+      "duration": 2.8,
+      "group": "基础",
+      "events": [],
+      "svg": "透明SVG/01-待机呼吸.svg",
+      "frames": 84
+    },
+    {
+      "id": "walk",
+      "name": "移动",
+      "duration": 2.4,
+      "group": "基础",
+      "events": [],
+      "svg": "透明SVG/02-移动.svg",
+      "frames": 72
+    },
+    {
+      "id": "attack",
+      "name": "拨钟",
+      "duration": 1.25,
+      "group": "普攻",
+      "events": [
+        {
+          "type": "release",
+          "time": 0.3
+        },
+        {
+          "type": "impact",
+          "time": 0.49
+        },
+        {
+          "type": "ready",
+          "time": 0.72
+        }
+      ],
+      "svg": "透明SVG/03-拨钟.svg",
+      "frames": 38
+    },
+    {
+      "id": "attack2",
+      "name": "推潮",
+      "duration": 1.25,
+      "group": "普攻",
+      "events": [
+        {
+          "type": "release",
+          "time": 0.34
+        },
+        {
+          "type": "impact",
+          "time": 0.53
+        },
+        {
+          "type": "ready",
+          "time": 0.79
+        }
+      ],
+      "svg": "透明SVG/04-推潮.svg",
+      "frames": 38
+    },
+    {
+      "id": "attack3",
+      "name": "扬铃",
+      "duration": 1.25,
+      "group": "普攻",
+      "events": [
+        {
+          "type": "release",
+          "time": 0.4
+        },
+        {
+          "type": "impact",
+          "time": 0.65
+        },
+        {
+          "type": "ready",
+          "time": 0.88
+        }
+      ],
+      "svg": "透明SVG/05-扬铃.svg",
+      "frames": 38
+    },
+    {
+      "id": "hit",
+      "name": "受击",
+      "duration": 0.9,
+      "group": "反馈",
+      "events": [
+        {
+          "type": "recoil",
+          "time": 0.12
+        }
+      ],
+      "svg": "透明SVG/06-受击.svg",
+      "frames": 27
+    },
+    {
+      "id": "kill",
+      "name": "击杀反馈",
+      "duration": 1.25,
+      "group": "反馈",
+      "events": [
+        {
+          "type": "impact",
+          "time": 0.49
+        },
+        {
+          "type": "confirm",
+          "time": 0.59
+        }
+      ],
+      "svg": "透明SVG/07-击杀反馈.svg",
+      "frames": 38
+    },
+    {
+      "id": "ult",
+      "name": "潮钟共鸣",
+      "duration": 4.25,
+      "group": "技能",
+      "events": [
+        {
+          "type": "channelStart",
+          "time": 0.18
+        },
+        {
+          "type": "channelEnd",
+          "time": 3.18
+        },
+        {
+          "type": "impact",
+          "time": 3.18
+        },
+        {
+          "type": "ready",
+          "time": 4.02
+        }
+      ],
+      "svg": "透明SVG/08-潮钟共鸣.svg",
+      "frames": 128
+    },
+    {
+      "id": "victory",
+      "name": "收铃谢幕",
+      "duration": 2.8,
+      "group": "收场",
+      "events": [],
+      "svg": "透明SVG/09-收铃谢幕.svg",
+      "frames": 84
+    },
+    {
+      "id": "death",
+      "name": "残响消散",
+      "duration": 3,
+      "group": "收场",
+      "events": [
+        {
+          "type": "spiritStart",
+          "time": 0.75
+        },
+        {
+          "type": "stop",
+          "time": 3
+        }
+      ],
+      "loop": false,
+      "svg": "透明SVG/10-残响消散.svg",
+      "frames": 90
+    }
+  ],
+  "source": "源码/hero.svg",
+  "sourceSHA256": "708cd09ac93e595d4b82d64d1a81d24001b3935d5f106382d8a9b7c00a079965"
+}

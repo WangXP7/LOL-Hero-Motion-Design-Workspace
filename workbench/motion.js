@@ -3,7 +3,7 @@ const Studio=(()=>{
 const hero=id=>MotionSource.heroes.get(id),bio=id=>BIO[+hero(id).num],R=id=>MotionSource.bySkill(hero(id));
 const slot=s=>MotionSource.bySkill(hero(s.id),s.slot||'R');
 const skillName=s=>slot(s).key==='R'?'大招 R':slot(s).key==='P'?'被动 P':'技能 '+slot(s).key;
-const native=id=>id==='swain'?'crow':id==='nasus'?'dog':id==='garen'?'garen':'';
+const native=id=>id==='swain'?'crow':id==='nasus'?'dog':id==='garen'?'garen':CAST[id]?.svgStudio?id:'';
 const kinds=['呼吸','移动','普攻 Ⅰ','普攻 Ⅱ','普攻 Ⅲ','受伤','击杀','大招 R','胜利','死亡'];
 const ids=['idle','walk','attack','thrust','lift','hit','kill','ult','victory','death'];
 const rounded=x=>Math.round(x*10000)/10000;
@@ -12,6 +12,11 @@ const key=(id,style)=>native(id)&&style==='tiwi'?native(id):'';
 function defaults(id,style='toon',ref=R(id).analysis,code='R'){
  const h=hero(id),nativeRole=key(id,style),role=code==='R'&&nativeRole,cfg=makeConfig(h,slot({id,slot:code}),'toon',ref);
  const range=bio(id).reach>=300;
+ const svg=CAST[nativeRole]?.svgStudio&&CAST[nativeRole];
+ if(svg){
+  const ult=svg.moves[7],impact=ult.events.find(e=>e.type==='impact').time;
+  return {rate:1,beat:svg.timing.attackRelease[0],stride:1,lean:0,ult:role?ult.duration:cfg.length,burst:role?rounded(impact/ult.duration):trim(round2(cfg.hit/cfg.length),.12,.85),power:1,size:1};
+ }
  if(nativeRole==='garen'){
   const {hit,ground}=CAST.garen.timing,ult=CAST.garen.moves[7].duration;
   return {rate:1,beat:hit,stride:1,lean:0,ult:role?ult:cfg.length,burst:role?rounded(ground/ult):trim(round2(cfg.hit/cfg.length),.12,.85),power:1,size:1};
@@ -39,6 +44,11 @@ function tiwi(role,opt){
  // The isolated SVG stages build trusted strings without attaching IDs to the workbench DOM.
  const defs={innerHTML:'',insertAdjacentHTML(k,v){this.innerHTML+=v}},layer={innerHTML:''};
  const ctx={clearSky:true,lean:opt.lean,stride:opt.stride},doc={getElementById:()=>({querySelector:q=>q==='defs'?defs:layer})};
+ if(CAST[role].svgStudio){
+  TiWi[role](ctx);
+  const {frame,width,height}=ctx.HeroSVG;
+  return {ctx,svg:(id,t,on)=>'<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'">'+frame(id,t,on,opt)+'</svg>'};
+ }
  if(role==='garen'){
   TiWi.garen(ctx);
   return {ctx,svg:(id,t,on)=>'<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680">'+ctx.garenFrame(id,t,on)+'</svg>'};
@@ -49,20 +59,25 @@ function tiwi(role,opt){
 }
 function timeline(s,stage){
  const role=key(s.id,s.style),p=s.params,config=compose(s),near=config.close;
- const ref=role?CAST[role].moves:null,base=config.plan,skill=slot(s);
+ const ref=role?CAST[role].moves:null,base=config.plan,skill=slot(s),svg=CAST[role]?.svgStudio&&CAST[role];
  const raw=[6.4,3.2,1.6,1.6,1.6,2.4,1.6,base.len,3.2,2.2];
  const label=['待机呼吸','循环移动',near?'侧身横挥':'横挥发射',near?'踏步前刺':'前探推掌',near?'蓄力上挑':'抬手上挑','后仰受击','击杀光束',skill.name,'跃起庆祝','跪倒消散'];
  return ids.map((v,i)=>{
-  const id=i===7&&skill.key!=='R'?'skill_'+skill.key:role==='garen'?ref[i].id:role==='dog'&&i===3?'sweep':v,m=ref?.find(a=>a.id===id),attack=[2,3,4,6].includes(i),ult=i===7;
+  const id=i===7&&skill.key!=='R'?'skill_'+skill.key:(role==='garen'||svg)?ref[i].id:role==='dog'&&i===3?'sweep':v,m=ref?.find(a=>a.id===id),attack=[2,3,4,6].includes(i),ult=i===7;
   const duration=m?.duration||raw[i],len=(ult?p.ult:duration)/p.rate;
   const garen=role==='garen'?CAST.garen.timing:null;
-  const authored=attack?(garen?.hit??m?.event?.at??.56):ult?(garen&&m?garen.ground:role&&m?3:base.hit):duration/2;
-  const burst=garen&&m&&p.burst===rounded(garen.ground/duration)?garen.ground/duration:p.burst;
-  const keyTime=(attack?p.beat:ult?burst*p.ult:duration/2)/p.rate;
+  const release=svg&&attack?svg.timing.attackRelease[i===6?0:i-2]:null;
+  const impact=svg&&ult&&m?m.events.find(e=>e.type==='impact').time:null;
+  const authored=release??impact??(attack?(garen?.hit??m?.event?.at??.56):ult?(garen&&m?garen.ground:role&&m?3:base.hit):duration/2);
+  const nativeBurst=impact??(garen&&m?garen.ground:null);
+  const burst=nativeBurst!==null&&p.burst===rounded(nativeBurst/duration)?nativeBurst/duration:p.burst;
+  const attackTime=release===null?p.beat:trim(release+p.beat-svg.timing.attackRelease[0],.04,duration-.06);
+  const keyTime=(attack?attackTime:ult?burst*p.ult:duration/2)/p.rate;
   const scale=(time,mark,total,to,end)=>time<=mark?time*to/mark:to+(end-to)*(time-mark)/(total-mark);
   const remap=t=>scale(t,authored,duration,keyTime,len),clock=t=>scale(trim(t,0,len),keyTime,len,authored,duration);
   const events=[];function put(type,t){if(t>=0&&t<=duration)events.push({type,at:rounded(remap(t))})}
-  if(attack){
+  if(svg&&m){for(const event of m.events)put(event.type,event.time)}
+  else if(attack){
    const ranged=role?role==='crow':!near;
    put(ranged?'projectileRelease':'contact',authored);
    if(garen&&i!==6)put('recover',garen.attackReady[i-2]);
@@ -142,7 +157,7 @@ function scene(s){
   if(stage){
    const hybrid=i===7&&overlay;
    let take=clip.id,at=t;
-   if(hybrid){const skill=slot(s),hit=rig(i).plan.cast;take=({Q:'attack',W:role==='garen'?'attack2':role==='crow'?'thrust':'sweep',E:role==='garen'?'attack3':'lift',P:'idle'})[skill.key];const source=CAST[role].moves.find(m=>m.id===take);at=take==='idle'?t%source.duration:mapPhase(t,[hit,rig(i).plan.len],[source.event?.at??CAST[role].timing.hit,source.duration]);}
+   if(hybrid){const skill=slot(s),hit=rig(i).plan.cast;take=({Q:'attack',W:role==='garen'||CAST[role].svgStudio?'attack2':role==='crow'?'thrust':'sweep',E:role==='garen'||CAST[role].svgStudio?'attack3':'lift',P:'idle'})[skill.key];const source=CAST[role].moves.find(m=>m.id===take);at=take==='idle'?t%source.duration:mapPhase(t,[hit,rig(i).plan.len],[source.event?.at??source.events?.find(e=>e.type==='release'||e.type==='impact')?.time??CAST[role].timing.hit,source.duration]);}
    const svg=stage.svg(take,at,s.fx&&!hybrid);if(/NaN|Infinity/.test(svg))throw Error('矢量关节位置无效');
    const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();picture=img;
    if(hybrid&&s.fx){rig(i).render(t,{layer:'effects'});g.clearRect(0,0,w,h);g.drawImage(img,0,0);g.drawImage(overlay,0,52,w,h-52);picture=view}

@@ -6970,7 +6970,445 @@ function finaleFX(id,t,s,a) {
 
 Object.assign(tracks,finaleTracks);
 };
-const CAST={"crow":{"title":"鸦群君主","source":"源码/crow","gallery":"01-乌鸦/全套动作图鉴.html","totalFrames60":2316,"moves":[{"id":"idle","name":"待机呼吸","group":"常态","duration":3.2,"index":1,"frames30":96,"svg":"01-乌鸦/SVG/01-待机呼吸.svg"},{"id":"walk","name":"行走","group":"常态","duration":2.4,"index":2,"frames30":72,"svg":"01-乌鸦/SVG/02-行走.svg"},{"id":"attack","name":"横挥","group":"地面普攻","duration":1.6,"index":3,"frames30":48,"svg":"01-乌鸦/SVG/03-横挥.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"thrust","name":"推掌","group":"地面普攻","duration":1.6,"index":4,"frames30":48,"svg":"01-乌鸦/SVG/04-推掌.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"lift","name":"上挑","group":"地面普攻","duration":1.6,"index":5,"frames30":48,"svg":"01-乌鸦/SVG/05-上挑.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"hit","name":"受击","group":"战斗反馈","duration":1.2,"index":6,"frames30":36,"svg":"01-乌鸦/SVG/06-受击.svg"},{"id":"kill","name":"击杀光束","group":"战斗反馈","duration":1.6,"index":7,"frames30":48,"svg":"01-乌鸦/SVG/07-击杀光束.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"morph","name":"腾空展翅","group":"展翼形态","duration":1.6,"index":8,"frames30":48,"svg":"01-乌鸦/SVG/08-腾空展翅.svg"},{"id":"hover","name":"悬停汲取","group":"展翼形态","duration":2.4,"index":9,"frames30":72,"svg":"01-乌鸦/SVG/09-悬停汲取.svg"},{"id":"wing1","name":"空中横挥","group":"展翼形态","duration":1.6,"index":10,"frames30":48,"svg":"01-乌鸦/SVG/10-空中横挥.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"wing2","name":"空中推掌","group":"展翼形态","duration":1.6,"index":11,"frames30":48,"svg":"01-乌鸦/SVG/11-空中推掌.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"wing3","name":"空中上挑","group":"展翼形态","duration":1.6,"index":12,"frames30":48,"svg":"01-乌鸦/SVG/12-空中上挑.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"recast","name":"二段爆发","group":"展翼形态","duration":1.6,"index":13,"frames30":48,"svg":"01-乌鸦/SVG/13-二段爆发.svg"},{"id":"land","name":"收翼落地","group":"展翼形态","duration":1.4,"index":14,"frames30":42,"svg":"01-乌鸦/SVG/14-收翼落地.svg"},{"id":"victory","name":"胜利","group":"收场","duration":3.2,"index":15,"frames30":96,"svg":"01-乌鸦/SVG/15-胜利.svg"},{"id":"death","name":"地面阵亡","group":"收场","duration":2.2,"index":16,"frames30":66,"svg":"01-乌鸦/SVG/16-地面阵亡.svg"},{"id":"fall","name":"空中阵亡","group":"收场","duration":2.2,"index":17,"frames30":66,"svg":"01-乌鸦/SVG/17-空中阵亡.svg"},{"id":"ult","name":"完整大招","group":"大招全程","duration":6,"index":18,"frames30":180,"svg":"01-乌鸦/SVG/18-完整大招.svg"}]},"dog":{"title":"星晷守卫","source":"源码/dog","gallery":"02-狗头/全套动作图鉴.html","totalFrames60":2278,"moves":[{"id":"idle","name":"待机呼吸","group":"常态","duration":2.8,"index":1,"frames30":84,"svg":"02-狗头/SVG/01-待机呼吸.svg"},{"id":"walk","name":"行走","group":"常态","duration":2.4,"index":2,"frames30":72,"svg":"02-狗头/SVG/02-行走.svg"},{"id":"attack","name":"重劈","group":"地面普攻","duration":1.5666666666666667,"index":3,"frames30":47,"svg":"02-狗头/SVG/03-重劈.svg","event":{"type":"contact","at":0.316}},{"id":"sweep","name":"横扫","group":"地面普攻","duration":1.5666666666666667,"index":4,"frames30":47,"svg":"02-狗头/SVG/04-横扫.svg","event":{"type":"contact","at":0.316}},{"id":"lift","name":"上挑","group":"地面普攻","duration":1.5666666666666667,"index":5,"frames30":47,"svg":"02-狗头/SVG/05-上挑.svg","event":{"type":"contact","at":0.316}},{"id":"hit","name":"受击","group":"战斗反馈","duration":1.2,"index":6,"frames30":36,"svg":"02-狗头/SVG/06-受击.svg"},{"id":"kill","name":"击杀光束","group":"战斗反馈","duration":1.5666666666666667,"index":7,"frames30":47,"svg":"02-狗头/SVG/07-击杀光束.svg","event":{"type":"contact","at":0.316}},{"id":"morph","name":"仰啸巨化","group":"巨化形态","duration":1.6,"index":8,"frames30":48,"svg":"02-狗头/SVG/08-仰啸巨化.svg"},{"id":"guard","name":"风暴守势","group":"巨化形态","duration":2.4,"index":9,"frames30":72,"svg":"02-狗头/SVG/09-风暴守势.svg"},{"id":"giant1","name":"陨星重砸","group":"巨化形态","duration":1.5666666666666667,"index":10,"frames30":47,"svg":"02-狗头/SVG/10-陨星重砸.svg","event":{"type":"contact","at":0.316}},{"id":"giant2","name":"裂空横扫","group":"巨化形态","duration":1.5666666666666667,"index":11,"frames30":47,"svg":"02-狗头/SVG/11-裂空横扫.svg","event":{"type":"contact","at":0.316}},{"id":"giant3","name":"星潮上挑","group":"巨化形态","duration":1.5666666666666667,"index":12,"frames30":47,"svg":"02-狗头/SVG/12-星潮上挑.svg","event":{"type":"contact","at":0.316}},{"id":"recast","name":"二段爆发","group":"巨化形态","duration":1.6,"index":13,"frames30":48,"svg":"02-狗头/SVG/13-二段爆发.svg"},{"id":"land","name":"收势复原","group":"巨化形态","duration":1.4,"index":14,"frames30":42,"svg":"02-狗头/SVG/14-收势复原.svg"},{"id":"victory","name":"胜利","group":"收场","duration":3.2,"index":15,"frames30":96,"svg":"02-狗头/SVG/15-胜利.svg"},{"id":"death","name":"常态阵亡","group":"收场","duration":2.2,"index":16,"frames30":66,"svg":"02-狗头/SVG/16-常态阵亡.svg"},{"id":"fall","name":"巨化阵亡","group":"收场","duration":2.2,"index":17,"frames30":66,"svg":"02-狗头/SVG/17-巨化阵亡.svg"},{"id":"ult","name":"完整大招","group":"大招全程","duration":6,"index":18,"frames30":180,"svg":"02-狗头/SVG/18-完整大招.svg"}]},"garen":{"title":"盖伦 · 破晓先锋","moves":[{"id":"idle","name":"待机呼吸","group":"基础","duration":2.8,"svg":"透明SVG/01-待机呼吸.svg","frames":84},{"id":"walk","name":"行走","group":"基础","duration":2.4,"svg":"透明SVG/02-行走.svg","frames":72},{"id":"attack","name":"普攻 · 斜劈","group":"战斗","duration":1.6,"svg":"透明SVG/03-普攻 · 斜劈.svg","frames":48,"hit":0.288,"ready":0.62},{"id":"attack2","name":"普攻 · 横扫","group":"战斗","duration":1.6,"svg":"透明SVG/04-普攻 · 横扫.svg","frames":48,"hit":0.288,"ready":0.57},{"id":"attack3","name":"普攻 · 上挑","group":"战斗","duration":1.6,"svg":"透明SVG/05-普攻 · 上挑.svg","frames":48,"hit":0.288,"ready":0.64},{"id":"hit","name":"受击","group":"反馈","duration":1.2,"svg":"透明SVG/06-受击.svg","frames":36},{"id":"kill","name":"击杀","group":"反馈","duration":1.6,"svg":"透明SVG/07-击杀.svg","frames":48},{"id":"ult","name":"大招 · 德玛西亚正义","group":"战斗","duration":1.6,"svg":"透明SVG/08-大招 · 德玛西亚正义.svg","frames":48},{"id":"victory","name":"胜利","group":"收场","duration":3.2,"svg":"透明SVG/09-胜利.svg","frames":96},{"id":"death","name":"阵亡","group":"收场","duration":2.2,"svg":"透明SVG/10-阵亡.svg","frames":66}],"timing":{"baseAS":0.625,"windupFraction":0.18,"interval":1.6,"hit":0.288,"cast":0.435,"light":0.56,"ground":0.755,"ultRise":0.97,"ultReady":1.35,"attackReady":[0.62,0.57,0.64],"cooldowns":[120,100,80],"idleAfterUlt":1.57}}};
+TiWi.akali=function(window){
+"use strict";
+const art={"box":[0.0,0.0,960.0,680.0],"order":["cape","leg","shin","boot","arm","lower","torso","head","hand","weapon"],"parts":{"cape":"<g transform=\"translate(210 115)\"><path d=\"M-52 -19 Q-65 5 -161 25 L-194 60 -148 56 Q-83 60 -43 32 L-6 10 Z\" fill=\"url(#coat)\" stroke=\"#291d3b\" stroke-width=\"4\" /><path d=\"M-56 -12 Q-68 11 -109 35 L-154 41\" fill=\"none\" stroke=\"#dd8e59\" stroke-width=\"4\" /></g>","leg":"<g transform=\"translate(400 120)\"><path d=\"M-12 -14 L54 -14 63 -3 52 14 -8 15 Z\" fill=\"url(#coat)\" stroke=\"#291d3b\" stroke-width=\"4\" /></g>","shin":"<g transform=\"translate(560 120)\"><path d=\"M-8 -12 L54 -10 63 1 57 11 -8 12 Z\" fill=\"#291d3b\" stroke=\"#291d3b\" stroke-width=\"4\" /><path d=\"M7 -11 L40 -10 31 10 10 11 Z\" fill=\"#704168\" stroke=\"#291d3b\" stroke-width=\"4\" /></g>","boot":"<g transform=\"translate(730 125)\"><path d=\"M-10 -13 L13 -13 15 -5 32 -3 38 4 34 10 -12 10 Z\" fill=\"#291d3b\" stroke=\"#291d3b\" stroke-width=\"4\" /><path d=\"M13 -2 L29 1 32 5 12 4 Z\" fill=\"#aeb8d1\" stroke=\"#291d3b\" stroke-width=\"4\" /></g>","arm":"<g transform=\"translate(110 280)\"><path d=\"M-9 -13 Q-19 -1 -9 13 L56 11 67 4 61 -9 Z\" fill=\"url(#coat)\" stroke=\"#291d3b\" stroke-width=\"4\" /></g>","lower":"<g transform=\"translate(280 280)\"><path d=\"M-4 -10 L44 -15 65 -8 67 8 43 14 -5 10 Z\" fill=\"#704168\" stroke=\"#291d3b\" stroke-width=\"4\" /><path d=\"M33 -13 L54 -12 59 10 36 14 Z\" fill=\"#aeb8d1\" stroke=\"#291d3b\" stroke-width=\"4\" /></g>","torso":"<g transform=\"translate(460 300)\"><path d=\"M-66 -25 Q-37 -55 0 -54 Q49 -57 62 -17 L49 60 Q20 78 -46 67 Z\" fill=\"url(#coat)\" stroke=\"#291d3b\" stroke-width=\"4\" /><path d=\"M-27 -48 L16 -52 L49 60 L20 71 Z\" fill=\"#dd8e59\" stroke=\"#291d3b\" stroke-width=\"4\" /><path d=\"M-56 34 Q-10 49 49 31 L47 52 Q-6 71 -53 57 Z\" fill=\"#291d3b\" stroke=\"#291d3b\" stroke-width=\"4\" /><path d=\"M-13 43 L1 37 17 44 3 59 Z\" fill=\"#ffe0a1\" stroke=\"#291d3b\" stroke-width=\"4\" /><circle cx=\"-38\" cy=\"47\" r=\"3\" fill=\"#aeb8d1\" /><circle cx=\"29\" cy=\"47\" r=\"3\" fill=\"#aeb8d1\" /></g>","head":"<g transform=\"translate(670 320)\"><path d=\"M-57 -19 Q-65 -74 -22 -100 Q20 -115 56 -78 Q71 -52 54 -9 Q28 20 -12 15 Z\" fill=\"#cf8c6f\" stroke=\"#291d3b\" stroke-width=\"4\" /><path d=\"M-62 -16 Q-77 -65 -41 -87 Q-24 -112 17 -110 Q53 -113 66 -69 L55 -60 20 -83 16 -57 -15 -66 -38 -45 -47 0 Z\" fill=\"#291d3b\" stroke=\"#291d3b\" stroke-width=\"4\" /><path d=\"M-75 -75 Q-103 -91 -111 -56 L-89 -38 -66 -61 Z\" fill=\"#dd8e59\" stroke=\"#291d3b\" stroke-width=\"4\" /><path d=\"M-46 -84 Q-10 -112 29 -96 M-54 -71 Q-32 -91 -10 -84\" fill=\"none\" stroke=\"#704168\" stroke-width=\"5\" /><path d=\"M-27 -42 L-11 -45 -12 -37 Z M17 -46 L38 -48 28 -38 Z\" fill=\"#291d3b\" stroke=\"#291d3b\" stroke-width=\"4\" /><path d=\"M-30 -56 L-12 -60 M16 -59 L39 -65 M9 -21 L23 -25\" fill=\"none\" stroke=\"#291d3b\" stroke-width=\"3\" /><circle cx=\"-38\" cy=\"-18\" r=\"6\" fill=\"#ffe0a1\" /></g>","hand":"<g transform=\"translate(820 290)\"><path d=\"M-7 -13 Q12 -16 16 -4 L12 11 Q4 18 -9 10 L-14 2 Z\" fill=\"#cf8c6f\" stroke=\"#291d3b\" stroke-width=\"4\" /></g>","weapon":"<g transform=\"translate(630 525)\"><path d=\"M-24 -6 L31 -5 31 6 -24 7 Z\" fill=\"#aeb8d1\" stroke=\"#291d3b\" stroke-width=\"4\" /><path d=\"M25 -8 Q77 -54 128 -31 L147 -15 Q110 -28 85 -3 L55 13 27 7 Z\" fill=\"url(#steel)\" stroke=\"#291d3b\" stroke-width=\"4\" /><path d=\"M54 9 Q99 -30 132 -24\" fill=\"none\" stroke=\"#ffe0a1\" stroke-width=\"2\" /><path d=\"M22 -16 L35 -15 41 14 25 17 Z\" fill=\"#dd8e59\" stroke=\"#291d3b\" stroke-width=\"4\" /></g>"},"defs":"<defs><linearGradient id=\"coat\" x2=\"0\" y2=\"1\"><stop stop-color=\"#dd8e59\" /><stop offset=\".4\" stop-color=\"#704168\" /><stop offset=\"1\" stop-color=\"#291d3b\" /></linearGradient><linearGradient id=\"steel\"><stop stop-color=\"#aeb8d1\" /><stop offset=\".48\" stop-color=\"#f7edec\" /><stop offset=\"1\" stop-color=\"#aeb8d1\" /></linearGradient></defs>","sha256":"299844eb5d867ca141af0fa7db2417b2a09fead5fcba01929c5991d7351b3637"};
+const part=id=>{if(!Object.hasOwn(art.parts,id))throw Error('缺少分组 '+id);return art.parts[id]};
+// 同一画布内 x 向右，y 向下，正角度顺时针。全部时间按秒传入。
+const Motion = (() => {
+  const rad=Math.PI/180, clamp=x=>Math.min(1,Math.max(0,x))
+  const smooth=x=>{const u=clamp(x);return u*u*(3-2*u)}
+  const mix=(a,b,u)=>a+(b-a)*u
+  const vec=([x,y],angle,length)=>[x+Math.cos(angle*rad)*length,y+Math.sin(angle*rad)*length]
+  const length=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1])
+  const angle=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])/rad
+  const text=p=>p.map(n=>+n.toFixed(5)).join(' ')
+  const T=p=>'translate('+text(p)+') ', R=a=>'rotate('+text([a])+') ', S=(x,y=x)=>'scale('+text([x,y])+') '
+  const group=(body,transform='',opacity=1)=>!body||opacity<=0?'':'<g transform="'+transform+'" opacity="'+clamp(opacity)+'">'+body+'</g>'
+  const place=(body,anchor,at,deg=0,sx=1,sy=sx)=>group(body,T(at)+R(deg)+S(sx,sy)+T([-anchor[0],-anchor[1]]))
+  // 沿原线段方向缩放，保留垂直于线段的厚度。
+  function bone(body,a,b,u,v){
+    if(!length(a,b))throw Error('原始骨段两点重合')
+    return group(body,T(u)+R(angle(u,v))+S(length(u,v)/length(a,b),1)+R(-angle(a,b))+T([-a[0],-a[1]]))
+  }
+  function ik(root,goal,a,b,side=1){
+    if(!(a>0&&b>0))throw Error('骨长应为正')
+    const d=length(root,goal), r=Math.max(1e-6,Math.abs(a-b),Math.min(d,a+b))
+    const phi=angle(root,goal), c=(a*a+r*r-b*b)/(2*a*r)
+    const theta=Math.acos(Math.min(1,Math.max(-1,c)))/rad
+    return {joint:vec(root,phi+(side<0?-theta:theta),a),end:vec(root,phi,r),error:Math.abs(r-d)}
+  }
+  // 每行 [秒, 变量1, 变量2, ...]。连续的角度先展开，避免跨 ±180° 折返。
+  function track(keys){
+    if(!keys.length||keys.some((k,i)=>k.length!==keys[0].length||k.length<2||!k.every(Number.isFinite)||(i>0&&k[0]<=keys[i-1][0])))throw Error('时间需递增，各行字段数相等且有限')
+    const last=keys.length-1
+    const slope=(i,j)=>{
+      if(i<=0||i>=last)return 0
+      const a=keys[i-1],b=keys[i],c=keys[i+1]
+      const l=(b[j]-a[j])/(b[0]-a[0]),r=(c[j]-b[j])/(c[0]-b[0])
+      return l*r<=0?0:2*l*r/(l+r)
+    }
+    return t=>{
+      if(t<=keys[0][0])return keys[0].slice(1)
+      if(t>=keys[last][0])return keys[last].slice(1)
+      const i=keys.findIndex(k=>k[0]>t),a=keys[i-1],b=keys[i],dt=b[0]-a[0],u=(t-a[0])/dt
+      return a.slice(1).map((x,j)=>{j++
+        return mix(x,b[j],smooth(u))+dt*u*(1-u)*((1-u)*slope(i-1,j)-u*slope(i,j))
+      })
+    }
+  }
+  // cycle 是同一只脚两次落地之间的秒数。x 相对步幅中心，lift 是向上抬脚量。
+  function step(t,cycle,near,stride,height){
+    if(!(cycle>0))throw Error('步态周期应为正')
+    const phase=2*((t/cycle+(near ? 0.5 : 0))%1+1)%2,swing=phase>=1,u=phase%1
+    const travel=swing?u*(u*(6-4*u)-1):1-u
+    return {x:stride*(travel-.5),lift:swing?height*Math.sin(Math.PI*u)**2:0,
+      roll:swing?16+10*smooth(u/.22)-38*smooth((u-.22)/.60):-12*(1-smooth(u/.2))+16*smooth((u-.7)/.3),
+      arm:-Math.cos(Math.PI*phase),contact:!swing}
+  }
+  const crossed=(list,from,to)=>list.filter(e=>e.time>from&&e.time<=to)
+  return {rad,clamp,smooth,mix,vec,length,angle,T,R,S,group,place,bone,ik,track,step,crossed}
+})()
+;
+const design={"title": "琥珀巡刃", "reference": "阿卡丽", "ink": "#291d3b", "cloth": "#704168", "light": "#dd8e59", "edge": "#ffe0a1", "skin": "#cf8c6f", "metal": "#aeb8d1"};
+const {T,R,S,group,vec,length,step,track,ik,bone,smooth,clamp,mix}=Motion;
+const bell=design.reference==='卡尔萨斯';
+const ready=bell?[.72,.79,.88]:[.61,.66,.74];
+const release=bell?[.30,.34,.40]:[.22,.25,.30];
+const hit=bell?[.49,.53,.65]:release;
+const attackNames=bell?['拨钟','推潮','扬铃']:['反手切','跨步横斩','旋身上挑'];
+const make=(id,name,duration,group,marks=[])=>({id,name,duration,group,events:marks.map(([type,time])=>({type,time}))});
+const attacks=['attack','attack2','attack3'].map((id,i)=>make(id,attackNames[i],1.25,'普攻',[
+ ...(bell?[['release',release[i]]]:[]),['impact',hit[i]],['ready',ready[i]]
+]));
+const ult=bell?make('ult','潮钟共鸣',4.25,'技能',[['channelStart',.18],['channelEnd',3.18],['impact',3.18],['ready',4.02]])
+ :make('ult','双闪折返',3.15,'技能',[['dashStart',.24],['impact',.42],['recastStart',2.15],['impact',2.34],['ready',2.9]]);
+const moves=[make('idle','待机呼吸',2.8,'基础'),make('walk','移动',2.4,'基础'),...attacks,
+ make('hit','受击',.9,'反馈',[['recoil',.12]]),
+ make('kill','击杀反馈',1.25,'反馈',[['impact',hit[0]],['confirm',hit[0]+.1]]),
+ ult,make('victory',bell?'收铃谢幕':'扬刃归鞘',2.8,'收场'),
+ make('death',bell?'残响消散':'折膝退场',bell?3:2.2,'收场',bell?[['spiritStart',.75],['stop',3]]:[['stop',2.2]])];
+moves[9].loop=false;
+const anchor={actor:[352,525],target:[700,522],ground:535};
+const [fx,fy]=anchor.actor;
+const timing={reference:design.reference,assumptions:'所有时长为原创预览编排。事件仅作表现标记。',anchor,attackRelease:release,attackImpact:hit,attackReady:ready};
+const rest=[0,0,0, 5,79,-24, -37,63, 0,0];
+const key=(a,d)=>track([[0,...rest],...a,[d,...rest]]);
+// Fields: root x/y, shoulder tilt, near wrist x/y and weapon angle, far wrist x/y, cloak yaw and head yaw.
+const wind=[
+ [-41,49,-151,-37,76,-17,-8],
+ [-19,31,145,-67,56,-24,12],
+ [34,87,77,-48,80,-22,17],
+];
+const strike=[
+ [86,17,-16,-31,61,18,12],
+ [90,42,5,-60,49,25,-12],
+ [51,-35,-57,-45,70,20,-15],
+];
+const attackTracks=attacks.map((_,i)=>{
+ const [x,y,r,a,b,c,h]=wind[i], [u,v,w,q,k,z,j]=strike[i];
+ const target=bell?[[53,24,-42],[87,55,28],[40,-57,33]][i]:[u,v,w];
+ return key([[release[i]*.62,-14,8,-10,x,y,r,a,b,c,h],
+  [release[i],bell?5:29,bell?-7:4,bell?-4:19,...target,q,k,z,j],
+  [release[i]+.09,bell?9:40,bell?-6:8,bell?4:22,...target,q,k,z,j],
+  [ready[i],...rest]],1.25);
+});
+const hitTrack=key([[.12,-28,12,-19,22,62,-58,-53,45,-18,9],[.38,-15,16,-7,11,72,-31,-40,72,8,2]],.9);
+const victory=key([[.35,-7,12,-8,38,73,27,-37,46,14,8],[.73,0,-28,6,29,-58,-53,-34,28,-13,-5],
+ [1.25,5,-6,0,21,-40,-29,-30,49,8,-3],[2.13,0,2,-2,-1,60,-21,-16,43,0,5]],2.8);
+const ultimate=bell?key([
+ [.18,0,4,-6,32,43,12,-49,50,-3,4],[.61,0,-12,0,42,-31,-18,-63,12,14,-7],
+ [2.94,0,-17,0,56,-46,-18,-71,-1,-12,-8],[3.18,0,7,8,44,54,12,-47,54,22,12],
+ [3.54,0,10,4,32,66,-7,-42,61,8,3],[4.02,...rest]],4.25):key([
+ [.16,-45,30,-23,-20,69,-124,-49,75,-21,14],[.24,-38,24,-19,-24,48,-101,-30,55,-29,12],
+ [.42,256,-18,26,81,15,3,-50,35,35,5],[.59,279,20,29,54,70,46,-51,66,38,12],
+ [1.17,246,9,-11,19,66,153,-50,65,-8,-13],[2.08,264,29,24,67,45,125,-26,62,18,-8],
+ [2.34,-27,-7,-17,63,-19,-58,-55,45,-32,-12],[2.53,-42,22,-18,35,58,-34,-54,66,-28,8],[2.9,...rest]],3.15);
+const death=track([[0,...rest],[.32,-27,18,-16,17,66,-69,-45,57,-24,9],
+ [.78,-46,71,-22,37,61,-20,-42,59,-4,26],[1.3,-51,85,-31,46,52,22,-44,71,4,44],[moves[9].duration,-51,85,-31,46,52,22,-44,71,4,44]]);
+const poses={hit:hitTrack,ult:ultimate,victory,death};
+const componentSlots={cape:[210,115],leg:[400,120],shin:[560,120],boot:[730,125],arm:[110,280],lower:[280,280],torso:[460,300],head:[670,320],hand:[820,290],weapon:[630,525]};
+const pieces=Object.fromEntries(Object.entries(componentSlots).map(([id,[x,y]])=>[id,group(part(id),T([-x,-y]))]));
+const a=(d,clr=design.edge,w=4)=>'<path d="'+d+'" fill="none" stroke="'+clr+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+const circle=(x,y,r,fill,stroke='none',width=0)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'"/>';
+const ellipse=(x,y,rx,ry,fill,stroke='none',w=0)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+function limb(upper,lower,root,goal,L1,L2,side){
+ const j=ik(root,goal,L1,L2,side);
+ return {art:bone(pieces[upper],[0,0],[63,0],root,j.joint)+bone(pieces[lower],[0,0],[63,0],j.joint,j.end),end:j.end};
+}
+function actor(id,t,options={}){
+ const action=moves.find(m=>m.id===id);
+ if(!action)throw Error('未知动作 '+id);
+ t=Math.max(0,Math.min(action.duration,t));
+ const phase=t/action.duration*Math.PI*2;
+ const ai=id==='kill'?0:attacks.findIndex(c=>c.id===id);
+ const [dx,dy,baseTilt,wx,wy,blade,ax,ay,sw,nod]=(ai>=0?attackTracks[ai](t):poses[id]?.(t))??rest;
+ const tilt=baseTilt+(ai>=0?(options.lean??0)*pulse(t,0,ready[ai]):0);
+ const walking=id==='walk', breathing=id==='idle'?4*Math.sin(phase):0;
+ const shift=[fx+dx,fy], root=[0,(options.concept?-215:-174)+dy+breathing], fit=1;
+ const feet=0;
+ const limbSide=(near)=>{
+  const d=near?1:-1,p=walking?step(t,1.2,near,72*(options.stride??1),bell?17:32):{x:0,lift:0,roll:0,arm:0};
+  const hip=[d*27,(options.concept?-145:-108)+dy+breathing];
+  const goal=[d*42+p.x-dx*.12,-10-p.lift-feet+dy*.31];
+  const leg=limb('leg','shin',hip,goal,options.concept?77:65,options.concept?72:63,d);
+  const shoulder=[d*48,-17];
+  const wrist=near?[wx+p.arm*26,wy]:[ax+p.arm*26,ay];
+  const arm=limb('arm','lower',shoulder,wrist,59,55,near?-1:1);
+  const hand=near?group(pieces.weapon,T(arm.end)+R(blade)): '';
+  return {leg:leg.art+group(pieces.boot,T(leg.end)+R(p.roll)),arm:arm.art+hand+group(pieces.hand,T(arm.end)+R(near?blade*.16:0)),grip:arm.end};
+ };
+ const n=limbSide(true),f=limbSide(false);
+ let opacity=id==='death'?1-smooth((t-(bell?1.3:.78))/(bell?1.5:1.23)):1;
+ const cape=group(pieces.cape,T(root)+R(sw+(id==='idle'?3*Math.sin(phase-.7):0)),.98);
+ const chest=group(f.arm+pieces.torso+group(pieces.head,T([0,-54])+R(nod))+n.arm,T(root)+R(tilt));
+ const shadow=options.portrait?'':group(ellipse(shift[0],535,112,14,'#273452'),' ',.17*opacity);
+ const weaponTip=bell?vec(n.grip,blade-90,130):vec(n.grip,blade,141);
+ const θ=tilt*Math.PI/180;
+ const tip=[shift[0]+Math.cos(θ)*weaponTip[0]-Math.sin(θ)*weaponTip[1],shift[1]+root[1]+Math.sin(θ)*weaponTip[0]+Math.cos(θ)*weaponTip[1]];
+ return {art:shadow+group(cape+group(f.leg,'',.74)+n.leg+chest,T(shift)+S(1,fit),opacity),tip};
+}
+function pulse(t,start,end){return t<=start||t>=end?0:Math.sin(Math.PI*(t-start)/(end-start));}
+function fxLayers(id,t,m,scene,options){
+ let back='',front='';
+ const [x,y]=options.target??anchor.target;
+ const i=id==='kill'?0:attacks.findIndex(c=>c.id===id);
+ if(i>=0){
+  const dt=t-release[i];
+  if(bell&&dt>=0&&t<hit[i]){
+   const u=clamp(dt/(hit[i]-release[i])),ox=m.tip[0],oy=m.tip[1];
+   const px=mix(ox,x,u),py=mix(oy,y-82,u)-37*Math.sin(u*Math.PI);
+   front+=circle(px,py,14,design.light)+circle(px,py,7,design.edge)+group(a('M'+(px-65)+' '+(py+9)+' Q'+(px-18)+' '+(py+29)+' '+px+' '+py,design.light,9),'',.45);
+  }else if(!bell&&dt>0&&dt<.18){
+   const points=Array.from({length:6},(_,j)=>actor(id,Math.max(release[i]-.104,t-j*.026)).tip).reverse();
+   const d='M'+points.map(p=>p.join(' ')).join('L');
+   front+=group(a(d,design.light,16)+a(d,design.edge,4),'',1-dt/.18);
+  }
+  const burst=pulse(t,hit[i]-.001,hit[i]+.18);
+  if(burst)front+=flare(bell?x:m.tip[0],bell?y-80:m.tip[1],burst,1);
+ }
+ if(id==='kill'){
+  const v=pulse(t,hit[0]+.10,1.19);
+  if(v)front+=group(a('M'+x+' '+y+' l-7 -163 13 0 Z',design.edge,6)+ellipse(x,y,48,10,'none',design.light,3),'',v);
+ }
+ if(id==='ult'){
+  if(bell){
+   const w=smooth((t-.18)/.5)*(1-smooth((t-3.18)/.42));
+   for(const x1 of [x-124,x,x+128]){
+    back+=group(ellipse(x1,y,32+17*Math.sin(t*10+x1),8,'none',design.light,2)+a('M'+x1+' '+(y-110)+'v82',design.edge,3),'',.65*w);
+    const z=pulse(t,3.17,3.8);
+    if(z){back+=group(a('M'+x1+' '+(y-270)+'v263',design.light,24)+a('M'+x1+' '+(y-270)+'v263',design.edge,5),'',z);front+=flare(x1,y-22,z,1.6);}
+   }
+   for(let j=0;j<3;j++)back+=group(ellipse(fx,532,65+((t*65+j*47)%160),15+j*8,'none',design.light,3),'',w*.47);
+  }else{
+   for(const [start,impact,a0,b0] of [[.24,.42,fx-40,x+78],[2.15,2.34,x+58,fx-41]]){
+    const z=pulse(t,start,impact+.27);
+    if(z){const d='M'+a0+' 420 Q'+(x-77)+' 350 '+b0+' 417';back+=group(a(d,design.light,30)+a(d,design.edge,5),'',z);front+=flare(x-4,407,pulse(t,impact-.003,impact+.19),1.6);}
+   }
+  }
+ }
+ if(id==='victory')front+=flare(...m.tip,pulse(t,.72,2.02),1);
+ if(id==='death'&&bell)for(let j=0;j<9;j++)front+=group(circle(fx+Math.sin(j*6.3+t*2)*35+j*7,fy-92-((j*13+t*40)%139),2+j%3,design.edge),'',.58*pulse(t,.7,2.85));
+ return [back,front];
+}
+function flare(x,y,z,size){
+ if(z<=0)return '';
+ const bits=Array.from({length:8},(_,i)=>{
+  const b=vec([x,y],i*45+9,(19+i%3*8)*size*z),c=vec([x,y],i*45+9,(40+i%3*9)*size*z);
+  return a('M'+b.join(' ')+' L'+c.join(' '),design.edge,3)
+ }).join('');
+ return group(bits+circle(x,y,10*size*z,design.edge),'',z);
+}
+function frame(id,t,fxOn=true,options={}){
+ const scene=moves.find(m=>m.id===id);
+ if(!scene)throw Error('未知动作 '+id);
+ const m=actor(id,t,options),[back,front]=fxOn?fxLayers(id,t,m,scene,options):['',''];
+ const intensity=options.power??1;
+ return art.defs+group(back,'',Math.min(1,intensity))+m.art+group(front,'',Math.min(1,intensity));
+}
+window.HeroSVG={title:design.title,width:960,height:680,moves,timing,frame};
+
+};
+TiWi.karthus=function(window){
+"use strict";
+const art={"box":[0.0,0.0,960.0,680.0],"order":["cape","leg","shin","boot","arm","lower","torso","head","hand","weapon"],"parts":{"cape":"<g transform=\"translate(210 115)\"><path d=\"M-53 -18 Q-105 45 -90 154 L-65 137 -43 161 -17 136 13 152 43 121 63 157 Q71 45 47 -18 Z\" fill=\"url(#coat)\" stroke=\"#102e45\" stroke-width=\"4\" /><path d=\"M-49 3 Q-80 76 -58 131 M48 4 Q56 67 43 119\" fill=\"none\" stroke=\"#4db8bd\" stroke-width=\"4\" /></g>","leg":"<g transform=\"translate(400 120)\"><path d=\"M-12 -14 L54 -14 63 -3 52 14 -8 15 Z\" fill=\"url(#coat)\" stroke=\"#102e45\" stroke-width=\"4\" /></g>","shin":"<g transform=\"translate(560 120)\"><path d=\"M-8 -12 L54 -10 63 1 57 11 -8 12 Z\" fill=\"#102e45\" stroke=\"#102e45\" stroke-width=\"4\" /><path d=\"M7 -11 L40 -10 31 10 10 11 Z\" fill=\"#255970\" stroke=\"#102e45\" stroke-width=\"4\" /></g>","boot":"<g transform=\"translate(730 125)\"><path d=\"M-10 -13 L13 -13 15 -5 32 -3 38 4 34 10 -12 10 Z\" fill=\"#102e45\" stroke=\"#102e45\" stroke-width=\"4\" /><path d=\"M13 -2 L29 1 32 5 12 4 Z\" fill=\"#e1a75c\" stroke=\"#102e45\" stroke-width=\"4\" /></g>","arm":"<g transform=\"translate(110 280)\"><path d=\"M-9 -13 Q-19 -1 -9 13 L56 11 67 4 61 -9 Z\" fill=\"url(#coat)\" stroke=\"#102e45\" stroke-width=\"4\" /></g>","lower":"<g transform=\"translate(280 280)\"><path d=\"M-4 -10 L44 -15 65 -8 67 8 43 14 -5 10 Z\" fill=\"#255970\" stroke=\"#102e45\" stroke-width=\"4\" /><path d=\"M33 -13 L54 -12 59 10 36 14 Z\" fill=\"#e1a75c\" stroke=\"#102e45\" stroke-width=\"4\" /></g>","torso":"<g transform=\"translate(460 300)\"><path d=\"M-66 -25 Q-37 -55 0 -54 Q49 -57 62 -17 L49 60 Q20 78 -46 67 Z\" fill=\"url(#coat)\" stroke=\"#102e45\" stroke-width=\"4\" /><path d=\"M-27 -48 L16 -52 L49 60 L20 71 Z\" fill=\"#4db8bd\" stroke=\"#102e45\" stroke-width=\"4\" /><path d=\"M-56 34 Q-10 49 49 31 L47 52 Q-6 71 -53 57 Z\" fill=\"#102e45\" stroke=\"#102e45\" stroke-width=\"4\" /><path d=\"M-13 43 L1 37 17 44 3 59 Z\" fill=\"#c5f6e7\" stroke=\"#102e45\" stroke-width=\"4\" /><circle cx=\"-38\" cy=\"47\" r=\"3\" fill=\"#e1a75c\" /><circle cx=\"29\" cy=\"47\" r=\"3\" fill=\"#e1a75c\" /></g>","head":"<g transform=\"translate(670 320)\"><path d=\"M-57 -19 Q-65 -74 -22 -100 Q20 -115 56 -78 Q71 -52 54 -9 Q28 20 -12 15 Z\" fill=\"#a9d4cb\" stroke=\"#102e45\" stroke-width=\"4\" /><path d=\"M-62 -18 Q-78 -85 -28 -104 Q18 -128 58 -84 L62 -29 43 -65 13 -81 -35 -55 -46 -11 Z\" fill=\"url(#coat)\" stroke=\"#102e45\" stroke-width=\"4\" /><path d=\"M-37 -95 L-14 -122 8 -103 33 -126 43 -90 8 -99 Z\" fill=\"#e1a75c\" stroke=\"#102e45\" stroke-width=\"4\" /><path d=\"M-35 -24 Q-3 -5 43 -30 L33 2 3 22 -30 5 Z\" fill=\"#102e45\" stroke=\"#102e45\" stroke-width=\"4\" /><path d=\"M-24 -49 L-6 -53 -10 -44 Z M16 -55 L38 -56 31 -46 Z\" fill=\"#c5f6e7\" stroke=\"#c5f6e7\" stroke-width=\"2\" /><path d=\"M-11 -23 L-3 -12 7 -24 17 -14 26 -26\" fill=\"none\" stroke=\"#4db8bd\" stroke-width=\"3\" /></g>","hand":"<g transform=\"translate(820 290)\"><path d=\"M-7 -13 Q12 -16 16 -4 L12 11 Q4 18 -9 10 L-14 2 Z\" fill=\"#a9d4cb\" stroke=\"#102e45\" stroke-width=\"4\" /></g>","weapon":"<g transform=\"translate(630 525)\"><path d=\"M-6 84 L-4 -71 5 -71 7 85 Z\" fill=\"#e1a75c\" stroke=\"#102e45\" stroke-width=\"4\" /><path d=\"M-9 -73 Q-25 -92 -28 -117 L-34 -132 Q0 -149 33 -134 L24 -117 Q23 -91 8 -74 Z\" fill=\"url(#coat)\" stroke=\"#102e45\" stroke-width=\"4\" /><path d=\"M-32 -130 Q0 -141 32 -130 L23 -119 Q0 -126 -25 -118 Z\" fill=\"#c5f6e7\" stroke=\"#102e45\" stroke-width=\"4\" /><circle cx=\"0\" cy=\"-112\" r=\"10\" fill=\"#4db8bd\" /></g>"},"defs":"<defs><linearGradient id=\"coat\" x2=\"0\" y2=\"1\"><stop stop-color=\"#4db8bd\" /><stop offset=\".4\" stop-color=\"#255970\" /><stop offset=\"1\" stop-color=\"#102e45\" /></linearGradient><linearGradient id=\"steel\"><stop stop-color=\"#e1a75c\" /><stop offset=\".48\" stop-color=\"#f7edec\" /><stop offset=\"1\" stop-color=\"#e1a75c\" /></linearGradient></defs>","sha256":"708cd09ac93e595d4b82d64d1a81d24001b3935d5f106382d8a9b7c00a079965"};
+const part=id=>{if(!Object.hasOwn(art.parts,id))throw Error('缺少分组 '+id);return art.parts[id]};
+// 同一画布内 x 向右，y 向下，正角度顺时针。全部时间按秒传入。
+const Motion = (() => {
+  const rad=Math.PI/180, clamp=x=>Math.min(1,Math.max(0,x))
+  const smooth=x=>{const u=clamp(x);return u*u*(3-2*u)}
+  const mix=(a,b,u)=>a+(b-a)*u
+  const vec=([x,y],angle,length)=>[x+Math.cos(angle*rad)*length,y+Math.sin(angle*rad)*length]
+  const length=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1])
+  const angle=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])/rad
+  const text=p=>p.map(n=>+n.toFixed(5)).join(' ')
+  const T=p=>'translate('+text(p)+') ', R=a=>'rotate('+text([a])+') ', S=(x,y=x)=>'scale('+text([x,y])+') '
+  const group=(body,transform='',opacity=1)=>!body||opacity<=0?'':'<g transform="'+transform+'" opacity="'+clamp(opacity)+'">'+body+'</g>'
+  const place=(body,anchor,at,deg=0,sx=1,sy=sx)=>group(body,T(at)+R(deg)+S(sx,sy)+T([-anchor[0],-anchor[1]]))
+  // 沿原线段方向缩放，保留垂直于线段的厚度。
+  function bone(body,a,b,u,v){
+    if(!length(a,b))throw Error('原始骨段两点重合')
+    return group(body,T(u)+R(angle(u,v))+S(length(u,v)/length(a,b),1)+R(-angle(a,b))+T([-a[0],-a[1]]))
+  }
+  function ik(root,goal,a,b,side=1){
+    if(!(a>0&&b>0))throw Error('骨长应为正')
+    const d=length(root,goal), r=Math.max(1e-6,Math.abs(a-b),Math.min(d,a+b))
+    const phi=angle(root,goal), c=(a*a+r*r-b*b)/(2*a*r)
+    const theta=Math.acos(Math.min(1,Math.max(-1,c)))/rad
+    return {joint:vec(root,phi+(side<0?-theta:theta),a),end:vec(root,phi,r),error:Math.abs(r-d)}
+  }
+  // 每行 [秒, 变量1, 变量2, ...]。连续的角度先展开，避免跨 ±180° 折返。
+  function track(keys){
+    if(!keys.length||keys.some((k,i)=>k.length!==keys[0].length||k.length<2||!k.every(Number.isFinite)||(i>0&&k[0]<=keys[i-1][0])))throw Error('时间需递增，各行字段数相等且有限')
+    const last=keys.length-1
+    const slope=(i,j)=>{
+      if(i<=0||i>=last)return 0
+      const a=keys[i-1],b=keys[i],c=keys[i+1]
+      const l=(b[j]-a[j])/(b[0]-a[0]),r=(c[j]-b[j])/(c[0]-b[0])
+      return l*r<=0?0:2*l*r/(l+r)
+    }
+    return t=>{
+      if(t<=keys[0][0])return keys[0].slice(1)
+      if(t>=keys[last][0])return keys[last].slice(1)
+      const i=keys.findIndex(k=>k[0]>t),a=keys[i-1],b=keys[i],dt=b[0]-a[0],u=(t-a[0])/dt
+      return a.slice(1).map((x,j)=>{j++
+        return mix(x,b[j],smooth(u))+dt*u*(1-u)*((1-u)*slope(i-1,j)-u*slope(i,j))
+      })
+    }
+  }
+  // cycle 是同一只脚两次落地之间的秒数。x 相对步幅中心，lift 是向上抬脚量。
+  function step(t,cycle,near,stride,height){
+    if(!(cycle>0))throw Error('步态周期应为正')
+    const phase=2*((t/cycle+(near ? 0.5 : 0))%1+1)%2,swing=phase>=1,u=phase%1
+    const travel=swing?u*(u*(6-4*u)-1):1-u
+    return {x:stride*(travel-.5),lift:swing?height*Math.sin(Math.PI*u)**2:0,
+      roll:swing?16+10*smooth(u/.22)-38*smooth((u-.22)/.60):-12*(1-smooth(u/.2))+16*smooth((u-.7)/.3),
+      arm:-Math.cos(Math.PI*phase),contact:!swing}
+  }
+  const crossed=(list,from,to)=>list.filter(e=>e.time>from&&e.time<=to)
+  return {rad,clamp,smooth,mix,vec,length,angle,T,R,S,group,place,bone,ik,track,step,crossed}
+})()
+;
+const design={"title": "潮汐钟使", "reference": "卡尔萨斯", "ink": "#102e45", "cloth": "#255970", "light": "#4db8bd", "edge": "#c5f6e7", "skin": "#a9d4cb", "metal": "#e1a75c"};
+const {T,R,S,group,vec,length,step,track,ik,bone,smooth,clamp,mix}=Motion;
+const bell=design.reference==='卡尔萨斯';
+const ready=bell?[.72,.79,.88]:[.61,.66,.74];
+const release=bell?[.30,.34,.40]:[.22,.25,.30];
+const hit=bell?[.49,.53,.65]:release;
+const attackNames=bell?['拨钟','推潮','扬铃']:['反手切','跨步横斩','旋身上挑'];
+const make=(id,name,duration,group,marks=[])=>({id,name,duration,group,events:marks.map(([type,time])=>({type,time}))});
+const attacks=['attack','attack2','attack3'].map((id,i)=>make(id,attackNames[i],1.25,'普攻',[
+ ...(bell?[['release',release[i]]]:[]),['impact',hit[i]],['ready',ready[i]]
+]));
+const ult=bell?make('ult','潮钟共鸣',4.25,'技能',[['channelStart',.18],['channelEnd',3.18],['impact',3.18],['ready',4.02]])
+ :make('ult','双闪折返',3.15,'技能',[['dashStart',.24],['impact',.42],['recastStart',2.15],['impact',2.34],['ready',2.9]]);
+const moves=[make('idle','待机呼吸',2.8,'基础'),make('walk','移动',2.4,'基础'),...attacks,
+ make('hit','受击',.9,'反馈',[['recoil',.12]]),
+ make('kill','击杀反馈',1.25,'反馈',[['impact',hit[0]],['confirm',hit[0]+.1]]),
+ ult,make('victory',bell?'收铃谢幕':'扬刃归鞘',2.8,'收场'),
+ make('death',bell?'残响消散':'折膝退场',bell?3:2.2,'收场',bell?[['spiritStart',.75],['stop',3]]:[['stop',2.2]])];
+moves[9].loop=false;
+const anchor={actor:[352,525],target:[700,522],ground:535};
+const [fx,fy]=anchor.actor;
+const timing={reference:design.reference,assumptions:'所有时长为原创预览编排。事件仅作表现标记。',anchor,attackRelease:release,attackImpact:hit,attackReady:ready};
+const rest=[0,0,0, 5,79,-24, -37,63, 0,0];
+const key=(a,d)=>track([[0,...rest],...a,[d,...rest]]);
+// Fields: root x/y, shoulder tilt, near wrist x/y and weapon angle, far wrist x/y, cloak yaw and head yaw.
+const wind=[
+ [-41,49,-151,-37,76,-17,-8],
+ [-19,31,145,-67,56,-24,12],
+ [34,87,77,-48,80,-22,17],
+];
+const strike=[
+ [86,17,-16,-31,61,18,12],
+ [90,42,5,-60,49,25,-12],
+ [51,-35,-57,-45,70,20,-15],
+];
+const attackTracks=attacks.map((_,i)=>{
+ const [x,y,r,a,b,c,h]=wind[i], [u,v,w,q,k,z,j]=strike[i];
+ const target=bell?[[53,24,-42],[87,55,28],[40,-57,33]][i]:[u,v,w];
+ return key([[release[i]*.62,-14,8,-10,x,y,r,a,b,c,h],
+  [release[i],bell?5:29,bell?-7:4,bell?-4:19,...target,q,k,z,j],
+  [release[i]+.09,bell?9:40,bell?-6:8,bell?4:22,...target,q,k,z,j],
+  [ready[i],...rest]],1.25);
+});
+const hitTrack=key([[.12,-28,12,-19,22,62,-58,-53,45,-18,9],[.38,-15,16,-7,11,72,-31,-40,72,8,2]],.9);
+const victory=key([[.35,-7,12,-8,38,73,27,-37,46,14,8],[.73,0,-28,6,29,-58,-53,-34,28,-13,-5],
+ [1.25,5,-6,0,21,-40,-29,-30,49,8,-3],[2.13,0,2,-2,-1,60,-21,-16,43,0,5]],2.8);
+const ultimate=bell?key([
+ [.18,0,4,-6,32,43,12,-49,50,-3,4],[.61,0,-12,0,42,-31,-18,-63,12,14,-7],
+ [2.94,0,-17,0,56,-46,-18,-71,-1,-12,-8],[3.18,0,7,8,44,54,12,-47,54,22,12],
+ [3.54,0,10,4,32,66,-7,-42,61,8,3],[4.02,...rest]],4.25):key([
+ [.16,-45,30,-23,-20,69,-124,-49,75,-21,14],[.24,-38,24,-19,-24,48,-101,-30,55,-29,12],
+ [.42,256,-18,26,81,15,3,-50,35,35,5],[.59,279,20,29,54,70,46,-51,66,38,12],
+ [1.17,246,9,-11,19,66,153,-50,65,-8,-13],[2.08,264,29,24,67,45,125,-26,62,18,-8],
+ [2.34,-27,-7,-17,63,-19,-58,-55,45,-32,-12],[2.53,-42,22,-18,35,58,-34,-54,66,-28,8],[2.9,...rest]],3.15);
+const death=track([[0,...rest],[.32,-27,18,-16,17,66,-69,-45,57,-24,9],
+ [.78,-46,71,-22,37,61,-20,-42,59,-4,26],[1.3,-51,85,-31,46,52,22,-44,71,4,44],[moves[9].duration,-51,85,-31,46,52,22,-44,71,4,44]]);
+const poses={hit:hitTrack,ult:ultimate,victory,death};
+const componentSlots={cape:[210,115],leg:[400,120],shin:[560,120],boot:[730,125],arm:[110,280],lower:[280,280],torso:[460,300],head:[670,320],hand:[820,290],weapon:[630,525]};
+const pieces=Object.fromEntries(Object.entries(componentSlots).map(([id,[x,y]])=>[id,group(part(id),T([-x,-y]))]));
+const a=(d,clr=design.edge,w=4)=>'<path d="'+d+'" fill="none" stroke="'+clr+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+const circle=(x,y,r,fill,stroke='none',width=0)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'"/>';
+const ellipse=(x,y,rx,ry,fill,stroke='none',w=0)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+function limb(upper,lower,root,goal,L1,L2,side){
+ const j=ik(root,goal,L1,L2,side);
+ return {art:bone(pieces[upper],[0,0],[63,0],root,j.joint)+bone(pieces[lower],[0,0],[63,0],j.joint,j.end),end:j.end};
+}
+function actor(id,t,options={}){
+ const action=moves.find(m=>m.id===id);
+ if(!action)throw Error('未知动作 '+id);
+ t=Math.max(0,Math.min(action.duration,t));
+ const phase=t/action.duration*Math.PI*2;
+ const ai=id==='kill'?0:attacks.findIndex(c=>c.id===id);
+ const [dx,dy,baseTilt,wx,wy,blade,ax,ay,sw,nod]=(ai>=0?attackTracks[ai](t):poses[id]?.(t))??rest;
+ const tilt=baseTilt+(ai>=0?(options.lean??0)*pulse(t,0,ready[ai]):0);
+ const walking=id==='walk', breathing=id==='idle'?4*Math.sin(phase):0;
+ const shift=[fx+dx,fy], root=[0,(options.concept?-215:-174)+dy+breathing], fit=1;
+ const feet=0;
+ const limbSide=(near)=>{
+  const d=near?1:-1,p=walking?step(t,1.2,near,72*(options.stride??1),bell?17:32):{x:0,lift:0,roll:0,arm:0};
+  const hip=[d*27,(options.concept?-145:-108)+dy+breathing];
+  const goal=[d*42+p.x-dx*.12,-10-p.lift-feet+dy*.31];
+  const leg=limb('leg','shin',hip,goal,options.concept?77:65,options.concept?72:63,d);
+  const shoulder=[d*48,-17];
+  const wrist=near?[wx+p.arm*26,wy]:[ax+p.arm*26,ay];
+  const arm=limb('arm','lower',shoulder,wrist,59,55,near?-1:1);
+  const hand=near?group(pieces.weapon,T(arm.end)+R(blade)): '';
+  return {leg:leg.art+group(pieces.boot,T(leg.end)+R(p.roll)),arm:arm.art+hand+group(pieces.hand,T(arm.end)+R(near?blade*.16:0)),grip:arm.end};
+ };
+ const n=limbSide(true),f=limbSide(false);
+ let opacity=id==='death'?1-smooth((t-(bell?1.3:.78))/(bell?1.5:1.23)):1;
+ const cape=group(pieces.cape,T(root)+R(sw+(id==='idle'?3*Math.sin(phase-.7):0)),.98);
+ const chest=group(f.arm+pieces.torso+group(pieces.head,T([0,-54])+R(nod))+n.arm,T(root)+R(tilt));
+ const shadow=options.portrait?'':group(ellipse(shift[0],535,112,14,'#273452'),' ',.17*opacity);
+ const weaponTip=bell?vec(n.grip,blade-90,130):vec(n.grip,blade,141);
+ const θ=tilt*Math.PI/180;
+ const tip=[shift[0]+Math.cos(θ)*weaponTip[0]-Math.sin(θ)*weaponTip[1],shift[1]+root[1]+Math.sin(θ)*weaponTip[0]+Math.cos(θ)*weaponTip[1]];
+ return {art:shadow+group(cape+group(f.leg,'',.74)+n.leg+chest,T(shift)+S(1,fit),opacity),tip};
+}
+function pulse(t,start,end){return t<=start||t>=end?0:Math.sin(Math.PI*(t-start)/(end-start));}
+function fxLayers(id,t,m,scene,options){
+ let back='',front='';
+ const [x,y]=options.target??anchor.target;
+ const i=id==='kill'?0:attacks.findIndex(c=>c.id===id);
+ if(i>=0){
+  const dt=t-release[i];
+  if(bell&&dt>=0&&t<hit[i]){
+   const u=clamp(dt/(hit[i]-release[i])),ox=m.tip[0],oy=m.tip[1];
+   const px=mix(ox,x,u),py=mix(oy,y-82,u)-37*Math.sin(u*Math.PI);
+   front+=circle(px,py,14,design.light)+circle(px,py,7,design.edge)+group(a('M'+(px-65)+' '+(py+9)+' Q'+(px-18)+' '+(py+29)+' '+px+' '+py,design.light,9),'',.45);
+  }else if(!bell&&dt>0&&dt<.18){
+   const points=Array.from({length:6},(_,j)=>actor(id,Math.max(release[i]-.104,t-j*.026)).tip).reverse();
+   const d='M'+points.map(p=>p.join(' ')).join('L');
+   front+=group(a(d,design.light,16)+a(d,design.edge,4),'',1-dt/.18);
+  }
+  const burst=pulse(t,hit[i]-.001,hit[i]+.18);
+  if(burst)front+=flare(bell?x:m.tip[0],bell?y-80:m.tip[1],burst,1);
+ }
+ if(id==='kill'){
+  const v=pulse(t,hit[0]+.10,1.19);
+  if(v)front+=group(a('M'+x+' '+y+' l-7 -163 13 0 Z',design.edge,6)+ellipse(x,y,48,10,'none',design.light,3),'',v);
+ }
+ if(id==='ult'){
+  if(bell){
+   const w=smooth((t-.18)/.5)*(1-smooth((t-3.18)/.42));
+   for(const x1 of [x-124,x,x+128]){
+    back+=group(ellipse(x1,y,32+17*Math.sin(t*10+x1),8,'none',design.light,2)+a('M'+x1+' '+(y-110)+'v82',design.edge,3),'',.65*w);
+    const z=pulse(t,3.17,3.8);
+    if(z){back+=group(a('M'+x1+' '+(y-270)+'v263',design.light,24)+a('M'+x1+' '+(y-270)+'v263',design.edge,5),'',z);front+=flare(x1,y-22,z,1.6);}
+   }
+   for(let j=0;j<3;j++)back+=group(ellipse(fx,532,65+((t*65+j*47)%160),15+j*8,'none',design.light,3),'',w*.47);
+  }else{
+   for(const [start,impact,a0,b0] of [[.24,.42,fx-40,x+78],[2.15,2.34,x+58,fx-41]]){
+    const z=pulse(t,start,impact+.27);
+    if(z){const d='M'+a0+' 420 Q'+(x-77)+' 350 '+b0+' 417';back+=group(a(d,design.light,30)+a(d,design.edge,5),'',z);front+=flare(x-4,407,pulse(t,impact-.003,impact+.19),1.6);}
+   }
+  }
+ }
+ if(id==='victory')front+=flare(...m.tip,pulse(t,.72,2.02),1);
+ if(id==='death'&&bell)for(let j=0;j<9;j++)front+=group(circle(fx+Math.sin(j*6.3+t*2)*35+j*7,fy-92-((j*13+t*40)%139),2+j%3,design.edge),'',.58*pulse(t,.7,2.85));
+ return [back,front];
+}
+function flare(x,y,z,size){
+ if(z<=0)return '';
+ const bits=Array.from({length:8},(_,i)=>{
+  const b=vec([x,y],i*45+9,(19+i%3*8)*size*z),c=vec([x,y],i*45+9,(40+i%3*9)*size*z);
+  return a('M'+b.join(' ')+' L'+c.join(' '),design.edge,3)
+ }).join('');
+ return group(bits+circle(x,y,10*size*z,design.edge),'',z);
+}
+function frame(id,t,fxOn=true,options={}){
+ const scene=moves.find(m=>m.id===id);
+ if(!scene)throw Error('未知动作 '+id);
+ const m=actor(id,t,options),[back,front]=fxOn?fxLayers(id,t,m,scene,options):['',''];
+ const intensity=options.power??1;
+ return art.defs+group(back,'',Math.min(1,intensity))+m.art+group(front,'',Math.min(1,intensity));
+}
+window.HeroSVG={title:design.title,width:960,height:680,moves,timing,frame};
+
+};
+const CAST={"crow":{"title":"鸦群君主","source":"源码/crow","gallery":"01-乌鸦/全套动作图鉴.html","totalFrames60":2316,"moves":[{"id":"idle","name":"待机呼吸","group":"常态","duration":3.2,"index":1,"frames30":96,"svg":"01-乌鸦/SVG/01-待机呼吸.svg"},{"id":"walk","name":"行走","group":"常态","duration":2.4,"index":2,"frames30":72,"svg":"01-乌鸦/SVG/02-行走.svg"},{"id":"attack","name":"横挥","group":"地面普攻","duration":1.6,"index":3,"frames30":48,"svg":"01-乌鸦/SVG/03-横挥.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"thrust","name":"推掌","group":"地面普攻","duration":1.6,"index":4,"frames30":48,"svg":"01-乌鸦/SVG/04-推掌.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"lift","name":"上挑","group":"地面普攻","duration":1.6,"index":5,"frames30":48,"svg":"01-乌鸦/SVG/05-上挑.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"hit","name":"受击","group":"战斗反馈","duration":1.2,"index":6,"frames30":36,"svg":"01-乌鸦/SVG/06-受击.svg"},{"id":"kill","name":"击杀光束","group":"战斗反馈","duration":1.6,"index":7,"frames30":48,"svg":"01-乌鸦/SVG/07-击杀光束.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"morph","name":"腾空展翅","group":"展翼形态","duration":1.6,"index":8,"frames30":48,"svg":"01-乌鸦/SVG/08-腾空展翅.svg"},{"id":"hover","name":"悬停汲取","group":"展翼形态","duration":2.4,"index":9,"frames30":72,"svg":"01-乌鸦/SVG/09-悬停汲取.svg"},{"id":"wing1","name":"空中横挥","group":"展翼形态","duration":1.6,"index":10,"frames30":48,"svg":"01-乌鸦/SVG/10-空中横挥.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"wing2","name":"空中推掌","group":"展翼形态","duration":1.6,"index":11,"frames30":48,"svg":"01-乌鸦/SVG/11-空中推掌.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"wing3","name":"空中上挑","group":"展翼形态","duration":1.6,"index":12,"frames30":48,"svg":"01-乌鸦/SVG/12-空中上挑.svg","event":{"type":"projectileRelease","at":0.224}},{"id":"recast","name":"二段爆发","group":"展翼形态","duration":1.6,"index":13,"frames30":48,"svg":"01-乌鸦/SVG/13-二段爆发.svg"},{"id":"land","name":"收翼落地","group":"展翼形态","duration":1.4,"index":14,"frames30":42,"svg":"01-乌鸦/SVG/14-收翼落地.svg"},{"id":"victory","name":"胜利","group":"收场","duration":3.2,"index":15,"frames30":96,"svg":"01-乌鸦/SVG/15-胜利.svg"},{"id":"death","name":"地面阵亡","group":"收场","duration":2.2,"index":16,"frames30":66,"svg":"01-乌鸦/SVG/16-地面阵亡.svg"},{"id":"fall","name":"空中阵亡","group":"收场","duration":2.2,"index":17,"frames30":66,"svg":"01-乌鸦/SVG/17-空中阵亡.svg"},{"id":"ult","name":"完整大招","group":"大招全程","duration":6,"index":18,"frames30":180,"svg":"01-乌鸦/SVG/18-完整大招.svg"}]},"dog":{"title":"星晷守卫","source":"源码/dog","gallery":"02-狗头/全套动作图鉴.html","totalFrames60":2278,"moves":[{"id":"idle","name":"待机呼吸","group":"常态","duration":2.8,"index":1,"frames30":84,"svg":"02-狗头/SVG/01-待机呼吸.svg"},{"id":"walk","name":"行走","group":"常态","duration":2.4,"index":2,"frames30":72,"svg":"02-狗头/SVG/02-行走.svg"},{"id":"attack","name":"重劈","group":"地面普攻","duration":1.5666666666666667,"index":3,"frames30":47,"svg":"02-狗头/SVG/03-重劈.svg","event":{"type":"contact","at":0.316}},{"id":"sweep","name":"横扫","group":"地面普攻","duration":1.5666666666666667,"index":4,"frames30":47,"svg":"02-狗头/SVG/04-横扫.svg","event":{"type":"contact","at":0.316}},{"id":"lift","name":"上挑","group":"地面普攻","duration":1.5666666666666667,"index":5,"frames30":47,"svg":"02-狗头/SVG/05-上挑.svg","event":{"type":"contact","at":0.316}},{"id":"hit","name":"受击","group":"战斗反馈","duration":1.2,"index":6,"frames30":36,"svg":"02-狗头/SVG/06-受击.svg"},{"id":"kill","name":"击杀光束","group":"战斗反馈","duration":1.5666666666666667,"index":7,"frames30":47,"svg":"02-狗头/SVG/07-击杀光束.svg","event":{"type":"contact","at":0.316}},{"id":"morph","name":"仰啸巨化","group":"巨化形态","duration":1.6,"index":8,"frames30":48,"svg":"02-狗头/SVG/08-仰啸巨化.svg"},{"id":"guard","name":"风暴守势","group":"巨化形态","duration":2.4,"index":9,"frames30":72,"svg":"02-狗头/SVG/09-风暴守势.svg"},{"id":"giant1","name":"陨星重砸","group":"巨化形态","duration":1.5666666666666667,"index":10,"frames30":47,"svg":"02-狗头/SVG/10-陨星重砸.svg","event":{"type":"contact","at":0.316}},{"id":"giant2","name":"裂空横扫","group":"巨化形态","duration":1.5666666666666667,"index":11,"frames30":47,"svg":"02-狗头/SVG/11-裂空横扫.svg","event":{"type":"contact","at":0.316}},{"id":"giant3","name":"星潮上挑","group":"巨化形态","duration":1.5666666666666667,"index":12,"frames30":47,"svg":"02-狗头/SVG/12-星潮上挑.svg","event":{"type":"contact","at":0.316}},{"id":"recast","name":"二段爆发","group":"巨化形态","duration":1.6,"index":13,"frames30":48,"svg":"02-狗头/SVG/13-二段爆发.svg"},{"id":"land","name":"收势复原","group":"巨化形态","duration":1.4,"index":14,"frames30":42,"svg":"02-狗头/SVG/14-收势复原.svg"},{"id":"victory","name":"胜利","group":"收场","duration":3.2,"index":15,"frames30":96,"svg":"02-狗头/SVG/15-胜利.svg"},{"id":"death","name":"常态阵亡","group":"收场","duration":2.2,"index":16,"frames30":66,"svg":"02-狗头/SVG/16-常态阵亡.svg"},{"id":"fall","name":"巨化阵亡","group":"收场","duration":2.2,"index":17,"frames30":66,"svg":"02-狗头/SVG/17-巨化阵亡.svg"},{"id":"ult","name":"完整大招","group":"大招全程","duration":6,"index":18,"frames30":180,"svg":"02-狗头/SVG/18-完整大招.svg"}]},"garen":{"title":"盖伦 · 破晓先锋","moves":[{"id":"idle","name":"待机呼吸","group":"基础","duration":2.8,"svg":"透明SVG/01-待机呼吸.svg","frames":84},{"id":"walk","name":"行走","group":"基础","duration":2.4,"svg":"透明SVG/02-行走.svg","frames":72},{"id":"attack","name":"普攻 · 斜劈","group":"战斗","duration":1.6,"svg":"透明SVG/03-普攻 · 斜劈.svg","frames":48,"hit":0.288,"ready":0.62},{"id":"attack2","name":"普攻 · 横扫","group":"战斗","duration":1.6,"svg":"透明SVG/04-普攻 · 横扫.svg","frames":48,"hit":0.288,"ready":0.57},{"id":"attack3","name":"普攻 · 上挑","group":"战斗","duration":1.6,"svg":"透明SVG/05-普攻 · 上挑.svg","frames":48,"hit":0.288,"ready":0.64},{"id":"hit","name":"受击","group":"反馈","duration":1.2,"svg":"透明SVG/06-受击.svg","frames":36},{"id":"kill","name":"击杀","group":"反馈","duration":1.6,"svg":"透明SVG/07-击杀.svg","frames":48},{"id":"ult","name":"大招 · 德玛西亚正义","group":"战斗","duration":1.6,"svg":"透明SVG/08-大招 · 德玛西亚正义.svg","frames":48},{"id":"victory","name":"胜利","group":"收场","duration":3.2,"svg":"透明SVG/09-胜利.svg","frames":96},{"id":"death","name":"阵亡","group":"收场","duration":2.2,"svg":"透明SVG/10-阵亡.svg","frames":66}],"timing":{"baseAS":0.625,"windupFraction":0.18,"interval":1.6,"hit":0.288,"cast":0.435,"light":0.56,"ground":0.755,"ultRise":0.97,"ultReady":1.35,"attackReady":[0.62,0.57,0.64],"cooldowns":[120,100,80],"idleAfterUlt":1.57}},"akali":{"title":"琥珀巡刃","moves":[{"id":"idle","name":"待机呼吸","duration":2.8,"group":"基础","events":[],"svg":"透明SVG/01-待机呼吸.svg","frames":84},{"id":"walk","name":"移动","duration":2.4,"group":"基础","events":[],"svg":"透明SVG/02-移动.svg","frames":72},{"id":"attack","name":"反手切","duration":1.25,"group":"普攻","events":[{"type":"impact","time":0.22},{"type":"ready","time":0.61}],"svg":"透明SVG/03-反手切.svg","frames":38},{"id":"attack2","name":"跨步横斩","duration":1.25,"group":"普攻","events":[{"type":"impact","time":0.25},{"type":"ready","time":0.66}],"svg":"透明SVG/04-跨步横斩.svg","frames":38},{"id":"attack3","name":"旋身上挑","duration":1.25,"group":"普攻","events":[{"type":"impact","time":0.3},{"type":"ready","time":0.74}],"svg":"透明SVG/05-旋身上挑.svg","frames":38},{"id":"hit","name":"受击","duration":0.9,"group":"反馈","events":[{"type":"recoil","time":0.12}],"svg":"透明SVG/06-受击.svg","frames":27},{"id":"kill","name":"击杀反馈","duration":1.25,"group":"反馈","events":[{"type":"impact","time":0.22},{"type":"confirm","time":0.32}],"svg":"透明SVG/07-击杀反馈.svg","frames":38},{"id":"ult","name":"双闪折返","duration":3.15,"group":"技能","events":[{"type":"dashStart","time":0.24},{"type":"impact","time":0.42},{"type":"recastStart","time":2.15},{"type":"impact","time":2.34},{"type":"ready","time":2.9}],"svg":"透明SVG/08-双闪折返.svg","frames":95},{"id":"victory","name":"扬刃归鞘","duration":2.8,"group":"收场","events":[],"svg":"透明SVG/09-扬刃归鞘.svg","frames":84},{"id":"death","name":"折膝退场","duration":2.2,"group":"收场","events":[{"type":"stop","time":2.2}],"loop":false,"svg":"透明SVG/10-折膝退场.svg","frames":66}],"timing":{"reference":"阿卡丽","assumptions":"所有时长为原创预览编排。事件仅作表现标记。","anchor":{"actor":[352,525],"target":[700,522],"ground":535},"attackRelease":[0.22,0.25,0.3],"attackImpact":[0.22,0.25,0.3],"attackReady":[0.61,0.66,0.74]},"svgStudio":true},"karthus":{"title":"潮汐钟使","moves":[{"id":"idle","name":"待机呼吸","duration":2.8,"group":"基础","events":[],"svg":"透明SVG/01-待机呼吸.svg","frames":84},{"id":"walk","name":"移动","duration":2.4,"group":"基础","events":[],"svg":"透明SVG/02-移动.svg","frames":72},{"id":"attack","name":"拨钟","duration":1.25,"group":"普攻","events":[{"type":"release","time":0.3},{"type":"impact","time":0.49},{"type":"ready","time":0.72}],"svg":"透明SVG/03-拨钟.svg","frames":38},{"id":"attack2","name":"推潮","duration":1.25,"group":"普攻","events":[{"type":"release","time":0.34},{"type":"impact","time":0.53},{"type":"ready","time":0.79}],"svg":"透明SVG/04-推潮.svg","frames":38},{"id":"attack3","name":"扬铃","duration":1.25,"group":"普攻","events":[{"type":"release","time":0.4},{"type":"impact","time":0.65},{"type":"ready","time":0.88}],"svg":"透明SVG/05-扬铃.svg","frames":38},{"id":"hit","name":"受击","duration":0.9,"group":"反馈","events":[{"type":"recoil","time":0.12}],"svg":"透明SVG/06-受击.svg","frames":27},{"id":"kill","name":"击杀反馈","duration":1.25,"group":"反馈","events":[{"type":"impact","time":0.49},{"type":"confirm","time":0.59}],"svg":"透明SVG/07-击杀反馈.svg","frames":38},{"id":"ult","name":"潮钟共鸣","duration":4.25,"group":"技能","events":[{"type":"channelStart","time":0.18},{"type":"channelEnd","time":3.18},{"type":"impact","time":3.18},{"type":"ready","time":4.02}],"svg":"透明SVG/08-潮钟共鸣.svg","frames":128},{"id":"victory","name":"收铃谢幕","duration":2.8,"group":"收场","events":[],"svg":"透明SVG/09-收铃谢幕.svg","frames":84},{"id":"death","name":"残响消散","duration":3,"group":"收场","events":[{"type":"spiritStart","time":0.75},{"type":"stop","time":3}],"loop":false,"svg":"透明SVG/10-残响消散.svg","frames":90}],"timing":{"reference":"卡尔萨斯","assumptions":"所有时长为原创预览编排。事件仅作表现标记。","anchor":{"actor":[352,525],"target":[700,522],"ground":535},"attackRelease":[0.3,0.34,0.4],"attackImpact":[0.49,0.53,0.65],"attackReady":[0.72,0.79,0.88]},"svgStudio":true}};
 
 </script>
 <script id="motion">
@@ -6979,7 +7417,7 @@ const Studio=(()=>{
 const hero=id=>MotionSource.heroes.get(id),bio=id=>BIO[+hero(id).num],R=id=>MotionSource.bySkill(hero(id));
 const slot=s=>MotionSource.bySkill(hero(s.id),s.slot||'R');
 const skillName=s=>slot(s).key==='R'?'大招 R':slot(s).key==='P'?'被动 P':'技能 '+slot(s).key;
-const native=id=>id==='swain'?'crow':id==='nasus'?'dog':id==='garen'?'garen':'';
+const native=id=>id==='swain'?'crow':id==='nasus'?'dog':id==='garen'?'garen':CAST[id]?.svgStudio?id:'';
 const kinds=['呼吸','移动','普攻 Ⅰ','普攻 Ⅱ','普攻 Ⅲ','受伤','击杀','大招 R','胜利','死亡'];
 const ids=['idle','walk','attack','thrust','lift','hit','kill','ult','victory','death'];
 const rounded=x=>Math.round(x*10000)/10000;
@@ -6988,6 +7426,11 @@ const key=(id,style)=>native(id)&&style==='tiwi'?native(id):'';
 function defaults(id,style='toon',ref=R(id).analysis,code='R'){
  const h=hero(id),nativeRole=key(id,style),role=code==='R'&&nativeRole,cfg=makeConfig(h,slot({id,slot:code}),'toon',ref);
  const range=bio(id).reach>=300;
+ const svg=CAST[nativeRole]?.svgStudio&&CAST[nativeRole];
+ if(svg){
+  const ult=svg.moves[7],impact=ult.events.find(e=>e.type==='impact').time;
+  return {rate:1,beat:svg.timing.attackRelease[0],stride:1,lean:0,ult:role?ult.duration:cfg.length,burst:role?rounded(impact/ult.duration):trim(round2(cfg.hit/cfg.length),.12,.85),power:1,size:1};
+ }
  if(nativeRole==='garen'){
   const {hit,ground}=CAST.garen.timing,ult=CAST.garen.moves[7].duration;
   return {rate:1,beat:hit,stride:1,lean:0,ult:role?ult:cfg.length,burst:role?rounded(ground/ult):trim(round2(cfg.hit/cfg.length),.12,.85),power:1,size:1};
@@ -7015,6 +7458,11 @@ function tiwi(role,opt){
  // The isolated SVG stages build trusted strings without attaching IDs to the workbench DOM.
  const defs={innerHTML:'',insertAdjacentHTML(k,v){this.innerHTML+=v}},layer={innerHTML:''};
  const ctx={clearSky:true,lean:opt.lean,stride:opt.stride},doc={getElementById:()=>({querySelector:q=>q==='defs'?defs:layer})};
+ if(CAST[role].svgStudio){
+  TiWi[role](ctx);
+  const {frame,width,height}=ctx.HeroSVG;
+  return {ctx,svg:(id,t,on)=>'<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'">'+frame(id,t,on,opt)+'</svg>'};
+ }
  if(role==='garen'){
   TiWi.garen(ctx);
   return {ctx,svg:(id,t,on)=>'<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680">'+ctx.garenFrame(id,t,on)+'</svg>'};
@@ -7025,20 +7473,25 @@ function tiwi(role,opt){
 }
 function timeline(s,stage){
  const role=key(s.id,s.style),p=s.params,config=compose(s),near=config.close;
- const ref=role?CAST[role].moves:null,base=config.plan,skill=slot(s);
+ const ref=role?CAST[role].moves:null,base=config.plan,skill=slot(s),svg=CAST[role]?.svgStudio&&CAST[role];
  const raw=[6.4,3.2,1.6,1.6,1.6,2.4,1.6,base.len,3.2,2.2];
  const label=['待机呼吸','循环移动',near?'侧身横挥':'横挥发射',near?'踏步前刺':'前探推掌',near?'蓄力上挑':'抬手上挑','后仰受击','击杀光束',skill.name,'跃起庆祝','跪倒消散'];
  return ids.map((v,i)=>{
-  const id=i===7&&skill.key!=='R'?'skill_'+skill.key:role==='garen'?ref[i].id:role==='dog'&&i===3?'sweep':v,m=ref?.find(a=>a.id===id),attack=[2,3,4,6].includes(i),ult=i===7;
+  const id=i===7&&skill.key!=='R'?'skill_'+skill.key:(role==='garen'||svg)?ref[i].id:role==='dog'&&i===3?'sweep':v,m=ref?.find(a=>a.id===id),attack=[2,3,4,6].includes(i),ult=i===7;
   const duration=m?.duration||raw[i],len=(ult?p.ult:duration)/p.rate;
   const garen=role==='garen'?CAST.garen.timing:null;
-  const authored=attack?(garen?.hit??m?.event?.at??.56):ult?(garen&&m?garen.ground:role&&m?3:base.hit):duration/2;
-  const burst=garen&&m&&p.burst===rounded(garen.ground/duration)?garen.ground/duration:p.burst;
-  const keyTime=(attack?p.beat:ult?burst*p.ult:duration/2)/p.rate;
+  const release=svg&&attack?svg.timing.attackRelease[i===6?0:i-2]:null;
+  const impact=svg&&ult&&m?m.events.find(e=>e.type==='impact').time:null;
+  const authored=release??impact??(attack?(garen?.hit??m?.event?.at??.56):ult?(garen&&m?garen.ground:role&&m?3:base.hit):duration/2);
+  const nativeBurst=impact??(garen&&m?garen.ground:null);
+  const burst=nativeBurst!==null&&p.burst===rounded(nativeBurst/duration)?nativeBurst/duration:p.burst;
+  const attackTime=release===null?p.beat:trim(release+p.beat-svg.timing.attackRelease[0],.04,duration-.06);
+  const keyTime=(attack?attackTime:ult?burst*p.ult:duration/2)/p.rate;
   const scale=(time,mark,total,to,end)=>time<=mark?time*to/mark:to+(end-to)*(time-mark)/(total-mark);
   const remap=t=>scale(t,authored,duration,keyTime,len),clock=t=>scale(trim(t,0,len),keyTime,len,authored,duration);
   const events=[];function put(type,t){if(t>=0&&t<=duration)events.push({type,at:rounded(remap(t))})}
-  if(attack){
+  if(svg&&m){for(const event of m.events)put(event.type,event.time)}
+  else if(attack){
    const ranged=role?role==='crow':!near;
    put(ranged?'projectileRelease':'contact',authored);
    if(garen&&i!==6)put('recover',garen.attackReady[i-2]);
@@ -7118,7 +7571,7 @@ function scene(s){
   if(stage){
    const hybrid=i===7&&overlay;
    let take=clip.id,at=t;
-   if(hybrid){const skill=slot(s),hit=rig(i).plan.cast;take=({Q:'attack',W:role==='garen'?'attack2':role==='crow'?'thrust':'sweep',E:role==='garen'?'attack3':'lift',P:'idle'})[skill.key];const source=CAST[role].moves.find(m=>m.id===take);at=take==='idle'?t%source.duration:mapPhase(t,[hit,rig(i).plan.len],[source.event?.at??CAST[role].timing.hit,source.duration]);}
+   if(hybrid){const skill=slot(s),hit=rig(i).plan.cast;take=({Q:'attack',W:role==='garen'||CAST[role].svgStudio?'attack2':role==='crow'?'thrust':'sweep',E:role==='garen'||CAST[role].svgStudio?'attack3':'lift',P:'idle'})[skill.key];const source=CAST[role].moves.find(m=>m.id===take);at=take==='idle'?t%source.duration:mapPhase(t,[hit,rig(i).plan.len],[source.event?.at??source.events?.find(e=>e.type==='release'||e.type==='impact')?.time??CAST[role].timing.hit,source.duration]);}
    const svg=stage.svg(take,at,s.fx&&!hybrid);if(/NaN|Infinity/.test(svg))throw Error('矢量关节位置无效');
    const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();picture=img;
    if(hybrid&&s.fx){rig(i).render(t,{layer:'effects'});g.clearRect(0,0,w,h);g.drawImage(img,0,0);g.drawImage(overlay,0,52,w,h-52);picture=view}
@@ -7271,7 +7724,7 @@ function switchDraft(doc,style,code,art=null){stash(doc);const old=doc.draft,d=S
 }
 const curr=()=>step===3?item.versions[choice].design:item.draft;
 function pageMode(){document.body.dataset.step=step;q('#steps button').forEach(b=>b.classList.toggle('on',+b.dataset.step===step));show('styleSection',step===1);show('transport',step!==1);for(let j=0;j<3;j++)show(['one','two','three'][j],step===j+1);$('side').scrollTop=0;$('video').pause();if(step!==2){$('video').onerror=null;$('video').removeAttribute('src');$('video').load()}}
-const pinned=['swain','nasus','malzahar','yasuo','ahri','ashe','gwen','lux','garen','janna'];
+const pinned=['swain','nasus','malzahar','yasuo','ahri','ashe','gwen','lux','garen','akali','karthus','janna'];
 function initList(){
  const pending=[];let rendering=false;
  const obs=new IntersectionObserver(entries=>{for(let a of entries)if(a.isIntersecting){obs.unobserve(a.target);pending.push(a.target)}if(!rendering)next()},{root:$('list'),rootMargin:'100px'});
@@ -7345,13 +7798,14 @@ async function redraw(rewind){
  say('versionA',step===3?'V'+(choice+1):'');say('versionB',b?'V'+(compare+1):'');$('fx').checked=s.fx;$('flip').checked=s.flip;$('fx').disabled=$('flip').disabled=step===3;
  $('clips').replaceChildren();e.clips.forEach((c,i)=>{const btn=make('button',c.category);btn.dataset.clip=c.id;btn.title=c.name;btn.append(make('small',c.seconds.toFixed(2)+' s'));btn.onclick=()=>{auto=false;choose(i)};$('clips').append(btn)});choose(active,rewind)
 }
-const cueNames={contact:'命中',recover:'回到戒备',killBeam:'击杀光束',castComplete:'施法完成',targetLight:'目标亮光',judgementImpact:'圣剑落地'};
+const cueNames={release:'放出',impact:'命中',ready:'回到戒备',confirm:'击杀反馈',dashStart:'首段突进',recastStart:'二段突进',channelStart:'开始引导',channelEnd:'引导完成',spiritStart:'残响开始',recoil:'受击后退',stop:'结束',contact:'命中',recover:'回到戒备',killBeam:'击杀光束',castComplete:'施法完成',targetLight:'目标亮光',judgementImpact:'圣剑落地'};
 function choose(i,rewind=true){
  active=i;const c=engine.clips[i];if(rewind){time=0;play=true}else time=Math.min(time,c.seconds);
  clock=0;drawn='';$('scrub').max=c.seconds;say('plate',c.name+'   /   '+c.frames+' F');q('#clips button').forEach((b,j)=>b.classList.toggle('on',j===i));$('markers').replaceChildren();
  for(const a of c.events){const m=make('i');m.title=a.type+' '+a.at+'s';m.style.left=a.at/c.seconds*100+'%';$('markers').append(m)}
  const cues=$('eventCues');cues.replaceChildren();
- if(S.key(model.id,model.style)==='garen')for(const {type,at} of c.events){
+ const role=S.key(model.id,model.style);
+ if(role==='garen'||CAST[role]?.svgStudio)for(const {type,at} of c.events){
   const name=cueNames[type];if(!name)continue;
   if(!model.fx&&['killBeam','targetLight','judgementImpact'].includes(type))continue;
   const button=make('button',name+' '+at.toFixed(3)+' s');

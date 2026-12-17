@@ -14,6 +14,8 @@
 
 ## 素材与源码
 
+- [阿卡丽与卡尔萨斯 SVG 定稿维护流程](workbench/svg-studio.md)
+
 - [乌鸦十段图鉴](examples/swain.html) · [狗头十段图鉴](examples/nasus.html)
 - [成品素材与下载清单](ASSETS.md)
 - [工作台源码](workbench/) · [制作 Skill](skills/yiqi-hero-motion-studio/SKILL.md)
